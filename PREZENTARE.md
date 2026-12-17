@@ -1,0 +1,87 @@
+# Scenariu de prezentare (6–7 minute)
+
+Pornește cu `npm run dev` și deschide <http://localhost:3000>, sau folosește linkul Vercel. Ține deschis un al doilea tab cu site-ul lor actual, pentru comparație.
+
+## Înainte de interviu
+
+- [ ] Completează-ți numele în `data/author.mjs` și rulează `npm run build`.
+- [ ] Testează asistentul o dată cu internetul de pe telefon (hotspot).
+- [ ] Dacă folosești cheia Claude: verifică sub un răspuns că scrie „Răspuns generat de Claude”.
+- [ ] Deschide `/pipeline/` și apasă „Golește”, ca să pornești cu tabelul gol.
+- [ ] Ține minte trei cifre: **495–1.795 €** (bilete vândute fără formular), **132 de cuvinte** (homepage-ul BFS), **68 de pagini** în sitemap-ul BFS.
+
+## 1. Deschiderea (30 de secunde) · pagina `/`
+
+> „M-am uitat la cele patru site-uri ca un client care vrea să cumpere un bilet și ca un sponsor care vrea o ofertă. Apoi le-am refăcut, ca să vă arăt ce aș face, nu doar ce aș spune.”
+
+Arată titlul și cele patru cifre. Nu citi pagina.
+
+## 2. Problema (1 minut) · `/#inainte-dupa`
+
+Alege trei rânduri, nu toate opt:
+
+1. **Ediția curentă:** site-urile afișează „SOLD OUT” pentru evenimente care au trecut și nu spun nimic despre 2027.
+2. **Înscriere:** bilete de până la 1.795 € + TVA se vând printr-un e-mail, fără formular.
+3. **GEO:** niciun site nu are date structurate de eveniment, iar speakerii BFS apar doar ca poze.
+
+> „Nimic din toate acestea nu e greu de reparat. Dar fiecare înseamnă bilete și sponsori pierduți.”
+
+Spune-o ca pe o oportunitate, nu ca pe o critică: site-urile au conținut foarte bun (speakeri, program, parteneri), doar că nu e pus în valoare.
+
+## 3. Un site, de la cap la coadă (2 minute) · `/bucharestfoodsummit/`
+
+- **Acasă:** ediția 2027 în prim-plan, cifrele ediției 2026, lista de așteptare.
+- **Program:** apasă pe o zi, deschide lista de speakeri a unei conferințe. „Tot textul acesta e citit de Google și de ChatGPT. Înainte era într-un singur bloc.”
+- **Speakeri:** scrie „Auchan” sau „rector” în căutare.
+- **Pe telefon:** micșorează fereastra sau deschide linkul pe telefon și dă-l din mână în mână.
+
+## 4. Sales (1 minut) · `/foodintelforum/inscriere/` și `/bucharestfoodsummit/sponsori/`
+
+- Calculatorul: pune 5 participanți și înscriere timpurie. „Clientul își vede singur prețul și reducerea.”
+- Pagina de sponsori: niveluri, public, formular de ofertă. Completează formularul pe loc.
+- Deschide `/pipeline/`: cererea e acolo, cu „următorul pas”. „Azi, aceste cereri ajung într-o căsuță de e-mail. Aici devin o listă de lucru.”
+
+Spune deschis: beneficiile pachetelor sunt o propunere, iar numărul de participanți lipsește fiindcă nu e public. „Cu cifrele voastre, pagina aceasta vinde singură.”
+
+## 5. AI (1 minut) · butonul „Întreabă asistentul”
+
+Întrebări care merg bine:
+
+- „Cine vorbește joi?”
+- „Cât costă 5 bilete?”
+- „În ce sesiune a vorbit Gabriel Biriș?”
+- „Cum devin sponsor?”
+- „Care e capitala Franței?” (arată că nu inventează)
+
+> „Asistentul nu știe nimic în afară de datele evenimentului. Aceleași date generează paginile, schema pentru Google și fișierul llms.txt. Schimbi o dată, se schimbă peste tot.”
+
+Dacă nu merge internetul: asistentul trece singur pe modul local și scrie asta sub răspuns. Poți să o spui ca pe un avantaj: „funcționează și fără conexiune”.
+
+## 6. Marketing (1 minut) · `/foodbiz/` și `/plan-seo-geo/`
+
+- FoodBiz: banda de evenimente din homepage și caseta de eveniment din articol. „Revista aduce audiența, evenimentele o transformă în bilete. Azi, cele două aproape că nu se leagă.”
+- Planul: arată doar cele trei faze și setul de opt întrebări-test. „Așa măsurăm dacă ChatGPT vă recomandă.”
+
+## 7. Închiderea (30 de secunde)
+
+> „Totul e într-un singur depozit, pe care vi-l pot da azi. Conținutul l-am extras automat din site-urile voastre, așa că se poate actualiza la fel. Ce aș face în prima lună e în plan, la faza 1.”
+
+## Întrebări la care să te aștepți
+
+**„Cât a durat?”** Spune adevărul: câteva zile, lucrând cu Claude ca asistent. E un argument pentru rolul de AI specialist, nu o slăbiciune: arată cum lucrezi.
+
+**„De ce nu WordPress?”** Conceptul arată rezultatul, nu impune unealta. Același design și aceleași date structurate se pot pune și într-o temă WordPress, dacă echipa vrea să editeze din panou.
+
+**„E public site-ul acesta?”** Nu e indexat de Google și e marcat pe fiecare pagină drept concept neoficial. Depozitul e privat.
+
+**„De unde ai datele?”** Doar din paginile lor publice. Unde nu existau (participanți, pachete, datele 2027), scrie explicit „de completat” sau „propunere”.
+
+**„Ce ai face mai întâi?”** Corecturile rapide de pe site-urile actuale (plan, punctul 1.6): se pot face într-o zi și nu depind de redesign.
+
+**„Tarifele din calculator sunt corecte?”** Sunt cele din 2026, de pe paginile lor de înscriere. Cum se combină exact reducerile e o presupunere (le-am adunat); regula se schimbă într-un singur loc.
+
+## Dacă ceva nu merge
+
+- Pagina nu se încarcă: verifică în terminal că `npm run dev` încă rulează.
+- Asistentul răspunde greu: e modelul; pune a doua întrebare cât se gândește sau spune că are și mod local.
+- Vercel nu merge: folosește varianta locală. Arată la fel.

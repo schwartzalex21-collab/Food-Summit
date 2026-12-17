@@ -1,0 +1,18 @@
+{
+  "name": "familia-foodbiz-concept",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Concept de redesign pentru Food Intel Forum, Bucharest Food Summit, Timișoara Food Summit și FoodBiz",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && node serve.mjs",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

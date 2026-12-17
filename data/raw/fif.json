@@ -1,0 +1,1059 @@
+{
+ "source": "https://foodintelforum.ro/",
+ "speakers": [
+  {
+   "name": "Marius Badea",
+   "role": "Antreprenor procesare, Lactate Brădet",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Marius-Badea-Bradet-300x300.png",
+   "id": "marius-badea",
+   "img": "speakers/marius-badea.webp"
+  },
+  {
+   "name": "David Todoran",
+   "role": "Antreprenor procesare, Mirdatod Ibănești",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/David-Todoran-2-294x300.jpg",
+   "id": "david-todoran",
+   "img": "speakers/david-todoran.webp"
+  },
+  {
+   "name": "Silvia Raileanu",
+   "role": "Antreprenor procesare, Serele SupeR",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Silvia-Raileanu-3-300x300.jpeg",
+   "id": "silvia-raileanu",
+   "img": "speakers/silvia-raileanu.webp"
+  },
+  {
+   "name": "Kovács Zoltán",
+   "role": "Director General procesare, BENEDEK",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Kovacs-Zoltan--300x300.jpeg",
+   "id": "kovacs-zoltan",
+   "img": "speakers/kovacs-zoltan.webp"
+  },
+  {
+   "name": "Sorin Cîmpeanu",
+   "role": "Rector, USAMV București",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Sorin-Cimpeanu-3-300x300.jpg",
+   "id": "sorin-cimpeanu",
+   "img": "speakers/sorin-cimpeanu.webp"
+  },
+  {
+   "name": "Alexandru Baciu",
+   "role": "Fermier Ferma Baciu, Vicepreședinte LAPAR",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2022/10/alexandru-baciu--300x300.jpg",
+   "id": "alexandru-baciu",
+   "img": "speakers/alexandru-baciu.webp"
+  },
+  {
+   "name": "Nicu Vasile",
+   "role": "Fermier, Agrolife",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Nicu-Vasile-3-300x300.jpg",
+   "id": "nicu-vasile",
+   "img": "speakers/nicu-vasile.webp"
+  },
+  {
+   "name": "Alexandru Stănescu",
+   "role": "Fermier, To-Mak Grup",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Alexandru-Stanescu-4-300x300.jpg",
+   "id": "alexandru-stanescu",
+   "img": "speakers/alexandru-stanescu.webp"
+  },
+  {
+   "name": "Nicolae Istudor",
+   "role": "Rector, Academia de Științe Economice, București",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2024/04/Nicolae-Istudor-300x300.png",
+   "id": "nicolae-istudor",
+   "img": "speakers/nicolae-istudor.webp"
+  },
+  {
+   "name": "Tiberiu Dănețiu",
+   "role": "Board Member & Director Corporate Affairs, Auchan România",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2025/04/Tiberiu-Danetiu-3-300x300.jpeg",
+   "id": "tiberiu-danetiu",
+   "img": "speakers/tiberiu-danetiu.webp"
+  },
+  {
+   "name": "Dan Țone",
+   "role": "CEO, Eutron Invest România",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2025/01/Dan-Tone-300x300.jpg",
+   "id": "dan-tone",
+   "img": "speakers/dan-tone.webp"
+  },
+  {
+   "name": "Carmen Burtea",
+   "role": "Președinte, Comitetul Sectorial APPR",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Carmen-Burtea-300x300.png",
+   "id": "carmen-burtea",
+   "img": "speakers/carmen-burtea.webp"
+  },
+  {
+   "name": "Adrian Chesnoiu",
+   "role": "Director General, AFIR",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2021/02/Adrian-Chesnoiu-300x300.jpg",
+   "id": "adrian-chesnoiu",
+   "img": "speakers/adrian-chesnoiu.webp"
+  },
+  {
+   "name": "Volkan Bozkir",
+   "role": "Adviser to the Board, Limak Holding & fost Președinte, Adunarea Generală a Națiunilor Unite",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Vplkan-Bozkir-2-300x300.png",
+   "id": "volkan-bozkir",
+   "img": "speakers/volkan-bozkir.webp"
+  },
+  {
+   "name": "Ana Maria Mihăescu",
+   "role": "Antreprenor, Castel Salbek",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Ana-Maria-Mihaescu-300x300.jpeg",
+   "id": "ana-maria-mihaescu",
+   "img": "speakers/ana-maria-mihaescu.webp"
+  },
+  {
+   "name": "Arthur Habicht",
+   "role": "Chief Tehnology Officer, Sedimentum. Elveția",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/arthur-habicht-300x300.jpg",
+   "id": "arthur-habicht",
+   "img": "speakers/arthur-habicht.webp"
+  },
+  {
+   "name": "Gabriel Biriș",
+   "role": "Fondator, The Tax Institute",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Gabriel-Biris-2-300x300.png",
+   "id": "gabriel-biris",
+   "img": "speakers/gabriel-biris.webp"
+  },
+  {
+   "name": "Ben Oni Ardelean",
+   "role": "Președinte, Academia de Leadership Politic",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Ben-Oni-Ardelean-300x300.jpg",
+   "id": "ben-oni-ardelean",
+   "img": "speakers/ben-oni-ardelean.webp"
+  },
+  {
+   "name": "Varujan Pambuccian",
+   "role": "Lider Minorități, Parlamantul României",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2023/02/Varujan-Pambuccian-4-300x300.jpg",
+   "id": "varujan-pambuccian",
+   "img": "speakers/varujan-pambuccian.webp"
+  },
+  {
+   "name": "Cristina Leorenț",
+   "role": "Moderator & producător TVR",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Cristina-Leorent-4-300x300.png",
+   "id": "cristina-leorent",
+   "img": "speakers/cristina-leorent.webp"
+  },
+  {
+   "name": "Damian Răileanu",
+   "role": "Antreprenor, Serele SupeR",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Damian-Raileanu-300x300.jpg",
+   "id": "damian-raileanu",
+   "img": "speakers/damian-raileanu.webp"
+  },
+  {
+   "name": "Daniel Constantin",
+   "role": "Președinte, Agenția Română pentru Investiții și Comerț Exterior",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Daniel-Constantin-2-300x300.jpg",
+   "id": "daniel-constantin",
+   "img": "speakers/daniel-constantin.webp"
+  },
+  {
+   "name": "Răzvan Teodorescu",
+   "role": "Prorector, USAMV București",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2021/03/Razvan-Teodorescu-2-300x300.jpg",
+   "id": "razvan-teodorescu",
+   "img": "speakers/razvan-teodorescu.webp"
+  },
+  {
+   "name": "Emanuela Neagoș",
+   "role": "Director Comercial, Centrul General de Arhivare",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Emanuela-Neagos-300x300.jpeg",
+   "id": "emanuela-neagos",
+   "img": "speakers/emanuela-neagos.webp"
+  },
+  {
+   "name": "Ionuț Pohrib",
+   "role": "CEO, Qualiplant",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Ionut-Pohrib-2-300x300.jpeg",
+   "id": "ionut-pohrib",
+   "img": "speakers/ionut-pohrib.webp"
+  },
+  {
+   "name": "Cristian Găină",
+   "role": "Vicepreședinte AMCOR",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2025/01/Cristian-Gaina-300x300.jpeg",
+   "id": "cristian-gaina",
+   "img": "speakers/cristian-gaina.webp"
+  },
+  {
+   "name": "Simona Neumann",
+   "role": "Director General, Visit Timiș",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Simona-Neumann-300x300.jpeg",
+   "id": "simona-neumann",
+   "img": "speakers/simona-neumann.webp"
+  },
+  {
+   "name": "Liliana Munteanu",
+   "role": "Strategic communication advisor",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Liliana-Munteanu-2-300x300.jpeg",
+   "id": "liliana-munteanu",
+   "img": "speakers/liliana-munteanu.webp"
+  },
+  {
+   "name": "Petre Roman",
+   "role": "Președinte, SWISS UMEF Geneva & fost Prim-ministru al României",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Petre-Roman-3-1-300x300.jpeg",
+   "id": "petre-roman",
+   "img": "speakers/petre-roman.webp"
+  },
+  {
+   "name": "Florin Stănică",
+   "role": "Președinte, ASAS",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Florin-Stanica-2-300x300.jpg",
+   "id": "florin-stanica",
+   "img": "speakers/florin-stanica.webp"
+  },
+  {
+   "name": "Ion Biriș",
+   "role": "Antrepernor, BDG Import Export",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2022/05/Ion-Biris-3-300x300.jpg",
+   "id": "ion-biris",
+   "img": "speakers/ion-biris.webp"
+  },
+  {
+   "name": "Viorel Oltenacu",
+   "role": "Director, Stațiunea de Cercetare Pomicolă Băneasa",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Viorel-Oltenacu-300x300.jpeg",
+   "id": "viorel-oltenacu",
+   "img": "speakers/viorel-oltenacu.webp"
+  },
+  {
+   "name": "Varujan Vosganian",
+   "role": "Preşedinte, Uniunea Scriitorilor din România",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Varujan-Vosganian-3-300x300.jpg",
+   "id": "varujan-vosganian",
+   "img": "speakers/varujan-vosganian.webp"
+  },
+  {
+   "name": "Sorin Mierlea",
+   "role": "Președinte, InfoCons",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Sorin-Mierlea-300x300.jpg",
+   "id": "sorin-mierlea",
+   "img": "speakers/sorin-mierlea.webp"
+  },
+  {
+   "name": "Ileana Botez",
+   "role": "Head of Listing, Bursa de Valori București",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Ileana-Botez-300x300.png",
+   "id": "ileana-botez",
+   "img": "speakers/ileana-botez.webp"
+  },
+  {
+   "name": "Mihai Toader",
+   "role": "Director Produs FMGC, Auchan",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Mihai-Toader-300x300.jpg",
+   "id": "mihai-toader",
+   "img": "speakers/mihai-toader.webp"
+  },
+  {
+   "name": "Mihaela Emanuela Savu",
+   "role": "Director, Institutul Bancar Român",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Emanuela-Savu-300x300.jpeg",
+   "id": "mihaela-emanuela-savu",
+   "img": "speakers/mihaela-emanuela-savu.webp"
+  },
+  {
+   "name": "Damian Dragomir",
+   "role": "Director științific, Stațiunea de Cercetare Dezvoltare Pomicola Băneasa",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Damian-Dragomir-300x300.jpeg",
+   "id": "damian-dragomir",
+   "img": "speakers/damian-dragomir.webp"
+  },
+  {
+   "name": "Ana-Maria Selcieanu",
+   "role": "HSE Manager, Agrii România",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Ana-Maria-Selcieanu-300x300.jpeg",
+   "id": "ana-maria-selcieanu",
+   "img": "speakers/ana-maria-selcieanu.webp"
+  },
+  {
+   "name": "Cezar Gheorghe",
+   "role": "Director, Agri Column",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Cezar-Gheorghe-300x300.jpeg",
+   "id": "cezar-gheorghe",
+   "img": "speakers/cezar-gheorghe.webp"
+  },
+  {
+   "name": "Marilen Pirtea",
+   "role": "Rector, Universitatea de Vest Timișoara",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Marilen-Pirtea-300x300.jpg",
+   "id": "marilen-pirtea",
+   "img": "speakers/marilen-pirtea.webp"
+  },
+  {
+   "name": "Dumitru Prunariu",
+   "role": "Președinte, Fundația Cosmonaut Dumitru Dorin Prunariu",
+   "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Dumtru-Prunariu-300x300.jpeg",
+   "id": "dumitru-prunariu",
+   "img": "speakers/dumitru-prunariu.webp"
+  }
+ ],
+ "sponsors": [
+  {
+   "tier": "Sponsor Platinum",
+   "items": [
+    {
+     "name": "Smart Home Development",
+     "url": "http://www.smarthomedevelopment.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2019/05/Smart-Home-150x150.png",
+     "img": "logos/smart-home-development.webp",
+     "w": 220,
+     "h": 220
+    }
+   ]
+  },
+  {
+   "tier": "Sponsor Silver",
+   "items": [
+    {
+     "name": "Lactate Brădet",
+     "url": "https://lactatebradet.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2024/12/Bradet-300x203.png",
+     "img": "logos/lactate-bradet.webp",
+     "w": 327,
+     "h": 220
+    }
+   ]
+  },
+  {
+   "tier": "Sponsor Bronze",
+   "items": [
+    {
+     "name": "Serele SupeR",
+     "url": "https://www.facebook.com/people/Serele-SupeR/100063612788715/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2026/03/Serele-Super-300x164.jpeg",
+     "img": "logos/serele-super.webp",
+     "w": 360,
+     "h": 197
+    }
+   ]
+  },
+  {
+   "tier": "Sponsori Sustenabilitate",
+   "items": [
+    {
+     "name": "Centrul General de Arhivare",
+     "url": "https://cgarhivare.ro/ro",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2025/01/Centrul-General-de-Arhivare-patrat-300x300.jpg",
+     "img": "logos/centrul-general-de-arhivare.webp",
+     "w": 360,
+     "h": 84
+    },
+    {
+     "name": "Eutron Invest România",
+     "url": "https://www.eutron.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2024/04/eutron-1000x1000-1-300x104.jpg",
+     "img": "logos/eutron-invest-romania.webp",
+     "w": 360,
+     "h": 83
+    }
+   ]
+  },
+  {
+   "tier": "Sponsori Panel",
+   "items": [
+    {
+     "name": "Qualiplant",
+     "url": "",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Qualiplant-300x240.jpeg",
+     "img": "logos/qualiplant.webp",
+     "w": 331,
+     "h": 220
+    },
+    {
+     "name": "EuroAgroConnect",
+     "url": "",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/EuroAgroConnect-1-300x100.jpg",
+     "img": "logos/euroagroconnect.webp",
+     "w": 360,
+     "h": 102
+    },
+    {
+     "name": "Vectr Fresh",
+     "url": "https://vectr-holdings.com/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Vectr-fresh-300x300.jpeg",
+     "img": "logos/vectr-fresh.webp",
+     "w": 220,
+     "h": 220
+    }
+   ]
+  },
+  {
+   "tier": "Brand & Product Exposure",
+   "items": [
+    {
+     "name": "Fit4You",
+     "url": "https://www.fit4you.ro/fit4you-leclub",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Fit4You-300x300.jpeg",
+     "img": "logos/fit4you.webp",
+     "w": 360,
+     "h": 177
+    },
+    {
+     "name": "Grădina Snagov",
+     "url": "https://gradinasnagov.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2026/05/Gradina-Snagov-300x143.jpg",
+     "img": "logos/gradina-snagov.webp",
+     "w": 360,
+     "h": 172
+    }
+   ]
+  },
+  {
+   "tier": "Sponsori Degustare",
+   "items": [
+    {
+     "name": "Mirdatod – Lactate de Ibănești",
+     "url": "https://mirdatod.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2024/03/Mirdatod-mic-1-300x98.jpg",
+     "img": "logos/mirdatod-lactate-de-ibanesti.webp",
+     "w": 350,
+     "h": 114
+    },
+    {
+     "name": "Benedek",
+     "url": "https://benedek.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2025/04/Benedek.jpeg",
+     "img": "logos/benedek.webp",
+     "w": 300,
+     "h": 99
+    },
+    {
+     "name": "Thymos",
+     "url": "",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2024/04/Thymos-300x175.jpeg",
+     "img": "logos/thymos.webp",
+     "w": 360,
+     "h": 165
+    }
+   ]
+  },
+  {
+   "tier": "Parteneri",
+   "items": [
+    {
+     "name": "ASE București",
+     "url": "https://www.ase.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2022/11/ASE-2-300x300.png",
+     "img": "logos/ase-bucuresti.webp",
+     "w": 347,
+     "h": 220
+    },
+    {
+     "name": "Universitatea Româno-Americană",
+     "url": "https://www.rau.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2025/03/Universitatea-Romano-Americana-300x146.png",
+     "img": "logos/universitatea-romano-americana.webp",
+     "w": 360,
+     "h": 130
+    },
+    {
+     "name": "FPIOR – Federația Patronatelor din Industria Ospitalității",
+     "url": "https://fpior.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2025/03/FDIOR-300x300.jpg",
+     "img": "logos/fpior-federatia-patronatelor-din-industr.webp",
+     "w": 220,
+     "h": 220
+    },
+    {
+     "name": "Biriș Goran",
+     "url": "https://birisgoran.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2022/11/Biris-Goran-nou-300x90.png",
+     "img": "logos/biris-goran.webp",
+     "w": 360,
+     "h": 72
+    },
+    {
+     "name": "USAMV București",
+     "url": "https://usamv.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2022/04/USAMV-Bucuresti-227x300.png",
+     "img": "logos/usamv-bucuresti.webp",
+     "w": 163,
+     "h": 220
+    },
+    {
+     "name": "Auchan România",
+     "url": "https://www.auchan.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2024/04/Auchan-orizontal-300x73.jpg",
+     "img": "logos/auchan-romania.webp",
+     "w": 360,
+     "h": 87
+    },
+    {
+     "name": "Academia de Științe Agricole și Silvice (ASAS)",
+     "url": "https://www.asas.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2022/11/ASAS-mic-300x300.jpg",
+     "img": "logos/academia-de-stiinte-agricole-si-silvice-.webp",
+     "w": 176,
+     "h": 220
+    }
+   ]
+  },
+  {
+   "tier": "Parteneri media",
+   "items": [
+    {
+     "name": "Radio România Antena Satelor",
+     "url": "https://www.antenasatelor.ro/live/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2026/04/Radio-R-Antena-Sate-300x114.jpg",
+     "img": "logos/radio-romania-antena-satelor.webp",
+     "w": 360,
+     "h": 107
+    },
+    {
+     "name": "Infofinanciar",
+     "url": "https://www.infofinanciar.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2024/04/Infofinanciar-300x69.png",
+     "img": "logos/infofinanciar.webp",
+     "w": 360,
+     "h": 76
+    },
+    {
+     "name": "Evenimentul Zilei",
+     "url": "https://evz.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2024/04/evz.ro-380x380-1-300x300.jpg",
+     "img": "logos/evenimentul-zilei.webp",
+     "w": 325,
+     "h": 79
+    },
+    {
+     "name": "Radio România Timișoara",
+     "url": "https://www.radiotimisoara.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2025/01/Radio-RomaniaTimisoara-300x152.jpg",
+     "img": "logos/radio-romania-timisoara.webp",
+     "w": 360,
+     "h": 186
+    },
+    {
+     "name": "Ziua de Vest",
+     "url": "https://www.ziuadevest.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2025/01/Ziua-de-vest-300x85.jpeg",
+     "img": "logos/ziua-de-vest.webp",
+     "w": 360,
+     "h": 102
+    },
+    {
+     "name": "Capital",
+     "url": "https://www.capital.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2024/04/Capital-300x94.png",
+     "img": "logos/capital.webp",
+     "w": 360,
+     "h": 106
+    },
+    {
+     "name": "Money.ro",
+     "url": "https://www.money.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2023/02/moeny-ro-300x91.png",
+     "img": "logos/money-ro.webp",
+     "w": 360,
+     "h": 110
+    },
+    {
+     "name": "Lumea Banilor",
+     "url": "https://luba.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2021/01/Lumea-banilor-300x300.jpg",
+     "img": "logos/lumea-banilor.webp",
+     "w": 360,
+     "h": 36
+    },
+    {
+     "name": "Economistul",
+     "url": "https://www.economistul.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2021/01/Economistul-300x300.jpg",
+     "img": "logos/economistul.webp",
+     "w": 360,
+     "h": 75
+    },
+    {
+     "name": "#RomâniaFuncționează",
+     "url": "https://www.youtube.com/channel/UC1tuOj0goFKEnxyOCzz4JKA",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2022/01/Romania-Functioneaza-300x261.jpg",
+     "img": "logos/romaniafunctioneaza.webp",
+     "w": 360,
+     "h": 186
+    },
+    {
+     "name": "Agro Standard",
+     "url": "https://www.agrostandard.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2021/01/Agro-Standard-1811x1575-300x261.png",
+     "img": "logos/agro-standard.webp",
+     "w": 360,
+     "h": 81
+    },
+    {
+     "name": "FoodBiz",
+     "url": "https://foodbiz.ro/",
+     "src": "https://foodintelforum.ro/wp-content/uploads/2021/01/Food-Biz_flag-rosu.jpg",
+     "img": "logos/foodbiz.webp",
+     "w": 280,
+     "h": 60
+    }
+   ]
+  }
+ ],
+ "program": {
+  "intro": [
+   "Food Intel Forum",
+   "ediția a IX 6-8 mai 2026"
+  ],
+  "days": [
+   {
+    "day": "Miercuri, 6 mai 2026",
+    "sessions": [
+     {
+      "start": "17:30",
+      "end": "19:30",
+      "title": "ClubLeaderSpace x FoodIntelForum – Managing uncertainty. Resilient financial growth in higher cost environment. Supply chain disruption and risk financing.",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "VIP, sponsori, parteneri – acces exclusiv."
+        ]
+       }
+      ]
+     }
+    ],
+    "note": ""
+   },
+   {
+    "day": "Joi, 7 mai 2026",
+    "sessions": [
+     {
+      "start": "9:00",
+      "end": "9:30",
+      "title": "WELCOME COFFEE ȘI EXPOZIȚIE, TESTARE CALITATE:",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Frubi; Nuts for Nuts; Rusalina; Serele SupeR; Lactate Bradet; Lactate de Ibănești; Prime Supplements; Benedek; Thymos; BunUlei"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "9:30",
+      "end": "11:00",
+      "title": "Conferință – Sustenabilitatea între intenție și realitate. Profitabilitatea în FMCG.",
+      "blocks": [
+       {
+        "label": "Locație",
+        "lines": [
+         "Universitatea de Științe Agronomice și Medicină Veterinară din București"
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Liliana Munteanu – Strategic communication advisor"
+        ]
+       },
+       {
+        "label": "Co-moderator",
+        "lines": [
+         "Rareș Stan – FoodIntelForum"
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Emanuela Neagoș – Antreprenor, Centrul General de Arhivare",
+         "Silvia Raileanu – Antreprenor, Serele SupeR",
+         "Carmen Burtea – Președinte, Comitetul Sectorial pentru Agricultură, Piscicultură și Pescuit din România & VP Partnerships PWN România",
+         "Sorin Mierlea – Președinte, InfoCons",
+         "Raul Pop – Secretar de Stat, Ministerul Mediului, Apelor și Pădurilor"
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "Dan Țone – CEO, Eutron",
+         "Ionuț Pohrib – CEO, Qualiplant",
+         "Alice Nichita – Președinte, Asociația Producătorilor de Băuturi Răcoritoare (TBC)",
+         "Alexandru Stănescu – Fermier, TO-MAK GRUP",
+         "Ionuț Olteanu – Fermier, Agromad Crops"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Marius Nan – Antreprenor, Safety Approach"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "11:00",
+      "end": "11:30",
+      "title": "COFFEE BREAK ȘI EXPOZIȚIE, TESTARE CALITATE:",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Frubi; Nuts for Nuts; Rusalina; Serele SupeR; Lactate Bradet; Lactate de Ibănești; Prime Supplements; Benedek; Thymos; BunUlei"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "11:30",
+      "end": "11:40",
+      "title": "Deschidere oficială:",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Leontin Dinulescu – Președinte, BucharestFoodSummit. „Laudatio” parteneri și sponsori.",
+         "Sorin Cîmpeanu – Rector, USAMV București"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "11:40",
+      "end": "14:00",
+      "title": "Conferință – Shorter supply chains, risk management and financing. Strategic investments. Profitability and crisis.",
+      "blocks": [
+       {
+        "label": "Teme",
+        "lines": [
+         "Modele de finanțare în context volatil: fonduri europene și capital privat în cadrul Uniunii Europene",
+         "Industrializarea agriculturii și lanțurile de valoare: investiții și competitivitate agroalimentară",
+         "Optimizarea marjelor în lanțul agroalimentar: de la producție la retail"
+        ]
+       },
+       {
+        "label": "Locație",
+        "lines": [
+         "Universitatea de Științe Agronomice și Medicină Veterinară din București"
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Leontin Dinulescu – Președinte, BucharestFoodSummit"
+        ]
+       },
+       {
+        "label": "Co-moderator",
+        "lines": [
+         "Cristian Găina – Vicepreședinte, AMCOR"
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Sorin Cîmpeanu – Rector, USAMV București",
+         "Tiberiu Dănețiu – Board Member, Auchan",
+         "Nicu Vasile – Președinte, Asociația Marilor Cultivatori de Floarea-Soarelui",
+         "Varujan Vosganian – Președinte, Uniunea Armenilor din România",
+         "Ion Biriș - Antrepernor, BDG Import Export",
+         "Gabriel Biriș – Fondator, The Tax Institute",
+         "Viorel Băltărețu – Secretar de stat, Ministerul Economiei, Digitalizării, Antreprenoriatului și Turismului",
+         "Emanuela Mihaela Savu – Director General, Institutul Bancar Roman"
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "Marius Badea – Antreprenor, Lactate Bradet",
+         "David Todoran – Antreprenor, Lactate de Ibănești",
+         "Petre Roman – Președinte, SWISS UMEF Geneva & fost Prim-ministru al României",
+         "Teodora Vana – Grădina Snagov",
+         "Mihai Anghel – Radio Timișoara",
+         "Darius Georgiu – Vicepreședinte, Camera de Comerț Timișoara",
+         "Mihai Toader – Director Produs FMGC, Auchan"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Ionuț Pohrib – CEO, Qualiplant",
+         "Tommaso Serrano – CEO, Vectr Fresh",
+         "Călin Badea – Antreprenor, Lactate Bradet"
+        ]
+       }
+      ]
+     }
+    ],
+    "note": "Strategii de finanțare, optimizarea marjelor și sustenabilitate"
+   },
+   {
+    "day": "Vineri, 8 mai 2026",
+    "sessions": [
+     {
+      "start": "9:00",
+      "end": "9:30",
+      "title": "WELCOME COFFEE ȘI EXPOZIȚIE, TESTARE CALITATE:",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Frubi; Nuts for Nuts; Rusalina; Serele SupeR; Lactate Bradet; Lactate de Ibănești; Prime Supplements; Benedek; Thymos; BunUlei"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "9:30",
+      "end": "11:00",
+      "title": "Workshop – Tehnologie AI și influența ei în business-ul din România și Europa Centrală și de Sud-Est",
+      "blocks": [
+       {
+        "label": "Locație",
+        "lines": [
+         "Academia de Studii Economice din București"
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Gianina Negreanu – Head of Communication, Radio România"
+        ]
+       },
+       {
+        "label": "Co-moderator",
+        "lines": [
+         "Rareș Stan – FoodIntelForum, Andreea Calcan – ClubLeaderSpace"
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Arthur Habicht – Chief Tehnology Officer, Sedimentum. Elveția",
+         "Dan Țone – CEO, Eutron",
+         "Dan Câmpean – Director, DNSC",
+         "Varujan Pambuccian – Lider, Grupul parlamentar al minorităţilor naţionale din Camera Deputatilor"
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "Gheorghe Hurduzeu – Președinte, Senatul universitar ASE",
+         "Ben Oni Ardelean – Președinte, Academia de Leadership Politic",
+         "Florin Uțică – Consilier, Directoratul Național de Securitate Cibernetică",
+         "Laura Popescu – Decan Facultatea de marketing, ASE",
+         "Petre Daea – Fost ministru, MADR",
+         "Carmen Burtea – Președinte, Comitetul Sectorial APPR"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Marius Nan – Antreprenor, Safety Approach",
+         "Mircea Burtea – Fermier"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "11:00",
+      "end": "11:30",
+      "title": "COFFEE BREAK ȘI EXPOZIȚIE, TESTARE CALITATE:",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Frubi; Nuts for Nuts; Rusalina; Serele SupeR; Lactate Bradet; Lactate de Ibănești; Prime Supplements; Benedek; Thymos; BunUlei"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "11:30",
+      "end": "11:40",
+      "title": "Leontin Dinulescu – Președinte, BucharestFoodSummit. „Laudatio” parteneri și sponsori.",
+      "blocks": []
+     },
+     {
+      "start": "11:40",
+      "end": "14:00",
+      "title": "Conferință – Construcția brandurilor naționale și regionale. Import, Export, Nearshoring. Securitate regională.",
+      "blocks": [
+       {
+        "label": "Teme",
+        "lines": [
+         "Piețe strategice pentru export în Europa de Sud-Est",
+         "Integrarea României în lanțurile regionale de aprovizionare din Uniunea Europeană",
+         "Produse românești cu tracțiune imediată și blocajele care le limitează scalarea"
+        ]
+       },
+       {
+        "label": "Locație",
+        "lines": [
+         "Sala de lectură Virgil Madgearu – Academia de Studii Economice din București"
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Nicolae Istudor – Rector, Academia de Studii Economice București"
+        ]
+       },
+       {
+        "label": "Co-moderator",
+        "lines": [
+         "Lia Epure – Director, Ziua de Vest. Leontin Dinulescu – Președinte, BucharestFoodSummit"
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Florin Stănică – Președinte, Academia de Științe Agricole și Silvice „Gheorghe Ionescu-Șișești”",
+         "Ionuț Pohrib – CEO, Qualiplant",
+         "Tommaso Serrano – CEO, Vectr Fresh",
+         "Emanuela Neagoș – Director Comercial, Centrul General de Arhivare",
+         "Ana Maria Mihăescu – Antreprenor, Castel Salbek",
+         "Simona Neumann – Director General, Visit Timiș",
+         "Daniel Constantin – Președinte, Agenția Română pentru Investiții și Comerț Exterior"
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "Nicu Vasile – Fermier, Agrolife",
+         "David Todoran – Antreprenor, Lactate de Ibănești",
+         "Gheorghe Hurduzeu – Președinte, Senatul ASE",
+         "Alexandru Baciu – Fermier, Ferma Baciu & Vicepreședinte, LAPAR",
+         "Diana Ionescu – Senior Business Advisor, Accenture"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Marius Nan – Antreprenor, Safety Approach",
+         "Horațiu Neagoș – Antreprenor, Centrul General de Arhivare",
+         "Marius Badea – Antreprenor, Lactate Bradet"
+        ]
+       }
+      ]
+     }
+    ],
+    "note": ""
+   }
+  ],
+  "testimonials": [
+   {
+    "name": "Răzvan Teodorescu",
+    "role": "Prorector USAMV București",
+    "quote": "Participăm la FoodIntelForum pentru că este platforma care strânge actorii importanți din mediul academic, economic și politic la ‘cursul’ pentru strategia de dezvoltare a agriculturii."
+   },
+   {
+    "name": "Călin Costinaș",
+    "role": "Deputy CEO, Profi",
+    "quote": "Food Intel Forum este mediul în care se întâlnesc, foarte natural și prietenos, retaileri cu producători, autorități cu producători, politicieni. Este un mediu în care înțelegem perspectivele la 360 de grade. Este un mediu în care există dialog, învățăm să ne ascultăm reciproc și să vedem că aceeași realitate are mai multe fețe și că este natural ca fiecare să-și protejeze afacerile. Aceste evenimente mediază și ajută fiecare parte să înțeleagă și perspectiva cealaltă, astfel încât dialogul să fie mai ușor în această formă"
+   },
+   {
+    "name": "Răzvan Gălățan",
+    "role": "Director Operațional, Goodwill Consulting România",
+    "quote": "Am participat în 2023 pentru prima data la FoodIntelForum ca partener și membru al panelului de finanțare în care am discutat aplicat oportunitățile de finanțare pentru zona agroalimentară. Am descoperit o comunitate de oameni activi și extrem de interesați de dezvoltarea afacerilor de pe lanțul alimentar integrat"
+   },
+   {
+    "name": "Conf. Univ. Dr. Ben-Oni Ardelean",
+    "role": "Deputat, Președinte Academia de Leadership Politic",
+    "quote": "FoodIntelForum este un bun-necesar în spectrul societal, o platformă-program de dezbatere și relaționare, care aduce laolaltă toți actorii interesați, respectiv producătorii și consumatorii, teoreticienii și politicienii. Conceptul de think-tank aplicat generează o entitate puternică de progres, respectiv FoodIntelForum, fiindcă doar prin interacțiune sectorială, introducerea în dezbatere a diverselor perspective și pragmatismul agenților economici, se poate ajunge la o calitate superioară vieții și bunăstare"
+   },
+   {
+    "name": "Gabriel Biriș",
+    "role": "Casa de Avocatură Biriș-Goran",
+    "quote": "Susținem și ediția a 5-a a FoodIntelForum pentru că este platforma care stimulează dezvoltarea accelerată a business-ului din România, dezvoltarea cooperarii între producatori și retaileri dar și asocierea între fermieri."
+   },
+   {
+    "name": "Nicușor Șerban",
+    "role": "Proprietar, Lăptăria cu Caimac",
+    "quote": "FoodIntelForum este pentru toți fermierii din Clubul nostru un excelent prilej de acces la participanți de vârf din tehnologie, finanțare și retail. De aceea suntem parteneri apropiați și activi, și anul acesta."
+   },
+   {
+    "name": "Petre Roman",
+    "role": "Președinte SWISS UMEF University",
+    "quote": "FoodIntelForum reușește, de multă vreme, să aducă împreună profesioniști și politicieni care dezbat urgentele și acutele teme ale agriculturii și alimentației, astfel ca gândirea să fie folositoare oamenilor și umanității în globalitatea ei actuală."
+   }
+  ]
+ },
+ "gallery": [
+  {
+   "img": "gallery/01.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/02.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/03.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/04.webp",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "img": "gallery/05.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/06.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/07.webp",
+   "w": 1564,
+   "h": 832
+  },
+  {
+   "img": "gallery/08.webp",
+   "w": 1543,
+   "h": 681
+  },
+  {
+   "img": "gallery/09.webp",
+   "w": 1600,
+   "h": 589
+  },
+  {
+   "img": "gallery/10.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/11.webp",
+   "w": 678,
+   "h": 762
+  },
+  {
+   "img": "gallery/12.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/13.webp",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "img": "gallery/14.webp",
+   "w": 1200,
+   "h": 800
+  }
+ ],
+ "logo": {
+  "img": "logo.webp",
+  "w": 640,
+  "h": 169
+ }
+}

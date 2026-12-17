@@ -1,0 +1,1010 @@
+{
+ "source": "https://bucharestfoodsummit.ro/",
+ "speakers": [
+  {
+   "name": "Daniel Constantin",
+   "role": "Agenția Română pentru Investiții și Comerț Exterior",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2021/10/Daniel-Constantin.jpg",
+   "id": "daniel-constantin",
+   "img": "speakers/daniel-constantin.webp"
+  },
+  {
+   "name": "Ionuț Ardeleanu",
+   "role": "Auchan România",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/06/Ionut-Ardeleanu-Auchan.png",
+   "id": "ionut-ardeleanu",
+   "img": "speakers/ionut-ardeleanu.webp"
+  },
+  {
+   "name": "Sorin Cîmpeanu",
+   "role": "USAMV București",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2023/08/sorin-cimpeanu-2.jpg",
+   "id": "sorin-cimpeanu",
+   "img": "speakers/sorin-cimpeanu.webp"
+  },
+  {
+   "name": "Csaba Lajos Békési",
+   "role": "ANPC",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/08/Csaba-Bekesi.jpg",
+   "id": "csaba-lajos-bekesi",
+   "img": "speakers/csaba-lajos-bekesi.webp"
+  },
+  {
+   "name": "Florin Stănică",
+   "role": "ASAS",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/06/Florin-Stanica-2.jpg",
+   "id": "florin-stanica",
+   "img": "speakers/florin-stanica.webp"
+  },
+  {
+   "name": "Gabriel Biriș",
+   "role": "Biriș Goran Legal & Tax",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2023/07/Gabriel-Biris-2.png",
+   "id": "gabriel-biris",
+   "img": "speakers/gabriel-biris.webp"
+  },
+  {
+   "name": "Sorin Mierlea",
+   "role": "InfoCons",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/06/Sorin-Mierlea.jpg",
+   "id": "sorin-mierlea",
+   "img": "speakers/sorin-mierlea.webp"
+  },
+  {
+   "name": "Ion Biriș",
+   "role": "LOFT & Organizația HORA",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2019/10/Ion-Biris.jpg",
+   "id": "ion-biris",
+   "img": "speakers/ion-biris.webp"
+  },
+  {
+   "name": "Emil Dumitru",
+   "role": "MADR",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2019/08/emil-dumitru.jpg",
+   "id": "emil-dumitru",
+   "img": "speakers/emil-dumitru.webp"
+  },
+  {
+   "name": "Bogdan Chirițoiu",
+   "role": "Consiliul Concurenței",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2023/08/Bogdan-Chiritoiu-2.webp",
+   "id": "bogdan-chiritoiu",
+   "img": "speakers/bogdan-chiritoiu.webp"
+  },
+  {
+   "name": "Costel Negricea",
+   "role": "Universitatea Româno-Americană",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2024/08/Costel-Negricea-2.jpg",
+   "id": "costel-negricea",
+   "img": "speakers/costel-negricea.webp"
+  },
+  {
+   "name": "Traian Halalai",
+   "role": "Exim Banca Românească",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/07/Traian-Halalai-2.jpg",
+   "id": "traian-halalai",
+   "img": "speakers/traian-halalai.webp"
+  },
+  {
+   "name": "Feliciu Paraschiv",
+   "role": "ANCMMR",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/07/Feliciu-Paraschiv.jpg",
+   "id": "feliciu-paraschiv",
+   "img": "speakers/feliciu-paraschiv.webp"
+  },
+  {
+   "name": "Silvia Răileanu",
+   "role": "Serele SupeR",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/07/Silvia-Raileanu-3.jpeg",
+   "id": "silvia-raileanu",
+   "img": "speakers/silvia-raileanu.webp"
+  },
+  {
+   "name": "Alexandru Bociu",
+   "role": "ANSVSA",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/07/Alexandru-Bociu.jpg",
+   "id": "alexandru-bociu",
+   "img": "speakers/alexandru-bociu.webp"
+  },
+  {
+   "name": "Cristina Chiriac",
+   "role": "Confederația Națională pentru Antreprenoriat Feminin",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/08/Cristina-Chiriac.webp",
+   "id": "cristina-chiriac",
+   "img": "speakers/cristina-chiriac.webp"
+  },
+  {
+   "name": "Tánczos Barna",
+   "role": "Ministru interimar, Ministerul Agriculturii și Dezvoltării Rurale",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Barna-tanczos.jpg",
+   "id": "tanczos-barna",
+   "img": "speakers/tanczos-barna.webp"
+  },
+  {
+   "name": "George Tuță",
+   "role": "Primar, Primăria sectorului 1",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Tuta-George.jpg",
+   "id": "george-tuta",
+   "img": "speakers/george-tuta.webp"
+  },
+  {
+   "name": "Bogdan Popovici",
+   "role": "ClubLeaderSpace",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2024/10/Bogdan.jpg",
+   "id": "bogdan-popovici",
+   "img": "speakers/bogdan-popovici.webp"
+  },
+  {
+   "name": "Horațiu Neagoș",
+   "role": "Centrul General de Arhivare",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2025/06/Horatiu-Neagos.jpg",
+   "id": "horatiu-neagos",
+   "img": "speakers/horatiu-neagos.webp"
+  },
+  {
+   "name": "Roxana Spulber",
+   "role": "Institutul de Cercetare Dezvoltare Apicolă",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Roxana-Spulber.jpg",
+   "id": "roxana-spulber",
+   "img": "speakers/roxana-spulber.webp"
+  },
+  {
+   "name": "Călin Cozma",
+   "role": "FPIOR",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Calin-Cozma.jpg.jpeg",
+   "id": "calin-cozma",
+   "img": "speakers/calin-cozma.webp"
+  },
+  {
+   "name": "Mioara Costache",
+   "role": "Institutul de Cercetare Dezvoltare Piscicolă Nucet",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Mioara-Costache.jpg",
+   "id": "mioara-costache",
+   "img": "speakers/mioara-costache.webp"
+  },
+  {
+   "name": "Tiberiu Dănețiu",
+   "role": "Auchan România",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2025/06/Tiberiu-Danetiu-4.jpeg",
+   "id": "tiberiu-danetiu",
+   "img": "speakers/tiberiu-danetiu.webp"
+  },
+  {
+   "name": "Ana Maria Mihăescu",
+   "role": "Castel Salbek",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2025/09/Ana-Maria-Mihaescu.jpg",
+   "id": "ana-maria-mihaescu",
+   "img": "speakers/ana-maria-mihaescu.webp"
+  },
+  {
+   "name": "Dan Țone",
+   "role": "Eutron",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2024/07/Dan-Tone.jpg",
+   "id": "dan-tone",
+   "img": "speakers/dan-tone.webp"
+  },
+  {
+   "name": "Emanuela Savu",
+   "role": "Institutul Bancar Român",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Emanuela-Savu.jpeg",
+   "id": "emanuela-savu",
+   "img": "speakers/emanuela-savu.webp"
+  },
+  {
+   "name": "Viorel Oltenacu",
+   "role": "Stațiunea de Cercetare Pomicola Băneasa",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Viorel-Oltenacu.jpeg",
+   "id": "viorel-oltenacu",
+   "img": "speakers/viorel-oltenacu.webp"
+  },
+  {
+   "name": "Adrian Chesnoiu",
+   "role": "AFIR",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2023/07/Adrian-Chesnoiu-2.jpeg",
+   "id": "adrian-chesnoiu",
+   "img": "speakers/adrian-chesnoiu.webp"
+  },
+  {
+   "name": "David Todoran",
+   "role": "Mirdatod Ibănești",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2022/08/David-Todoran.jpg",
+   "id": "david-todoran",
+   "img": "speakers/david-todoran.webp"
+  },
+  {
+   "name": "Nicolae Vasile",
+   "role": "Profarma Holding",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2023/09/Nicolae-Vasile-Lapar1.png",
+   "id": "nicolae-vasile",
+   "img": "speakers/nicolae-vasile.webp"
+  },
+  {
+   "name": "Alexandru Baciu",
+   "role": "Ferma Baciu",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2022/08/alexandru-baciu-.jpg",
+   "id": "alexandru-baciu",
+   "img": "speakers/alexandru-baciu.webp"
+  },
+  {
+   "name": "Varujan Vosganian",
+   "role": "Camera Deputatilor",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2024/09/Varujan-Vosganian-3.jpeg",
+   "id": "varujan-vosganian",
+   "img": "speakers/varujan-vosganian.webp"
+  },
+  {
+   "name": "Dumitru Prunariu",
+   "role": "Fundația Cosmonaut",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Dumtru-Prunariu.jpeg",
+   "id": "dumitru-prunariu",
+   "img": "speakers/dumitru-prunariu.webp"
+  },
+  {
+   "name": "Dan Cîmpean",
+   "role": "DNSC",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Dan-Cimpean.jpg.jpeg",
+   "id": "dan-cimpean",
+   "img": "speakers/dan-cimpean.webp"
+  },
+  {
+   "name": "Carmen Burtea",
+   "role": "CSAPPR",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Carmen-Burtea-2-1.png",
+   "id": "carmen-burtea",
+   "img": "speakers/carmen-burtea.webp"
+  },
+  {
+   "name": "Marius Badea",
+   "role": "Lactate Brădet",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Marius-Badea-Bradet.png",
+   "id": "marius-badea",
+   "img": "speakers/marius-badea.webp"
+  },
+  {
+   "name": "Zoltan Kovacs",
+   "role": "Benedek",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Kovacs-Zoltan-.jpeg",
+   "id": "zoltan-kovacs",
+   "img": "speakers/zoltan-kovacs.webp"
+  },
+  {
+   "name": "Gheorghe Hurduzeu",
+   "role": "ASE București",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2019/10/Hurduzeu.jpg",
+   "id": "gheorghe-hurduzeu",
+   "img": "speakers/gheorghe-hurduzeu.webp"
+  },
+  {
+   "name": "Sorin Freciu",
+   "role": "Money.ro",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2024/07/Sorin-Freciu.png",
+   "id": "sorin-freciu",
+   "img": "speakers/sorin-freciu.webp"
+  },
+  {
+   "name": "Răzvan Savaliuc",
+   "role": "Lumea Banilor",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2020/08/Razvan-Savaliuc-1.jpeg",
+   "id": "razvan-savaliuc",
+   "img": "speakers/razvan-savaliuc.webp"
+  },
+  {
+   "name": "Bogdan Călin",
+   "role": "Warehouse Design Systems",
+   "src": "http://bucharestfoodsummit.ro/wp-content/uploads/2026/10/Bogdan-Calin-1.jpg",
+   "id": "bogdan-calin",
+   "img": "speakers/bogdan-calin.webp"
+  }
+ ],
+ "sponsors": [
+  {
+   "tier": "Sponsor Platinum",
+   "items": [
+    {
+     "name": "Smart Home Development",
+     "url": "http://www.smarthomedevelopment.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2022/10/Smart-Home-300x300.png",
+     "img": "logos/smart-home-development.webp",
+     "w": 220,
+     "h": 220
+    }
+   ]
+  },
+  {
+   "tier": "Sponsori Panel",
+   "items": [
+    {
+     "name": "Serele SupeR",
+     "url": "https://www.facebook.com/people/Serele-SupeR/100063612788715/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/08/serele-Super-300x300.jpg",
+     "img": "logos/serele-super.webp",
+     "w": 219,
+     "h": 220
+    }
+   ]
+  },
+  {
+   "tier": "Sponsori Sustenabilitate",
+   "items": [
+    {
+     "name": "Eutron Invest România",
+     "url": "https://www.eutron.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2023/08/eutron-1000x1000-2-300x104.jpg",
+     "img": "logos/eutron-invest-romania.webp",
+     "w": 360,
+     "h": 83
+    },
+    {
+     "name": "Centrul General de Arhivare",
+     "url": "https://cgarhivare.ro/ro",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2024/08/Centrul-General-de-Arhivare-300x72.jpg",
+     "img": "logos/centrul-general-de-arhivare.webp",
+     "w": 360,
+     "h": 84
+    }
+   ]
+  },
+  {
+   "tier": "Brand & Product Exposure",
+   "items": [
+    {
+     "name": "Mirdatod – Lactate de Ibănești",
+     "url": "https://mirdatod.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2024/07/Mirdatod-mic-300x98.jpg",
+     "img": "logos/mirdatod-lactate-de-ibanesti.webp",
+     "w": 350,
+     "h": 114
+    },
+    {
+     "name": "Lactate Brădet",
+     "url": "https://lactatebradet.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2024/07/Bradet-300x203.png",
+     "img": "logos/lactate-bradet.webp",
+     "w": 327,
+     "h": 220
+    },
+    {
+     "name": "Benedek",
+     "url": "https://benedek.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/08/Benedek.jpeg",
+     "img": "logos/benedek.webp",
+     "w": 300,
+     "h": 99
+    },
+    {
+     "name": "BunUlei",
+     "url": "https://www.facebook.com/people/Bunulei/61577922913675/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/08/Bunulei-300x300.png",
+     "img": "logos/bunulei.webp",
+     "w": 360,
+     "h": 129
+    },
+    {
+     "name": "Warehouse Design Systems",
+     "url": "https://www.wdsystems.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/08/Warehouse-2-300x150.png",
+     "img": "logos/warehouse-design-systems.webp",
+     "w": 360,
+     "h": 93
+    }
+   ]
+  },
+  {
+   "tier": "Expozanți",
+   "items": [
+    {
+     "name": "Cuptorul din Poveste",
+     "url": "https://cuptoruldinpoveste.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Cuptorul-din-poveste-300x300.png",
+     "img": "logos/cuptorul-din-poveste.webp",
+     "w": 360,
+     "h": 201
+    }
+   ]
+  },
+  {
+   "tier": "Parteneri",
+   "items": [
+    {
+     "name": "Academia de Științe Agricole și Silvice (ASAS)",
+     "url": "https://www.asas.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2022/08/ASAS-mic-300x300.jpg",
+     "img": "logos/academia-de-stiinte-agricole-si-silvice-.webp",
+     "w": 176,
+     "h": 220
+    },
+    {
+     "name": "USAMV București",
+     "url": "https://usamv.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2022/08/USAMV-Bucuresti-1.jpg",
+     "img": "logos/usamv-bucuresti.webp",
+     "w": 151,
+     "h": 200
+    },
+    {
+     "name": "Asociația Castel Salbek",
+     "url": "https://www.asociatiacastelsalbek.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2025/08/castel-salbek.png",
+     "img": "logos/asociatia-castel-salbek.webp",
+     "w": 223,
+     "h": 220
+    },
+    {
+     "name": "ASE București",
+     "url": "https://www.ase.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2022/08/ASE-2-300x300.png",
+     "img": "logos/ase-bucuresti.webp",
+     "w": 347,
+     "h": 220
+    },
+    {
+     "name": "Biriș Goran",
+     "url": "https://birisgoran.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2022/10/Biris-Goran-nou-300x90.png",
+     "img": "logos/biris-goran.webp",
+     "w": 360,
+     "h": 72
+    },
+    {
+     "name": "Auchan România",
+     "url": "https://www.auchan.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2023/07/Auchan-orizontal-300x73.jpg",
+     "img": "logos/auchan-romania.webp",
+     "w": 360,
+     "h": 87
+    },
+    {
+     "name": "Universitatea Româno-Americană",
+     "url": "https://www.rau.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2024/09/Universitatea-Romano-Americana-300x146.png",
+     "img": "logos/universitatea-romano-americana.webp",
+     "w": 360,
+     "h": 130
+    },
+    {
+     "name": "CSAR",
+     "url": "",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/09/CSAR-300x111.png",
+     "img": "logos/csar.webp",
+     "w": 360,
+     "h": 123
+    },
+    {
+     "name": "Alianța pentru Agricultură și Cooperare",
+     "url": "",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Alianta-pt-agricultura.pdf-300x300.png",
+     "img": "logos/alianta-pentru-agricultura-si-cooperare.webp",
+     "w": 220,
+     "h": 220
+    },
+    {
+     "name": "Agrofish",
+     "url": "",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/09/Agrofish-300x263.jpeg",
+     "img": "logos/agrofish.webp",
+     "w": 217,
+     "h": 220
+    },
+    {
+     "name": "CSAPPR – Comitetul Sectorial pentru Agricultură, Piscicultură și Pescuit",
+     "url": "",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/09/CSAPPR-300x300.png",
+     "img": "logos/csappr-comitetul-sectorial-pentru-agricu.webp",
+     "w": 220,
+     "h": 220
+    }
+   ]
+  },
+  {
+   "tier": "Parteneri media",
+   "items": [
+    {
+     "name": "FoodBiz",
+     "url": "https://foodbiz.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2018/09/logo-2-FOODbiz-1-300x261.jpg",
+     "img": "logos/foodbiz.webp",
+     "w": 360,
+     "h": 77
+    },
+    {
+     "name": "Agro Standard",
+     "url": "https://www.agrostandard.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2020/08/Agro-Standard-1811x1575-300x261.png",
+     "img": "logos/agro-standard.webp",
+     "w": 360,
+     "h": 81
+    },
+    {
+     "name": "Economistul",
+     "url": "https://www.economistul.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2018/09/logo-6-ECONOMISTUL-1-300x261.jpg",
+     "img": "logos/economistul.webp",
+     "w": 360,
+     "h": 75
+    },
+    {
+     "name": "Capital",
+     "url": "https://www.capital.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2024/07/Capital-300x94.png",
+     "img": "logos/capital.webp",
+     "w": 360,
+     "h": 106
+    },
+    {
+     "name": "Infofinanciar",
+     "url": "https://www.infofinanciar.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2024/07/Infofinanciar-300x69.png",
+     "img": "logos/infofinanciar.webp",
+     "w": 360,
+     "h": 76
+    },
+    {
+     "name": "Money.ro",
+     "url": "https://www.money.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/08/moeny-ro-x2-300x91.png",
+     "img": "logos/money-ro.webp",
+     "w": 360,
+     "h": 110
+    },
+    {
+     "name": "Evenimentul Zilei",
+     "url": "https://evz.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2020/10/evz.ro-380x380-300x300.jpg",
+     "img": "logos/evenimentul-zilei.webp",
+     "w": 325,
+     "h": 79
+    },
+    {
+     "name": "Ziua de Vest",
+     "url": "https://www.ziuadevest.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2024/07/Ziua-de-vest-Timisoara-300x85.jpeg",
+     "img": "logos/ziua-de-vest.webp",
+     "w": 360,
+     "h": 102
+    },
+    {
+     "name": "Lumea Banilor",
+     "url": "https://luba.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2020/08/LuBa-1811x1575-300x261.png",
+     "img": "logos/lumea-banilor.webp",
+     "w": 360,
+     "h": 36
+    },
+    {
+     "name": "#RomâniaFuncționează",
+     "url": "https://www.youtube.com/channel/UC1tuOj0goFKEnxyOCzz4JKA",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2020/08/Romania-Functioneaza-1811x1575-300x261.png",
+     "img": "logos/romaniafunctioneaza.webp",
+     "w": 360,
+     "h": 186
+    },
+    {
+     "name": "Radio România",
+     "url": "https://www.srr.ro/",
+     "src": "https://bucharestfoodsummit.ro/wp-content/uploads/2026/08/Radio-Romania.svg_-300x135.webp",
+     "img": "logos/radio-romania.webp",
+     "w": 308,
+     "h": 125
+    }
+   ]
+  }
+ ],
+ "program": {
+  "intro": [
+   "Bucharest Food Summit",
+   "Ediția a IX-a, 23-25 septembrie 2026"
+  ],
+  "days": [
+   {
+    "day": "Luni, 21 septembrie 2026",
+    "sessions": [
+     {
+      "start": "15:00",
+      "end": "17:00",
+      "title": "Workshop – “Viitorul imediat al afacerilor în Europa.”",
+      "blocks": []
+     }
+    ],
+    "note": ""
+   },
+   {
+    "day": "Miercuri, 23 septembrie 2026",
+    "sessions": [
+     {
+      "start": "17:30",
+      "end": "19:30",
+      "title": "ClubLeaderSpace x BucharestFoodSummit – “Noi norme de competitivitate în economia României și economia Sud-Est Europeană. Rolul regiunilor în dezvoltarea de business.”",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "VIP, sponsori, parteneri – acces exclusiv"
+        ]
+       }
+      ]
+     }
+    ],
+    "note": ""
+   },
+   {
+    "day": "Joi, 24 septembrie 2026",
+    "sessions": [
+     {
+      "start": "9:00",
+      "end": "9:30",
+      "title": "Happy networking",
+      "blocks": [
+       {
+        "label": "Expoziție și testare calitate",
+        "lines": [
+         "Serele SupeR – „Roșii cu gust de roșii”",
+         "Lactate Brădet – „Lactate deosebite, simbol al Argeșului”",
+         "Lactate de Ibănești – „Tradiție și calitate din inima Transilvaniei”",
+         "Bunulei – „Bun în toate. Bun pentru cei dragi”",
+         "Benedek – „Gust bun de carne din Secuime”",
+         "ComCereal – “Copt cu grijă. Ca-n povești.”"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "09:30",
+      "end": "11:00",
+      "title": "Conferință: “Siguranță alimentară: de la cercetare la revitalizarea producției locale. Redistribuirea resurselor limitate pentru reprofesionalizarea forței de muncă și integrarea lanțului alimentar. Cooperare modernă pentru marje tradiționale”",
+      "blocks": [
+       {
+        "label": "Locație",
+        "lines": [
+         "Academia de Științe Agricole și Silvice „Gheorghe Ionescu-Șișești”"
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Florin Stănică – Președinte, Academia de Științe Agricole și Silvice „Gheorghe Ionescu-Șișești”"
+        ]
+       },
+       {
+        "label": "Co-moderator",
+        "lines": [
+         "Carmen Burtea – Președinte, Comitetul Sectorial pentru Agricultură, Piscicultură și Pescuit din România"
+        ]
+       },
+       {
+        "label": "Co-moderator",
+        "lines": [
+         "Rareș Stan – BucharestFoodSummit"
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Roxana Spulber – Director, Institutul de Cercetare Dezvoltare Apicolă: „Soluții pentru protejarea producției locale și stimularea consumului de miere românească”",
+         "Mioara Costache – Director, Institutul de Cercetare Dezvoltare Piscicolă Nucet: „Acva-cultura durabilă – soluții pentru securitatea alimentară a viitorului”",
+         "David Todoran – Antreprenor, Lactate de Ibănești",
+         "Damian Dragomir – Director științific, Stațiunea de Cercetare Dezvoltare Pomicolă Băneasa: “AgRI 2040 începe din teren: de la problemele fermierilor la cercetare, testare și inovare în condiții reale”",
+         "Viorel Oltenacu – Director Executiv, Stațiunea de Cercetare Dezvoltare Pomicola Băneasa: “AgRI 2040 și cercetarea agricolă: prioritizarea resurselor pentru o producție locală com-petitivă și rezilientă”",
+         "Radu Mihailov – Președinte Bio Top Romania, Vicepreședinte COPA-COGECA",
+         "Nastasia Belc – Director General, Institutul Național de Cercetare Dezvoltare pentru Bioresurse Alimentare: “Priorități și tendințe la nivel european privind sistemul alimentar. Inițiativa Food 2040”",
+         "Gheorghe Cârciu – Membru, Comisia de Agricultura si Dezvoltare Rurala in Parlamentul European",
+         "Sorin Mierlea – Președinte, InfoCons"
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "Emanuela Mihaela Savu – Director General, Institutul Bancar Român",
+         "Marius Badea – Antreprenor, Lactate Brădet",
+         "Dorin Sumedrea – Vicepreședinte, Academia de Științe Agricole și Silvice „Gheorghe Ionescu-Sișești”"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Marius Nan – Antreprenor, Safety Approach",
+         "Ionela Răboj – Antreprenor, BUNULEI"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "11:00",
+      "end": "11:30",
+      "title": "Happy break",
+      "blocks": [
+       {
+        "label": "Expoziție și testare calitate",
+        "lines": [
+         "ComCereal – “Copt cu grijă. Ca-n povești.”",
+         "Serele SupeR – „Roșii cu gust de roșii”",
+         "Lactate Brădet – „Lactate deosebite, simbol al Argeșului”",
+         "Lactate de Ibănești – „Tradiție și calitate din inima Transilvaniei”",
+         "Bunulei – „Bun în toate. Bun pentru cei dragi”",
+         "Benedek – „Gust bun de carne din Secuime”"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "11:30",
+      "end": "14:00",
+      "title": "Conferință – „Soluții imediate pentru protecția și creșterea marjei în lanțul alimentar.”",
+      "blocks": [
+       {
+        "label": "Locație",
+        "lines": [
+         "Academia de Științe Agricole și Silvice „Gheorghe Ionescu-Șișești”"
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Florin Stănică – Președinte, Academia de Științe Agricole și Silvice „Gheorghe Ionescu-Șișești”"
+        ]
+       },
+       {
+        "label": "Co-moderator",
+        "lines": [
+         "Leontin Dinulescu – Președinte, BucharestFoodSummit"
+        ]
+       },
+       {
+        "label": "11:30 · Deschidere oficială BucharestFoodSummit",
+        "lines": [
+         "Leontin Dinulescu – Președinte, BucharestFoodSummit: „Laudatio” parteneri și sponsori."
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Nicu Vasile – Fermier, Profarma Holding: “3 propuneri pentru creșterea imediată a marjei de profit a fermierilor”",
+         "Alexandru Baciu – Fermier, Ferma Baciu: “3 soluții de eficientizare pentru fermele de animale și de păsări”",
+         "Constantin Boștina – Președinte, ASPES: “Micul și marele fermier în agricultura românească”",
+         "Feliciu Paraschiv – Antreprenor, Paco Supermarket. “3 propuneri pentru retail românesc eficient, competitiv și adaptat pieței”",
+         "Bogdan Alexandrescu – Director Direcția Agri, CEC Bank",
+         "Gabriel Biriș – Co-fondator, Biris Goran Legal+Tax: “Reducerea costurilor evitabile și eficientizarea fiscală: taxare inversă, costuri de finanțare și conformare.”",
+         "Csaba Lajos Békési – Președinte, ANPC: “Trasabilitate, siguranță și transparență – de la originea produselor la reducerea risipei alimentare”"
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "Varujan Pambuccian – Deputat, Comisia pentru știință și tehnologie din Camera Deputaților",
+         "Zoltán Kovács – Director General, Benedek",
+         "Dan Țone – Antreprenor, Eutron"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Călin Badea – Antreprenor, Lactate Bradet",
+         "Kostandi Mihai – Director Comercial, Arterimpex",
+         "Teodora Vana – Grădina Snagov"
+        ]
+       }
+      ]
+     }
+    ],
+    "note": ""
+   },
+   {
+    "day": "Vineri, 25 septembrie 2026",
+    "sessions": [
+     {
+      "start": "9:00",
+      "end": "9:30",
+      "title": "Happy networking",
+      "blocks": [
+       {
+        "label": "Expoziție și testare calitate",
+        "lines": [
+         "Benedek – „Gust bun de carne din Secuime”",
+         "ComCereal – “Copt cu grijă. Ca-n povești.”",
+         "Serele SupeR – „Roșii cu gust de roșii”",
+         "Lactate Brădet – „Lactate deosebite, simbol al Argeșului”",
+         "Lactate de Ibănești – „Tradiție și calitate din inima Transilvaniei”",
+         "Bunulei – „Bun în toate. Bun pentru cei dragi”"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "9:30",
+      "end": "11:00",
+      "title": "Conferință – “Explozia tehnologică în industria alimentară: motor de competitivitate sau amenințare pentru producție si HoReCa”",
+      "blocks": [
+       {
+        "label": "Locație",
+        "lines": [
+         "Universitatea Româno-Americană"
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Costel Negricea – Rector, Universitatea Româno-Americană"
+        ]
+       },
+       {
+        "label": "Co-moderator",
+        "lines": [
+         "Leontin Dinulescu – Președinte, BucharestFoodSummit"
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Bogdan Călin – Antreprenor, Warehouse Design Systems",
+         "Dumitru Prunariu – Președinte, Fundația Cosmonaut Dumitru Dorin Prunariu: „Tehnologii spațiale pentru agricultura românească”",
+         "Valentin Șoneriu – Președinte, FPIOR",
+         "Diana-Alisa Pașavel – Expert, Directoratul Național de Securitate Cibernetică",
+         "Varujan Pambuccian – Deputat, Comisia pentru știință și tehnologie din Camera Deputaților: “Inteligența artificială în ferma medie“"
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "George Dumitrache – Microsoft Business Unit Manager, TD SYNNEX",
+         "Dan Cimpoeru – Președinte, Asociația pentru Robotică și Inovare"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Marius Nan – Antreprenor, Safety Approach",
+         "Ionela Răboj – Antreprenor, BUNULEI"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "11:00",
+      "end": "11:30",
+      "title": "Happy break",
+      "blocks": [
+       {
+        "label": "Expoziție și testare calitate",
+        "lines": [
+         "Bunulei – „Bun în toate. Bun pentru cei dragi”",
+         "Benedek – „Gust bun de carne din Secuime”",
+         "ComCereal – “Copt cu grijă. Ca-n povești.”",
+         "Serele SupeR – „Roșii cu gust de roșii”",
+         "Lactate Brădet – „Lactate deosebite, simbol al Argeșului”",
+         "Lactate de Ibănești – „Tradiție și calitate din inima Transilvaniei”"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "11:30",
+      "end": "13:00",
+      "title": "Conferință – „Eficientizarea componentelor lanțului alimentar din România. Securitatea alimentară. Export de produse și servicii vs consum intern. Influențe asupra mediului”",
+      "blocks": [
+       {
+        "label": "Locație",
+        "lines": [
+         "Universitatea Româno-Americană"
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Leontin Dinulescu – BucharestFoodSummit"
+        ]
+       },
+       {
+        "label": "Co-moderatori",
+        "lines": [
+         "Rareș Stan – BucharestFoodSummit; Bogdan Popovici – ClubLeaderSpace"
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Teodor Mihăescu – Antreprenor, Castel Salbek",
+         "Ion Biriș – Antreprenor, LOFT",
+         "Daniel Constantin – Președinte, Agenția Română pentru Investiții și Comerț Exterior"
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "Costin Lianu – Președinte, Inter-Bio",
+         "Sorin Freciu – Antreprenor, Money.ro",
+         "Marian Cuzdrioreanu – Președinte, Ro Fish"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Emanuela Neagoș – Antreprenor, Centrul General de Arhivare",
+         "Silvia Răileanu – Antreprenor, Serele SupeR",
+         "Tulia Cășvean – Director de comunicare corporativă şi PR, Transavia Programul se actualizează permanent. Pentru ultimile noutăți, vizitați și pagina noastră pe Facebook"
+        ]
+       }
+      ]
+     }
+    ],
+    "note": ""
+   }
+  ],
+  "testimonials": []
+ },
+ "gallery": [
+  {
+   "img": "gallery/01.webp",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "img": "gallery/02.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/03.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/04.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/05.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/06.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/07.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/08.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/09.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/10.webp",
+   "w": 800,
+   "h": 1200
+  },
+  {
+   "img": "gallery/11.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/12.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/13.webp",
+   "w": 1200,
+   "h": 800
+  },
+  {
+   "img": "gallery/14.webp",
+   "w": 800,
+   "h": 1200
+  }
+ ],
+ "logo": {
+  "img": "logo.webp",
+  "w": 525,
+  "h": 139
+ }
+}

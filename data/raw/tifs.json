@@ -1,0 +1,836 @@
+{
+ "source": "https://timisoarafoodsummit.ro/",
+ "speakers": [
+  {
+   "name": "Ardelean Coraș",
+   "role": "Canamar",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/09/Ardelean-Coras.jpeg",
+   "id": "ardelean-coras",
+   "img": "speakers/ardelean-coras.webp"
+  },
+  {
+   "name": "Flavius Șerb",
+   "role": "Fermier suine",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/09/Flavius-Serb-1024x1024.jpeg",
+   "id": "flavius-serb",
+   "img": "speakers/flavius-serb.webp"
+  },
+  {
+   "name": "Florin Burculescu",
+   "role": "Cooperativa Agricolă Integrată Țara Mea",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/09/Florin-Burculescu.jpeg",
+   "id": "florin-burculescu",
+   "img": "speakers/florin-burculescu.webp"
+  },
+  {
+   "name": "Tiberiu Abraham",
+   "role": "Alföldi Sertés Mezőgazdasági Szövetkezet",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/09/Tiberiu-Abraham.jpeg",
+   "id": "tiberiu-abraham",
+   "img": "speakers/tiberiu-abraham.webp"
+  },
+  {
+   "name": "Goran Panici",
+   "role": "Comtim",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/07/Goran-Panici.jpg",
+   "id": "goran-panici",
+   "img": "speakers/goran-panici.webp"
+  },
+  {
+   "name": "Fryderyk Schiller",
+   "role": "Consulatul Republicii Polone la Timișoara",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/10/Fryderyk-Schiller.jpg",
+   "id": "fryderyk-schiller",
+   "img": "speakers/fryderyk-schiller.webp"
+  },
+  {
+   "name": "Cosmin Alin Popescu",
+   "role": "USVT „Regele Mihai I”",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/09/Cosmin-Alin-Popescu.jpg",
+   "id": "cosmin-alin-popescu",
+   "img": "speakers/cosmin-alin-popescu.webp"
+  },
+  {
+   "name": "Varujan Pambuccian",
+   "role": "Camera Deputaților",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/10/Varujan-Pambuccian-4.jpg",
+   "id": "varujan-pambuccian",
+   "img": "speakers/varujan-pambuccian.webp"
+  },
+  {
+   "name": "Ana Maria Mihăescu",
+   "role": "Asociația Castel Salbek",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2024/10/Ana-Maria-Mihaescu.jpg",
+   "id": "ana-maria-mihaescu",
+   "img": "speakers/ana-maria-mihaescu.webp"
+  },
+  {
+   "name": "Florin Drăgan",
+   "role": "Universitatea Politehnică Timișoara",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2025/10/Florin-Dragan.jpg",
+   "id": "florin-dragan",
+   "img": "speakers/florin-dragan.webp"
+  },
+  {
+   "name": "Iustin Cionca",
+   "role": "Cosiliul Județean Arad",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/11/Cionca-Arghir-Iustin-Marinel.jpg",
+   "id": "iustin-cionca",
+   "img": "speakers/iustin-cionca.webp"
+  },
+  {
+   "name": "Marilen Pirtea",
+   "role": "Universitatea de Vest Timișoara",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/07/Marilen-Pirtea.jpg",
+   "id": "marilen-pirtea",
+   "img": "speakers/marilen-pirtea.webp"
+  },
+  {
+   "name": "Ben-Oni Ardelean",
+   "role": "Political Academy",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2025/10/Ben-Oni-Ardelean-1024x1024.jpg",
+   "id": "ben-oni-ardelean",
+   "img": "speakers/ben-oni-ardelean.webp"
+  },
+  {
+   "name": "Alfred Simonis",
+   "role": "Consiliul Județean Timiș",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/07/Alfred-Simonis.jpg",
+   "id": "alfred-simonis",
+   "img": "speakers/alfred-simonis.webp"
+  },
+  {
+   "name": "Gabriel Biriș",
+   "role": "Biriș Goran Legal+Tax",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/09/Gabriel-Biris-2.png",
+   "id": "gabriel-biris",
+   "img": "speakers/gabriel-biris.webp"
+  },
+  {
+   "name": "Adrian Minea",
+   "role": "M.A.R.S.",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/09/Adrian-Minea-Fondator-MARS.jpg",
+   "id": "adrian-minea",
+   "img": "speakers/adrian-minea.webp"
+  },
+  {
+   "name": "Alin Neamțu",
+   "role": "Comisia de Verificare a Produselor 100% Originale",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/09/Alin-Neamtu-1024x1024.jpeg",
+   "id": "alin-neamtu",
+   "img": "speakers/alin-neamtu.webp"
+  },
+  {
+   "name": "Ioan Pet",
+   "role": "Facultatea de Zootehnie şi Biotehnologii Timişoara",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/09/Ioan-Pet.jpg",
+   "id": "ioan-pet",
+   "img": "speakers/ioan-pet.webp"
+  },
+  {
+   "name": "Dumitru Prunariu",
+   "role": "International Academy of Astronautics",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/10/Dumtru-Prunariu.jpeg",
+   "id": "dumitru-prunariu",
+   "img": "speakers/dumitru-prunariu.webp"
+  },
+  {
+   "name": "Dan Țone",
+   "role": "Eutron Invest România",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2024/07/Dan-Tone.jpg",
+   "id": "dan-tone",
+   "img": "speakers/dan-tone.webp"
+  },
+  {
+   "name": "Leontin Dinulescu",
+   "role": "Food Intel Forum",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2023/11/Leontin-Dinulescu-patrat.jpg",
+   "id": "leontin-dinulescu",
+   "img": "speakers/leontin-dinulescu.webp"
+  },
+  {
+   "name": "Emanuela Neagoș",
+   "role": "Centrul General de Arhivare",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/10/Emanuela-Neagos.jpeg",
+   "id": "emanuela-neagos",
+   "img": "speakers/emanuela-neagos.webp"
+  },
+  {
+   "name": "Darius Georgiu",
+   "role": "Camera de Comerț și Industrie Timiș",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2023/09/Georgiu-Darius.jpeg",
+   "id": "darius-georgiu",
+   "img": "speakers/darius-georgiu.webp"
+  },
+  {
+   "name": "Luminița Țundrea",
+   "role": "Țundrea & Asociații",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/09/Luminita-Tundrea-1024x1024.jpeg",
+   "id": "luminita-tundrea",
+   "img": "speakers/luminita-tundrea.webp"
+  },
+  {
+   "name": "Călin Costinaș",
+   "role": "Hambar",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/10/Calin-Costinas.jpg",
+   "id": "calin-costinas",
+   "img": "speakers/calin-costinas.webp"
+  },
+  {
+   "name": "Silvia Raileanu",
+   "role": "Serele SupeR",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/10/Silvia-Raileanu-3.jpeg",
+   "id": "silvia-raileanu",
+   "img": "speakers/silvia-raileanu.webp"
+  },
+  {
+   "name": "Sorin Mierlea",
+   "role": "InfoCons",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/10/Sorin-Mierlea.jpg",
+   "id": "sorin-mierlea",
+   "img": "speakers/sorin-mierlea.webp"
+  },
+  {
+   "name": "Carmen Burtea",
+   "role": "Comitetul Sectorial APPR",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/10/Carmen-Burtea-2.png",
+   "id": "carmen-burtea",
+   "img": "speakers/carmen-burtea.webp"
+  },
+  {
+   "name": "Arthur Habicht",
+   "role": "Sedimentum, Elveția",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2023/09/arthur-habicht.jpg",
+   "id": "arthur-habicht",
+   "img": "speakers/arthur-habicht.webp"
+  },
+  {
+   "name": "Mihaela Gagea",
+   "role": "We Lamb",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/10/Mihaela-Gagea.webp",
+   "id": "mihaela-gagea",
+   "img": "speakers/mihaela-gagea.webp"
+  },
+  {
+   "name": "Robin Dickinson",
+   "role": "RAD International",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/11/Robert-Dickinson-1024x1024.jpeg",
+   "id": "robin-dickinson",
+   "img": "speakers/robin-dickinson.webp"
+  },
+  {
+   "name": "Bogdan Popovici",
+   "role": "Club Leader Space",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2023/11/Bogdan-1024x1024.jpg",
+   "id": "bogdan-popovici",
+   "img": "speakers/bogdan-popovici.webp"
+  },
+  {
+   "name": "Maria Grapini",
+   "role": "Europarlamentar",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/11/Maria-Grapini.jpg",
+   "id": "maria-grapini",
+   "img": "speakers/maria-grapini.webp"
+  },
+  {
+   "name": "Simona Neumann",
+   "role": "Banat Regiune Gastronomica Europeana",
+   "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/11/Simona-Neumann.jpeg",
+   "id": "simona-neumann",
+   "img": "speakers/simona-neumann.webp"
+  }
+ ],
+ "sponsors": [
+  {
+   "tier": "Sponsor Gold",
+   "items": [
+    {
+     "name": "Smart Home Development",
+     "url": "http://www.smarthomedevelopment.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/09/Smart-Home-150x150.png",
+     "img": "logos/smart-home-development.webp",
+     "w": 220,
+     "h": 220
+    }
+   ]
+  },
+  {
+   "tier": "Sponsori Sustenabilitate",
+   "items": [
+    {
+     "name": "Auchan România",
+     "url": "https://www.auchan.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2023/11/Auchan-orizontal-500x121.jpg",
+     "img": "logos/auchan-romania.webp",
+     "w": 360,
+     "h": 87
+    },
+    {
+     "name": "Eutron Invest România",
+     "url": "https://www.eutron.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2024/07/eutron-1000x1000-1-300x104.jpg",
+     "img": "logos/eutron-invest-romania.webp",
+     "w": 360,
+     "h": 83
+    },
+    {
+     "name": "Centrul General de Arhivare",
+     "url": "https://cgarhivare.ro/ro",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2025/10/Centrul-General-de-Arhivare-300x72.jpg",
+     "img": "logos/centrul-general-de-arhivare.webp",
+     "w": 360,
+     "h": 84
+    }
+   ]
+  },
+  {
+   "tier": "Sponsori Degustare",
+   "items": [
+    {
+     "name": "Mirdatod – Lactate de Ibănești",
+     "url": "https://mirdatod.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2023/11/mirdatod-300x118.jpg",
+     "img": "logos/mirdatod-lactate-de-ibanesti.webp",
+     "w": 360,
+     "h": 114
+    },
+    {
+     "name": "BunUlei",
+     "url": "https://www.facebook.com/people/Bunulei/61577922913675/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/07/Bunulei-300x300.png",
+     "img": "logos/bunulei.webp",
+     "w": 360,
+     "h": 129
+    },
+    {
+     "name": "Benedek",
+     "url": "https://benedek.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/07/Benedek.jpeg",
+     "img": "logos/benedek.webp",
+     "w": 300,
+     "h": 99
+    }
+   ]
+  },
+  {
+   "tier": "Sponsori Panel",
+   "items": [
+    {
+     "name": "Serele SupeR",
+     "url": "https://www.facebook.com/people/Serele-SupeR/100063612788715/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/07/serele-Super-300x300.jpg",
+     "img": "logos/serele-super.webp",
+     "w": 219,
+     "h": 220
+    }
+   ]
+  },
+  {
+   "tier": "Brand & Product Exposure",
+   "items": [
+    {
+     "name": "Recreation",
+     "url": "https://www.recreation.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/07/Recreation-300x300.jpg",
+     "img": "logos/recreation.webp",
+     "w": 220,
+     "h": 220
+    }
+   ]
+  },
+  {
+   "tier": "Parteneri",
+   "items": [
+    {
+     "name": "Biriș Goran",
+     "url": "https://birisgoran.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/09/Biris-Goran-nou-300x90.png",
+     "img": "logos/biris-goran.webp",
+     "w": 360,
+     "h": 72
+    },
+    {
+     "name": "Universitatea de Vest din Timișoara",
+     "url": "https://uvt.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/10/UVT.png",
+     "img": "logos/universitatea-de-vest-din-timisoara.webp",
+     "w": 203,
+     "h": 189
+    },
+    {
+     "name": "Asociația Castel Salbek",
+     "url": "https://www.asociatiacastelsalbek.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/07/castel-salbek.png",
+     "img": "logos/asociatia-castel-salbek.webp",
+     "w": 223,
+     "h": 220
+    },
+    {
+     "name": "Universitatea Politehnica Timișoara",
+     "url": "https://www.upt.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2023/11/Universitatea-Politehnica-din-Timisoara-300x103.jpg",
+     "img": "logos/universitatea-politehnica-timisoara.webp",
+     "w": 360,
+     "h": 123
+    },
+    {
+     "name": "Țundrea & Asociații",
+     "url": "https://www.tundreasiasociatii.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2026/10/Tundrea-300x178.png",
+     "img": "logos/tundrea-asociatii.webp",
+     "w": 360,
+     "h": 204
+    },
+    {
+     "name": "USVT „Regele Mihai I” din Timișoara",
+     "url": "https://www.usab-tm.ro/ro",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/09/USVT.png",
+     "img": "logos/usvt-regele-mihai-i-din-timisoara.webp",
+     "w": 193,
+     "h": 193
+    }
+   ]
+  },
+  {
+   "tier": "Parteneri media",
+   "items": [
+    {
+     "name": "FoodBiz",
+     "url": "https://foodbiz.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/09/Food-Biz_flag-rosu2-300x64.jpg",
+     "img": "logos/foodbiz.webp",
+     "w": 360,
+     "h": 77
+    },
+    {
+     "name": "Agro Standard",
+     "url": "https://www.agrostandard.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/09/agrostandard-300x68.jpg",
+     "img": "logos/agro-standard.webp",
+     "w": 360,
+     "h": 81
+    },
+    {
+     "name": "Economistul",
+     "url": "https://www.economistul.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/09/Economistul-300x300.jpg",
+     "img": "logos/economistul.webp",
+     "w": 360,
+     "h": 75
+    },
+    {
+     "name": "Lumea Banilor",
+     "url": "https://luba.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/09/Lumea-banilor-300x300.jpg",
+     "img": "logos/lumea-banilor.webp",
+     "w": 360,
+     "h": 36
+    },
+    {
+     "name": "Money.ro",
+     "url": "https://www.money.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/11/moeny-ro-300x91.png",
+     "img": "logos/money-ro.webp",
+     "w": 360,
+     "h": 110
+    },
+    {
+     "name": "Radio România Timișoara",
+     "url": "https://www.radiotimisoara.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/11/Radio-RomaniaTimisoara-300x152.jpg",
+     "img": "logos/radio-romania-timisoara.webp",
+     "w": 360,
+     "h": 186
+    },
+    {
+     "name": "Ziua de Vest",
+     "url": "https://www.ziuadevest.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2022/11/Ziua-de-vest-Timisoara-300x85.jpeg",
+     "img": "logos/ziua-de-vest.webp",
+     "w": 360,
+     "h": 102
+    },
+    {
+     "name": "Capital",
+     "url": "https://www.capital.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2024/07/Capital-300x94.png",
+     "img": "logos/capital.webp",
+     "w": 360,
+     "h": 106
+    },
+    {
+     "name": "Evenimentul Zilei",
+     "url": "https://evz.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2024/07/evz.ro-380x380-1-300x300.jpg",
+     "img": "logos/evenimentul-zilei.webp",
+     "w": 325,
+     "h": 79
+    },
+    {
+     "name": "Infofinanciar",
+     "url": "https://www.infofinanciar.ro/",
+     "src": "https://timisoarafoodsummit.ro/wp-content/uploads/2024/07/Infofinanciar-300x69.png",
+     "img": "logos/infofinanciar.webp",
+     "w": 360,
+     "h": 76
+    }
+   ]
+  }
+ ],
+ "program": {
+  "intro": [],
+  "days": [
+   {
+    "day": "Miercuri, 4 noiembrie 2026",
+    "sessions": [
+     {
+      "start": "14:00",
+      "end": "16:30",
+      "title": "CONFERINȚA 1 • Masă Rotundă",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Instituții și organizații de sprijin pentru businessul regional",
+         "Acces exclusiv pe bază de invitație."
+        ]
+       }
+      ]
+     },
+     {
+      "start": "17:30",
+      "end": "19:30",
+      "title": "CONFERINȚA 2 • Cină exclusivă",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Parteneri • Sponsori • VIP",
+         "Dezvoltarea proiectelor de investiții și a business-ului regional, național și sud-est european",
+         "Acces exclusiv pe bază de invitație."
+        ]
+       }
+      ]
+     }
+    ],
+    "note": ""
+   },
+   {
+    "day": "Joi, 5 noiembrie 2026",
+    "sessions": [
+     {
+      "start": "09:00",
+      "end": "09:30",
+      "title": "Analiză de produse premium și networking eficient – Lactate de Ibănești • Serele SupeR • BENEDEK • Pronat • We Lamb • Pate Salbek • Van Nis• Tradițional NIA",
+      "blocks": []
+     },
+     {
+      "start": "09:30",
+      "end": "11:00",
+      "title": "CONFERINȚA 3 – USVT",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Importanța Timișoara Food Summit"
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Cosmin Alin Popescu – Rector, Universitatea de Științele Vieții „Regele Mihai I” din Timișoara"
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Darius Georgiu – Vicepreședinte, Camera de Comerț, Industrie și Agricultură Timiș: “TimișoaraFoodSummit: internaționalizarea business-ului din Banat”",
+         "José Esteban Capilla Romá – Rector, Universitatea Politehnica din Valencia"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "09:30",
+      "end": "11:00",
+      "title": "CONFERINȚA 4 – Institutul de Cercetări Avansate de Mediu din cadrul Universității de Vest din Timișoara",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Sprijin pentru zootehnia românească. Salvarea raselor tradiționale. Integrare pentru creșterea marjelor."
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Rareș Stan – Deputy Event Manager, Timișoara Food Summit"
+        ]
+       },
+       {
+        "label": "Co-moderatori",
+        "lines": [
+         "Alin Neamțu – Președinte, Comisia de Verificare a Produselor 100% Originale – Asociația Crescătorilor de Rase Tradiționale Bazna și Mangalița",
+         "Lia Epure – Director, Ziua de Vest"
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Florin Burculescu – Președinte, Cooperativa Agricolă Integrată Țara Mea: “Subvenții și gospodăriile autohtone. Cresterea capacității de producție”",
+         "Tiberiu Abraham – Director de Vânzări, Alföldi Sertés Mezőgazdasági Szövetkezet: Importanța asocierii și crearea de cooperative puternice în domeniul agroalimentar”",
+         "Ardelean Coraș – Antreprenor, Canamar: “Soluții imediate pentru procesarea în industria laptelui și accesul la piața de desfacere”",
+         "Mihai Țolea – Antreprenor, Ferma Țolea: “Soluții concrete la problemele integrării și procesării în fermă”."
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "Kovács Endre – Director of International Business Development, Benedek",
+         "Carmen Burtea – Președinte, Comitetul Sectorial pentru Agricultură, Piscicultură și Pescuit din România",
+         "Flavius Șerb – Antreprenor, Remedium Vet Skw",
+         "Mihai Anghel – Manager, Radio Timișoara"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Mihaela Gagea – Antreprenor, Sky Restaurant",
+         "Ben Oni Ardelean – Fondator, Political Leadership Academy",
+         "Diana Grecu – Antreprenor, Recreation Trans Tours"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "11:00",
+      "end": "11:30",
+      "title": "Analiză de produse premium și networking eficient — Lactate de Ibănești • Serele SupeR • BENEDEK • Pronat • We Lamb • Pate Salbek • Van Nis• Tradițional NIA",
+      "blocks": []
+     },
+     {
+      "start": "11:30",
+      "end": "13:30",
+      "title": "CONFERINȚA 5 – Institutul de Cercetări Avansate de Mediu din cadrul Universității de Vest din Timișoara",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Criză sau oportunitate? Producție, procesare, branduri locale, produse tradiționale, desfacere națională și internațională. Scalare accelerată. Sustenabilitate."
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Leontin Dinulescu – Președinte Food Intel Forum"
+        ]
+       },
+       {
+        "label": "Co-moderator",
+        "lines": [
+         "Cristian Găină – Antreprenor, Gapa Business Consultancy Holding"
+        ]
+       },
+       {
+        "label": "11:30 · DESCHIDERE OFICIALĂ – Timișoara Food Summit – ediția a V-a. Laudatio parteneri și sponsori",
+        "lines": []
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Simona Neumann – Director general, Visit Timiș: “Banat: Regiune Gastronomică Europeană 2028”",
+         "Emanuela Neagoș – Antreprenor, Centrul general de arhivare: “Importanța servicilor de arhivare în digitalizarea României”",
+         "David Todoran – Antreprenor, Lactate de Ibănești: “Posibilități de sprijin din partea statului pentru agricultori și procesatori”",
+         "Teodor Mihăescu – Antreprenor, Castel Salbek",
+         "Gabriel Biriș – Antreprenor, Biriș Goran Legal & Tax: “Cum finanțăm dezvoltarea de business azi?”"
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "Varujan Pambuccian – Comisia pentru știință și tehnologie din Camera Deputaților",
+         "Sorin Mierlea – Președinte, InfoCons",
+         "Luminița Țundrea – Membru fondator, Casa de avocatură Țundrea & Asociații",
+         "Alexandru Stănescu – Fermier, To-Mak Grup",
+         "Darius Georgiu – Vicepreședinte, Camera de Comerț, Industrie și Agricultură Timiș",
+         "Silvia Răileanu – Antreprenor, Serele SupeR",
+         "Aurel Simion – Antreprenor & Președinte, Federația națională a producătorilor tradiționali din România"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Radu Mihailov – Președinte, Cooperativa Agricolă Bio Top România",
+         "Marius Badea – Antreprenor, Lactate Brădet",
+         "Marius Nan – Antreprenor, Safety Approach",
+         "Mihaela Gagea – Antreprenor, We Lamb",
+         "Mihai Anghel – Radio România Timișoara"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "13:30",
+      "end": "14:30",
+      "title": "Analiză de produse premium și networking eficient — Lactate de Ibănești • Serele SupeR • BENEDEK • Pronat • We Lamb • Pate Salbek • Van Nis • Tradițional NIA",
+      "blocks": []
+     }
+    ],
+    "note": ""
+   },
+   {
+    "day": "Vineri, 6 noiembrie 2026",
+    "sessions": [
+     {
+      "start": "09:30",
+      "end": "10:00",
+      "title": "Analiză de produse premium și networking eficient — Lactate de Ibănești • Serele SupeR • BENEDEK • Pronat• Cramele Miniș • We Lamb • Pate Salbek",
+      "blocks": []
+     },
+     {
+      "start": "10:00",
+      "end": "12:30",
+      "title": "CONFERINȚA 6",
+      "blocks": [
+       {
+        "label": "",
+        "lines": [
+         "Explozia tehnologică. Acces la fonduri nerambursabile și alte surse de finanțare. Impactul roboticii și al inteligenței artificiale."
+        ]
+       },
+       {
+        "label": "Moderator",
+        "lines": [
+         "Florin Drăgan – Rector, UPT"
+        ]
+       },
+       {
+        "label": "Co-moderatori",
+        "lines": [
+         "Andreea Calcan – Deputy Event Producer, Club Leader Space"
+        ]
+       },
+       {
+        "label": "Speakeri",
+        "lines": [
+         "Arthur Habicht – CTO, Sedimentum, Elveția",
+         "Sorin Mierlea – Președinte, InfoCons: “Acorduri comerciale noi, alerte exponențiale, produsul românesc”",
+         "Dan Țone – Antreprenor, Eutron Invest România",
+         "Robin Dickinson – Antreprenor, RAD International, Australia: “Cum putem eficientiza rapid business cu Australia”",
+         "Adrian Minea – Antreprenor, M.A.R.S.: “Automatizarea proceselor prin Inteligența Artificială – aplicația M.A.R.S.”",
+         "Dumitru Prunariu – International Academy of Astronautics: “Cum devin tehnologiile spațiale un avantaj competitiv pentru agricultura și industria alimentară din România”",
+         "Maria Grapini – Europarlamentar; Vicepreședintă, Comisia pentru piața internă și protecția consumatorilor din Parlamentul European: “Accesarea Fondurilor europene pentru producătorii locali”",
+         "Varujan Pambuccian – Comisia pentru știință și tehnologie din Camera Deputaților"
+        ]
+       },
+       {
+        "label": "Generatori de dezbatere",
+        "lines": [
+         "Damian Răileanu – Antreprenor, Serele SupeR",
+         "Bogdan Popovici – Deputy Event Producer, Club Leader Space",
+         "David Todoran – Antreprenor, Lactate de Ibănești",
+         "Kovács Endre – Director of International Business Development, Benedek",
+         "Ana Maria Mihăescu – Președinte, Asociația Castel Salbek",
+         "Radu Mihailov – Vicepreședinte, Copa Cogeca – Comisia de Inovare"
+        ]
+       },
+       {
+        "label": "Extras din lista de participanți",
+        "lines": [
+         "Răzvan Savaliuc – Director, Lumea Banilor",
+         "Silvia Mihai – Antreprenor, Eneryon",
+         "Aida Ivan – Antreprenor, Doctor SSM"
+        ]
+       }
+      ]
+     },
+     {
+      "start": "12:30",
+      "end": "13:00",
+      "title": "Analiză de produse premium și networking eficient — Lactate de Ibănești • Serele SupeR • BENEDEK • Pronat • Cramele Miniș",
+      "blocks": []
+     }
+    ],
+    "note": ""
+   }
+  ],
+  "testimonials": []
+ },
+ "gallery": [
+  {
+   "img": "gallery/01.webp",
+   "w": 1024,
+   "h": 451
+  },
+  {
+   "img": "gallery/02.webp",
+   "w": 728,
+   "h": 768
+  },
+  {
+   "img": "gallery/03.webp",
+   "w": 1024,
+   "h": 466
+  },
+  {
+   "img": "gallery/04.webp",
+   "w": 1024,
+   "h": 513
+  },
+  {
+   "img": "gallery/05.webp",
+   "w": 1024,
+   "h": 772
+  },
+  {
+   "img": "gallery/06.webp",
+   "w": 1024,
+   "h": 356
+  },
+  {
+   "img": "gallery/07.webp",
+   "w": 1024,
+   "h": 337
+  },
+  {
+   "img": "gallery/08.webp",
+   "w": 1024,
+   "h": 440
+  },
+  {
+   "img": "gallery/09.webp",
+   "w": 1024,
+   "h": 467
+  },
+  {
+   "img": "gallery/10.webp",
+   "w": 1024,
+   "h": 345
+  },
+  {
+   "img": "gallery/11.webp",
+   "w": 1024,
+   "h": 635
+  },
+  {
+   "img": "gallery/12.webp",
+   "w": 1024,
+   "h": 448
+  },
+  {
+   "img": "gallery/13.webp",
+   "w": 1024,
+   "h": 769
+  },
+  {
+   "img": "gallery/14.webp",
+   "w": 1024,
+   "h": 565
+  }
+ ],
+ "logo": {
+  "img": "logo.webp",
+  "w": 573,
+  "h": 214
+ }
+}
