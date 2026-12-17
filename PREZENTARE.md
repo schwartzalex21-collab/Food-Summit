@@ -5,8 +5,7 @@ Pornește cu `npm run dev` și deschide <http://localhost:3000>, sau folosește 
 ## Înainte de interviu
 
 - [ ] Completează-ți numele în `data/author.mjs` și rulează `npm run build`.
-- [ ] Testează asistentul o dată cu internetul de pe telefon (hotspot).
-- [ ] Dacă folosești cheia Claude: verifică sub un răspuns că scrie „Răspuns generat de Claude”.
+- [ ] Pune asistentului 5–6 întrebări de-ale tale, ca să îi știi stilul.
 - [ ] Deschide `/pipeline/` și apasă „Golește”, ca să pornești cu tabelul gol.
 - [ ] Ține minte trei cifre: **495–1.795 €** (bilete vândute fără formular), **132 de cuvinte** (homepage-ul BFS), **68 de pagini** în sitemap-ul BFS.
 
@@ -45,17 +44,18 @@ Spune deschis: beneficiile pachetelor sunt o propunere, iar numărul de particip
 
 ## 5. AI (1 minut) · butonul „Întreabă asistentul”
 
-Întrebări care merg bine:
+Întrebări care merg bine, în ordinea asta (a doua și a treia se sprijină pe prima):
 
-- „Cine vorbește joi?”
-- „Cât costă 5 bilete?”
-- „În ce sesiune a vorbit Gabriel Biriș?”
-- „Cum devin sponsor?”
+- „Ce s-a făcut în prima zi?”
+- „Și a doua zi?”
+- „Cine a moderat?”
+- „Cât costă 5 bilete?”, apoi „Dar pentru o singură zi?”
+- „În ce sesiune a vorbit Biriș?”
 - „Care e capitala Franței?” (arată că nu inventează)
 
-> „Asistentul nu știe nimic în afară de datele evenimentului. Aceleași date generează paginile, schema pentru Google și fișierul llms.txt. Schimbi o dată, se schimbă peste tot.”
+> „Asistentul nu știe nimic în afară de datele evenimentului și rulează în browser, fără costuri și fără internet. L-am testat automat pe peste 1.100 de întrebări. Aceleași date generează paginile, schema pentru Google și fișierul llms.txt.”
 
-Dacă nu merge internetul: asistentul trece singur pe modul local și scrie asta sub răspuns. Poți să o spui ca pe un avantaj: „funcționează și fără conexiune”.
+Spune deschis și limita: e un motor de reguli, nu un model de limbaj. Pentru conversație liberă se poate lega la Claude; structura e pregătită.
 
 ## 6. Marketing (1 minut) · `/foodbiz/` și `/plan-seo-geo/`
 
@@ -68,7 +68,7 @@ Dacă nu merge internetul: asistentul trece singur pe modul local și scrie asta
 
 ## Întrebări la care să te aștepți
 
-**„Cât a durat?”** Spune adevărul: câteva zile, lucrând cu Claude ca asistent. E un argument pentru rolul de AI specialist, nu o slăbiciune: arată cum lucrezi.
+**„Cât a durat?”** Spune adevărul: câteva zile, lucrând cu Claude ca asistent de programare. E un argument pentru rolul de AI specialist, nu o slăbiciune: arată cum lucrezi.
 
 **„De ce nu WordPress?”** Conceptul arată rezultatul, nu impune unealta. Același design și aceleași date structurate se pot pune și într-o temă WordPress, dacă echipa vrea să editeze din panou.
 
@@ -83,5 +83,5 @@ Dacă nu merge internetul: asistentul trece singur pe modul local și scrie asta
 ## Dacă ceva nu merge
 
 - Pagina nu se încarcă: verifică în terminal că `npm run dev` încă rulează.
-- Asistentul răspunde greu: e modelul; pune a doua întrebare cât se gândește sau spune că are și mod local.
+- Asistentul dă un răspuns general: reformulează cu un cuvânt-cheie (zi, speaker, preț) sau folosește una dintre sugestiile de sub răspuns.
 - Vercel nu merge: folosește varianta locală. Arată la fel.

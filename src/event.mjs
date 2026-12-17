@@ -22,6 +22,7 @@ function dayIso(day) {
 
 /** „Nume – Funcție, Organizație: „Titlul prezentării”” → { name, role, talk } */
 export function parsePerson(line) {
+  line = line.replace(/\s*Programul (summit-ului |evenimentului )?se actualizeaz.*$/i, '').trim();
   let name = line, role = '', talk = '';
   let m = line.match(/^(.+?)\s+[–—-]\s+(.+)$/);
   if (m) { name = m[1]; role = m[2]; } else if ((m = line.match(/^([^,]{4,40}),\s*(.+)$/))) { name = m[1]; role = m[2]; }
@@ -76,7 +77,15 @@ export function loadEvent(key, raw) {
   }).filter((d) => d.sessions.length);
   const main = days.flatMap((d) => d.sessions.filter((s) => !s.minor).map((s) => ({ ...s, day: d.label })));
   const logos = raw.sponsors.reduce((n, t) => n + t.items.length, 0);
-  return { ...e, speakers: raw.speakers, sponsors: raw.sponsors, gallery: raw.gallery || [], logo: raw.logo, days, main, counts: { speakers: raw.speakers.length, sessions: main.length, logos, days: days.filter((d) => d.date >= e.last.start && d.date <= e.last.end).length || days.length } };
+  const nk = (n) => n.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter((t) => t.length > 1).sort().join(' ');
+  const where = new Map();
+  const note = (name, item) => { const k = nk(name); if (!where.has(k)) where.set(k, []); where.get(k).push(item); };
+  days.forEach((d) => d.sessions.forEach((s) => {
+    s.groups.forEach((g) => g.people.forEach((x) => note(x.name, { d: d.label, t: `${s.start}–${s.end}`, title: s.title, talk: x.talk, as: g.label === 'Speakeri' ? '' : g.label })));
+    s.mods.forEach((m) => note(m.name, { d: d.label, t: `${s.start}–${s.end}`, title: s.title, talk: '', as: m.co ? 'Co-moderator' : 'Moderator' }));
+  }));
+  const profiles = Object.fromEntries(raw.speakers.map((sp) => [sp.id, { n: sp.name, r: sp.role, i: `/assets/${key}/${sp.img}`, s: where.get(nk(sp.name)) || [] }]));
+  return { ...e, profiles, speakers: raw.speakers, sponsors: raw.sponsors, gallery: raw.gallery || [], logo: raw.logo, days, main, counts: { speakers: raw.speakers.length, sessions: main.length, logos, days: days.filter((d) => d.date >= e.last.start && d.date <= e.last.end).length || days.length } };
 }
 
 /* ---------- Bucăți comune ------------------------------------------------ */
@@ -92,33 +101,37 @@ function header(e, current) {
 <header class="header"><div class="wrap">
 <a class="brand" href="${U(e)}" aria-label="${esc(e.name)} – pagina principală">${brand}</a>
 <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
-<nav class="nav" id="nav" aria-label="Meniu principal">${NAV.map(([p, n]) => `<a href="${U(e, p)}"${p === current ? ' aria-current="page"' : ''}>${n}</a>`).join('')}
-<a class="btn btn-primary btn-sm" href="${U(e, 'inscriere/#lista')}">Lista ${e.next.year}</a></nav>
-<a class="btn btn-primary btn-sm" href="${U(e, 'inscriere/#lista')}">Vreau la ediția ${e.next.year}</a>
+<nav class="nav" id="nav" aria-label="Meniu principal">${NAV.slice(1).map(([p, n]) => `<a href="${U(e, p)}"${p === current ? ' aria-current="page"' : ''}>${n}</a>`).join('')}
+<a class="btn btn-primary" href="${U(e, 'inscriere/#lista')}">Intră pe lista ${e.next.year}</a></nav>
+<a class="btn btn-primary btn-sm" href="${U(e, 'inscriere/#lista')}">Lista ${e.next.year}</a>
 </div></header>`;
 }
 
-function footer(e) {
+const SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
+
+function footer(e, page) {
   const dom = e.prod.replace('https://', '');
   return `<footer class="footer"><div class="wrap">
 <div class="cols">
-<div><p class="big">${esc(e.name)}</p><p>${esc(e.tagline)}</p><p>Ediția a ${e.next.edition}-a · ${e.city} · ${e.next.year}</p></div>
+<div><p class="big">${esc(e.name)}</p><p>${esc(e.tagline)}</p></div>
 <div><h2>Eveniment</h2><ul>${NAV.slice(1).map(([p, n]) => `<li><a href="${U(e, p)}">${n}</a></li>`).join('')}</ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:${e.email}">${e.email}</a></li><li><a href="tel:${e.phone.replace(/\s/g, '')}">${e.phone}</a></li><li>${esc(e.city)}, România</li></ul></div>
-<div><h2>Familia FoodBiz</h2><ul>${FAMILY.filter((f) => f.key !== e.key).map((f) => `<li><a href="${f.path}">${esc(f.short)}</a></li>`).join('')}</ul></div>
+<div><h2>Aceeași familie</h2><ul>${FAMILY.filter((f) => f.key !== e.key).map((f) => `<li><a href="${f.path}">${esc(f.short)}</a></li>`).join('')}</ul></div>
 </div>
 <div class="legal"><span>© ${e.next.year - 1} ${esc(e.name)}. Toate drepturile aparțin organizatorului.</span><span>Concept de redesign, neoficial. Conținut preluat de pe ${dom}.</span></div>
 </div></footer>
-${conceptPill()}
-<button class="ai-fab" type="button" data-ai-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Întreabă asistentul</button>
-<div class="ai-panel" role="dialog" aria-label="Asistentul ${esc(e.name)}" data-ai data-site="${e.key}" data-name="${esc(e.name)}" data-base="${e.path}"></div>`;
+<div class="dock"><a class="btn btn-primary" href="${U(e, 'inscriere/#lista')}">Lista ${e.next.year}</a><button class="ai-fab" type="button" data-ai-open aria-label="Întreabă asistentul">${SPARK}<span>Asistent</span></button></div>
+<button class="ai-fab" type="button" data-ai-open aria-haspopup="dialog">${SPARK}<span>Întreabă asistentul</span></button>
+<div class="ai-panel" role="dialog" aria-label="Asistentul ${esc(e.name)}" data-ai data-site="${e.key}" data-name="${esc(e.name)}" data-base="${e.path}" data-page="${page || 'home'}" data-mode="${process.env.ASSISTANT_MODE === 'claude' ? 'claude' : 'local'}"></div>
+<dialog class="sheet" id="spk" aria-label="Detalii speaker"></dialog>`;
 }
 
-function shell(e, { current, title, desc, prodPath, body, ld = [], preloadImg }) {
+function shell(e, { current, title, desc, prodPath, body, ld = [], preloadImg, people = false }) {
+  const data = people ? `\n<script type="application/json" id="spk-data">${JSON.stringify(e.profiles).replace(/</g, '\\u003c')}</script>` : '';
   return page({
     title, desc, canonical: e.prod + prodPath, ogImage: `${DEMO_ORIGIN ? DEMO_ORIGIN + e.path : e.prod}/og.jpg`, siteName: e.name, accent: e.accent,
-    favicon: `/assets/${e.key}/favicon.svg`, preloadImg, ld,
-    body: `${header(e, current)}\n<main id="continut">\n${body}\n</main>\n${footer(e)}`,
+    favicon: `/assets/${e.key}/favicon.svg`, preloadImg, ld, scripts: ['/js/assistant-engine.js'],
+    body: `${header(e, current)}\n<main id="continut">\n${body}\n</main>\n${footer(e, current.replace('/', ''))}${data}`,
   });
 }
 
@@ -126,14 +139,17 @@ function pagehead(e, { eyebrow, h1, lead, trail }) {
   return `<section class="pagehead"><div class="wrap">
 ${crumbs([{ name: e.name, href: U(e) }, ...trail])}
 <p class="eyebrow">${esc(eyebrow)}</p>
-<h1 class="h-xl" style="font-size:clamp(38px,6vw,78px)">${h1}</h1>
+<h1>${h1}</h1>
 ${lead ? `<p class="lead">${lead}</p>` : ''}
 </div></section>`;
 }
 
-const speakerCard = (e, s, lazy = true) => `<li class="speaker" data-q="${esc((s.name + ' ' + s.role).toLowerCase())}">
-<img src="${A(e, s.img)}" alt="${esc(s.name)}${s.role ? ', ' + esc(s.role) : ''}" width="360" height="360"${lazy ? ' loading="lazy"' : ''} decoding="async">
-<h3>${esc(s.name)}</h3>${s.role ? `<p>${esc(s.role)}</p>` : ''}</li>`;
+/** Titlu scurt pentru liste: prima propoziție, cel mult ~95 de caractere. Titlul întreg rămâne pe pagina de program. */
+const shortTitle = (t) => { const i = t.search(/[.:?!] /); const c = i >= 24 ? t.slice(0, i) : t; return c.length > 96 ? c.slice(0, 93).replace(/\s+\S*$/, '') + '…' : c; };
+
+const speakerCard = (e, s, lazy = true) => `<li class="speaker" data-q="${esc((s.name + ' ' + s.role).toLowerCase())}"><button type="button" data-spk="${s.id}" aria-haspopup="dialog">
+<span class="ph"><img src="${A(e, s.img)}" alt="" width="360" height="360"${lazy ? ' loading="lazy"' : ''} decoding="async"></span>
+<span class="nm">${esc(s.name)}</span>${s.role ? `<span class="rl">${esc(s.role)}</span>` : ''}</button></li>`;
 
 function sponsorWall(e, tiers) {
   return tiers.map((t, i) => `<div class="tier${i === 0 ? ' big' : ''}"><h3>${esc(t.tier)}</h3><ul class="logos">${t.items.map((it) => {
@@ -147,17 +163,17 @@ function sisters(e) {
 }
 
 function waitlistBand(e) {
-  return `<section class="section dark cta-band" id="lista-scurta"><div class="wrap">
-<p class="eyebrow">Ediția a ${e.next.edition}-a · ${e.next.year}</p>
-<h2 class="h-lg">Fii primul care află data și programul</h2>
-<p class="lead" style="margin-top:14px">Ediția ${e.last.year} s-a încheiat. Lasă-ți adresa și primești un singur e-mail: când se deschid înscrierile pentru ${e.next.year}, cu tariful de înscriere timpurie.</p>
+  return `<section class="cta inset rv" id="lista-scurta" style="margin-bottom:12px">
+<p class="eyebrow">Ediția a ${e.next.edition}-a · ${esc(e.next.when)}</p>
+<h2 class="h-lg">Fii primul care află <em>data</em></h2>
+<p class="lead">Un singur e-mail, când se deschid înscrierile pentru ${e.next.year}, cu tariful de înscriere timpurie.</p>
 <form class="waitlist" data-lead="waitlist" data-site="${e.key}" novalidate>
 <label class="sr" for="wl-${e.key}">Adresa de e-mail</label>
 <input id="wl-${e.key}" name="email" type="email" required autocomplete="email" placeholder="adresa@companie.ro">
 <button class="btn btn-primary arrow" type="submit">Anunță-mă</button>
 </form>
 <div class="form-ok" role="status" aria-live="polite" style="max-width:560px;margin-top:20px"><h3>Ești pe listă.</h3><p>Te anunțăm când se deschid înscrierile pentru ${e.next.year}.</p></div>
-</div></section>`;
+</section>`;
 }
 
 /* ---------- FAQ + date structurate --------------------------------------- */
@@ -214,99 +230,63 @@ const siteLd = (e) => ({ '@context': 'https://schema.org', '@type': 'WebSite', '
 
 function home(e) {
   const faq = buildFaq(e);
-  const words = e.name.split(' ');
-  const h1 = `${esc(words.slice(0, -1).join(' '))} <em>${esc(words.at(-1))}</em> ${e.next.year}`;
-  const highlights = e.main.filter((s) => /Conferin|Workshop/.test(s.kind)).slice(0, 6);
+  const top = [faq[0], faq[2], faq[8]];
+  const logos = e.sponsors.flatMap((t) => t.items);
+  const logoLi = (it, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}><img src="${A(e, it.img)}" alt="${hidden ? '' : esc(it.name)}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async"></li>`;
+  const evDays = e.days.filter((d) => d.date >= e.last.start && d.date <= e.last.end);
   const body = `
-<section class="hero">
-<div class="hero-bg"${e.heroPos ? ` style="--hero-pos:${e.heroPos}"` : ''}><img src="${A(e, e.heroImg)}" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"></div>
-<div class="wrap">
-<div>
-<span class="chip"><i></i><span>Ediția a ${e.next.edition}-a · ${esc(e.city)} · <b>${esc(e.next.when)}</b></span></span>
-<h1 class="h-xl">${h1}</h1>
-<p class="lead">${esc(e.tagline)} ${esc(e.lead)}</p>
-<div class="hero-cta">
-<a class="btn btn-primary arrow" href="${U(e, 'inscriere/#lista')}">Anunță-mă când se deschid înscrierile</a>
-<a class="btn btn-ghost" href="${U(e, 'program/')}">Vezi programul ${e.last.year}</a>
-</div>
-</div>
-<aside class="hero-card" aria-label="Pe scurt">
-<h2>Pe scurt</h2>
-<dl>
-<div><dt>Următoarea ediție</dt><dd>${esc(e.next.when)} <span class="badge soft">dată de confirmat</span></dd></div>
-<div><dt>Ediția ${e.last.year}</dt><dd>${esc(e.last.dates)} <span class="badge">${esc(e.last.status)}</span></dd></div>
-<div><dt>Unde</dt><dd>${esc(e.last.venueShort)}</dd></div>
-<div><dt>Pentru cine</dt><dd>Agribusiness · Producție · Retail · HoReCa</dd></div>
-</dl>
-</aside>
+<section class="hero inset" style="margin-top:8px${e.heroPos ? `;--hero-pos:${e.heroPos}` : ''}">
+<div class="hero-bg"><img src="${A(e, e.heroImg)}" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"></div>
+<div class="hero-in">
+<div class="pills"><span class="pill"><i></i>Ediția a ${e.next.edition}-a</span><span class="pill">${esc(e.city)}</span><span class="pill">${esc(e.next.when)} · dată de confirmat</span></div>
+<h1 class="h-xl">${esc(e.name)} <em>${e.next.year}</em></h1>
+<p class="lead">${esc(e.tagline)}</p>
+<div class="hero-cta"><a class="btn btn-primary arrow" href="${U(e, 'inscriere/#lista')}">Anunță-mă când se deschid înscrierile</a><a class="link" href="${U(e, 'program/')}">Vezi ediția ${e.last.year}</a></div>
 </div>
 </section>
 
-<section aria-label="${esc(e.name)} în cifre"><div class="stats">
-<div class="stat"><b>${e.last.editionNum}</b><span>ediții organizate</span><small>a ${e.next.edition}-a vine în ${e.next.year}</small></div>
-<div class="stat"><b>${e.counts.speakers}</b><span>speakeri</span><small>la ediția ${e.last.year}</small></div>
-<div class="stat"><b>${e.counts.sessions}</b><span>conferințe și sesiuni</span><small>în ${e.counts.days} zile</small></div>
-<div class="stat"><b>${e.counts.logos}</b><span>sponsori și parteneri</span><small>companii, universități, media</small></div>
-</div></section>
+<section class="section tight" aria-label="${esc(e.name)} în cifre">
+<div class="wrap"><div class="stats rv">
+<div class="stat"><b data-count="${e.last.editionNum}">${e.last.editionNum}</b><span>ediții</span><small>a ${e.next.edition}-a vine în ${e.next.year}</small></div>
+<div class="stat"><b data-count="${e.counts.speakers}">${e.counts.speakers}</b><span>speakeri</span><small>pe scenă în ${e.last.year}</small></div>
+<div class="stat"><b data-count="${e.counts.sessions}">${e.counts.sessions}</b><span>conferințe</span><small>în ${e.counts.days} zile</small></div>
+<div class="stat"><b data-count="${e.counts.logos}">${e.counts.logos}</b><span>sponsori și parteneri</span><small>companii, universități, media</small></div>
+</div></div>
+<div class="marquee" style="margin-top:clamp(40px,6vw,72px)"><ul>${logos.map((it) => logoLi(it, false)).join('')}${logos.map((it) => logoLi(it, true)).join('')}</ul></div>
+</section>
 
-<section class="section"><div class="wrap split">
-<div>
-<p class="eyebrow">Despre eveniment</p>
-<h2 class="h-lg">${esc(e.tagline.replace(/\.$/, ''))}</h2>
-<p class="lead" style="margin-top:18px">${esc(e.about[0])}</p>
-<p>${esc(e.about[1])}</p>
-<ul class="tags">${e.themes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-<p style="margin-top:26px"><a class="link" href="${U(e, 'despre/')}">Tot ce trebuie să știi despre ${esc(e.name)}</a></p>
+<section class="section" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap">
+<div class="head rv"><div><p class="eyebrow">Formatul</p><h2 class="h-lg">Trei zile, trei feluri de a face <em>business</em></h2></div><a class="link" href="${U(e, 'despre/')}">Despre eveniment</a></div>
+<div class="moments">
+<article class="moment rv"><img src="${A(e, e.moments[0])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>Zilele 2 și 3</small><h3>Conferințe cu dezbatere</h3><p>Moderator, speakeri și întrebări din sală la fiecare sesiune.</p></article>
+<article class="moment rv" style="--d:.08s"><img src="${A(e, e.moments[1])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>Seara 1</small><h3>ClubLeaderSpace</h3><p>Seara sponsorilor, partenerilor și invitaților VIP.</p></article>
+<article class="moment rv" style="--d:.16s"><img src="${A(e, e.moments[2])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>În fiecare pauză</small><h3>Expoziție și degustare</h3><p>Produsele ajung direct în fața cumpărătorilor.</p></article>
 </div>
-<div class="photo"><img src="${A(e, e.aboutImg)}" alt="Participanți la ${esc(e.name)}" width="1600" height="1067" loading="lazy" decoding="async"></div>
 </div></section>
 
-<section class="section dark"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Program ${e.last.year}</p><h2 class="h-lg">Ce s-a discutat la ediția a ${e.last.edition}-a</h2></div>
-<a class="btn btn-ghost arrow" href="${U(e, 'program/')}">Programul complet</a></div>
-<div class="cards">${highlights.map((s, i) => `<article class="card"><span class="num">${esc(s.day)} · ${s.start}–${s.end}</span><h3>${esc(s.title)}</h3>${s.place ? `<p class="muted" style="color:#a89e92">${esc(s.place)}</p>` : ''}</article>`).join('')}</div>
-</div></section>
-
-<section class="section"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Speakeri</p><h2 class="h-lg">${e.counts.speakers} de oameni care decid în industrie</h2></div>
-<a class="btn btn-ghost arrow" href="${U(e, 'speakeri/')}">Toți speakerii</a></div>
-<ul class="speakers">${e.speakers.slice(0, 12).map((s) => speakerCard(e, s)).join('')}</ul>
-</div></section>
-
-<section class="section alt"><div class="wrap split top">
-<div>
-<p class="eyebrow">De ce să vii</p>
-<h2 class="h-lg">Trei zile, o agendă plină și oamenii potriviți în aceeași sală</h2>
-<p class="lead" style="margin-top:18px">Formatul e gândit pentru întâlniri care contează: conferințe scurte, dezbatere reală și pauze lungi, cu produse pe masă.</p>
-<p style="margin-top:22px"><a class="btn btn-primary arrow" href="${U(e, 'inscriere/')}">Tarife și înscriere</a></p>
-</div>
-<ul class="ticks">${e.pricing.benefits.map((b) => `<li>${esc(b)}</li>`).join('')}<li>${esc(e.pricing.expo.split('.')[0])}.</li></ul>
-</div></section>
-
-<section class="section"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Sponsori și parteneri ${e.last.year}</p><h2 class="h-lg">Companiile care fac evenimentul posibil</h2></div>
-<a class="btn btn-ghost arrow" href="${U(e, 'sponsori/')}">Devino sponsor</a></div>
-${sponsorWall(e, e.sponsors)}
-</div></section>
+<section class="section" style="padding-top:0">
+<div class="wrap"><div class="head rv"><div><p class="eyebrow">Speakeri ${e.last.year}</p><h2 class="h-lg">${e.counts.speakers} de oameni care <em>decid</em> în industrie</h2></div>
+<div style="display:flex;gap:18px;align-items:center"><a class="link" href="${U(e, 'speakeri/')}">Toți speakerii</a><div class="railnav"><button type="button" data-rail-prev aria-label="Înapoi">←</button><button type="button" data-rail-next aria-label="Înainte">→</button></div></div></div></div>
+<ul class="strip" data-rail>${e.speakers.slice(0, 14).map((s) => speakerCard(e, s)).join('')}</ul>
+</section>
 
 <section class="section alt"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Galerie</p><h2 class="h-lg">Cum arată ${esc(e.name)}</h2></div></div>
-<ul class="gallery">${e.gallery.filter((g) => g.w > g.h).slice(0, 7).map((g) => `<li><img src="${A(e, g.img)}" alt="Imagine de la ${esc(e.name)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async"></li>`).join('')}</ul>
+<div class="head rv"><div><p class="eyebrow">Program ${e.last.year}</p><h2 class="h-lg">Ce s-a discutat, <em>pe zile</em></h2></div>
+<div class="tabs" role="tablist" aria-label="Zilele evenimentului">${evDays.map((d, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="zi-${i}" aria-selected="${i === Math.min(1, evDays.length - 1)}">${esc(d.label.split(',')[0])}</button>`).join('')}</div></div>
+${evDays.map((d, i) => `<ul class="agenda" role="tabpanel" id="zi-${i}" aria-labelledby="tab-${i}"${i === Math.min(1, evDays.length - 1) ? '' : ' data-off'}>
+${d.sessions.filter((s) => !s.minor).map((s) => `<li><time datetime="${s.date}T${s.start}">${s.start}–${s.end}</time><div><b>${esc(shortTitle(s.title))}</b><br><span>${esc([d.label, s.place].filter(Boolean).join(' · '))}</span></div></li>`).join('')}</ul>`).join('\n')}
+<p style="margin-top:32px"><a class="btn btn-dark arrow" href="${U(e, 'program/')}">Programul complet</a></p>
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Întrebări frecvente</p><h2 class="h-lg">Răspunsuri scurte, înainte să ne scrii</h2></div></div>
-${faqHtml(faq)}
+<section class="section"><div class="wrap split top">
+<div class="rv"><p class="eyebrow">Întrebări frecvente</p><h2 class="h-lg">Pe scurt, înainte să ne <em>scrii</em></h2>
+<p style="margin-top:26px"><a class="link" href="${U(e, 'inscriere/#intrebari')}">Toate întrebările</a></p></div>
+<div class="rv">${faqHtml(top)}</div>
 </div></section>
 
-${waitlistBand(e)}
-
-<section class="section"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Aceeași familie</p><h2 class="h-lg">Trei evenimente pe an și o revistă zilnică</h2></div></div>
-${sisters(e)}
-</div></section>`;
+${waitlistBand(e)}`;
   return shell(e, {
-    current: '', prodPath: '/', preloadImg: A(e, e.heroImg),
+    current: '', prodPath: '/', preloadImg: A(e, e.heroImg), people: true,
     title: `${e.name} ${e.next.year} – ediția a ${e.next.edition}-a, ${e.city}`,
     desc: `${e.name} ${e.next.year}, ediția a ${e.next.edition}-a, ${e.city}: agribusiness, industrie alimentară, retail și HoReCa. Program, speakeri și listă de așteptare.`,
     ld: [siteLd(e), eventLd(e), faqLd(faq)], body,
@@ -318,7 +298,8 @@ function sessionHtml(s) {
   if (s.minor) {
     return `<article class="session break"><time datetime="${s.date}T${s.start}">${s.start}–${s.end}</time><div><h3>${esc(s.title)}</h3>${s.sub.length ? `<p class="sub muted" style="font-size:15px">${esc(s.sub.join(' · '))}</p>` : ''}</div></article>`;
   }
-  return `<article class="session" id="${slug(s.date + '-' + s.start + '-' + s.title).slice(0, 60)}">
+  const hay = [s.title, s.kind, s.place, ...s.sub, ...s.themes, ...s.mods.map((m) => m.name + ' ' + m.role), ...s.groups.flatMap((g) => g.people.map((x) => `${x.name} ${x.role} ${x.talk}`))].join(' ').toLowerCase();
+  return `<article class="session" data-s="${esc(hay)}" id="${slug(s.date + '-' + s.start + '-' + s.title).slice(0, 60)}">
 <time datetime="${s.date}T${s.start}">${s.start}–${s.end}<small>${mins(s.end) - mins(s.start)} min</small></time>
 <div>
 ${s.kind ? `<span class="kind">${esc(s.kind)}</span>` : ''}
@@ -332,14 +313,17 @@ ${s.groups.map(people).join('')}
 
 function program(e) {
   const trail = [{ name: 'Program', prodPath: '/program/' }];
-  const body = `${pagehead(e, { eyebrow: `Program · ediția a ${e.last.edition}-a`, h1: `Programul ${esc(e.name)} ${e.last.year}`, trail,
-    lead: `${e.counts.sessions} conferințe și sesiuni în ${e.counts.days} zile, ${esc(e.last.dates)}, la ${esc(e.city)}. Programul ediției ${e.next.year} se publică aici la deschiderea înscrierilor.` })}
-<nav class="daytabs" aria-label="Zilele evenimentului"><div class="wrap">${e.days.map((d, i) => `<a href="#ziua-${i + 1}">${esc(d.label)}</a>`).join('')}</div></nav>
+  const body = `${pagehead(e, { eyebrow: `Ediția a ${e.last.edition}-a · ${e.last.dates}`, h1: `Programul <em>${e.last.year}</em>`, trail,
+    lead: `${e.counts.sessions} conferințe în ${e.counts.days} zile, la ${esc(e.city)}. Programul ediției ${e.next.year} apare aici la deschiderea înscrierilor.` })}
+<div class="daytabs"><div class="wrap progtools">
+<nav class="tabs" aria-label="Zilele evenimentului">${e.days.map((d, i) => `<a href="#ziua-${i + 1}">${esc(d.label)}</a>`).join('')}</nav>
+<div class="filter" style="margin:0"><label class="sr" for="cauta-p">Caută în program</label><input id="cauta-p" type="search" placeholder="Caută un nume sau o temă" data-search=".session" autocomplete="off" style="min-height:50px"><output aria-live="polite"></output></div>
+</div></div>
 <div class="wrap">
-${e.days.map((d, i) => `<section class="day" id="ziua-${i + 1}"><h2 class="h-lg"><span>Ziua ${i + 1}</span>${esc(d.label)}</h2>${d.note ? `<p>${esc(d.note)}</p>` : ''}
+${e.days.map((d, i) => `<section class="day" id="ziua-${i + 1}"><h2 class="h-lg">${esc(d.label)}<span>Ziua ${i + 1}</span></h2>${d.note ? `<p>${esc(d.note)}</p>` : ''}
 ${d.sessions.map(sessionHtml).join('\n')}</section>`).join('\n')}
 </div>
-<div style="height:64px"></div>
+<div style="height:clamp(56px,8vw,112px)"></div>
 ${waitlistBand(e)}`;
   return shell(e, {
     current: 'program/', prodPath: '/program/',
@@ -351,17 +335,17 @@ ${waitlistBand(e)}`;
 
 function speakers(e) {
   const trail = [{ name: 'Speakeri', prodPath: '/speakeri/' }];
-  const body = `${pagehead(e, { eyebrow: `Speakeri · ediția ${e.last.year}`, h1: `Speakerii ${esc(e.name)}`, trail,
-    lead: `${e.counts.speakers} de antreprenori, directori, rectori și decidenți publici au urcat pe scenă în ${e.last.year}. Lista pentru ${e.next.year} se anunță odată cu programul.` })}
-<section class="section"><div class="wrap">
+  const body = `${pagehead(e, { eyebrow: `Ediția ${e.last.year}`, h1: `${e.counts.speakers} de <em>speakeri</em>`, trail,
+    lead: `Antreprenori, directori, rectori și decidenți publici. Apasă pe un nume ca să vezi în ce sesiune a vorbit. Lista pentru ${e.next.year} se anunță odată cu programul.` })}
+<section class="section" style="padding-top:8px"><div class="wrap">
 <div class="filter"><label class="sr" for="cauta">Caută un speaker</label><input id="cauta" type="search" placeholder="Caută după nume, funcție sau companie" data-filter=".speaker" autocomplete="off"><output aria-live="polite">${e.counts.speakers} speakeri</output></div>
-<ul class="speakers">${e.speakers.map((s, i) => speakerCard(e, s, i > 11)).join('')}</ul>
+<ul class="speakers">${e.speakers.map((s, i) => speakerCard(e, s, i > 9)).join('')}</ul>
 </div></section>
 ${waitlistBand(e)}`;
   const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: `Speakeri ${e.name} ${e.last.year}`, numberOfItems: e.speakers.length,
     itemListElement: e.speakers.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Person', name: s.name, ...(s.role ? { jobTitle: s.role } : {}), image: `${e.prod}/assets/${s.img}`, performerIn: { '@id': `${e.prod}/#editia-${e.last.year}` } } })) };
   return shell(e, {
-    current: 'speakeri/', prodPath: '/speakeri/',
+    current: 'speakeri/', prodPath: '/speakeri/', people: true,
     title: `Speakeri ${e.name} ${e.last.year}: ${e.counts.speakers} de lideri`,
     desc: `${e.counts.speakers} de speakeri la ${e.name} ${e.last.year}: ${e.speakers.slice(0, 3).map((s) => s.name).join(', ')} și alții, din agribusiness, retail și finanțe.`,
     ld: [list, breadcrumbLd([{ name: e.name }, ...trail], e.prod)], body,
@@ -370,54 +354,71 @@ ${waitlistBand(e)}`;
 
 function register(e) {
   const p = e.pricing, trail = [{ name: 'Înscriere', prodPath: '/inscriere/' }];
-  const faq = buildFaq(e).filter((_, i) => [2, 3, 4, 6, 8].includes(i));
+  const faq = buildFaq(e);
   const cfg = { packages: p.packages.map(({ id, name, price }) => ({ id, name, price })), early: p.early, corporate: p.corporate };
-  const body = `${pagehead(e, { eyebrow: `Înscriere · ediția ${e.next.year}`, h1: `Participă la ${esc(e.name)}`, trail,
-    lead: `Înscrierile pentru ${e.next.year} nu sunt încă deschise. Mai jos sunt tarifele ediției ${p.year}, ca reper, și lista de așteptare: cei înscriși pe listă primesc primii tariful de înscriere timpurie.` })}
-<section class="section"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Tarife ${p.year} · reper pentru ${e.next.year}</p><h2 class="h-lg">Trei feluri de a participa</h2></div><p class="muted" style="max-width:340px">Prețuri în euro, fără TVA. ${esc(p.deadline)}</p></div>
-<div class="prices">${p.packages.map((k, i) => `<article class="price${i === 0 ? ' featured' : ''}"><h3>${esc(k.name)}</h3><p>${esc(k.desc)}${k.extras ? `. ${esc(k.extras.join(', '))}` : ''}.</p><div class="amount">${eur(k.price)}<small>+ TVA</small></div></article>`).join('')}</div>
+  const body = `${pagehead(e, { eyebrow: `Ediția ${e.next.year}`, h1: `Vino la <em>${esc(e.name)}</em>`, trail,
+    lead: `Înscrierile pentru ${e.next.year} nu sunt încă deschise. Mai jos sunt tarifele ediției ${p.year}, ca reper, și lista de așteptare: cei de pe listă primesc primii tariful de înscriere timpurie.` })}
+<section class="section" style="padding-top:8px"><div class="wrap">
+<div class="prices">${p.packages.map((k, i) => `<article class="price rv${i === 0 ? ' featured' : ''}" style="--d:${i * 0.07}s">${i === 0 ? '<span class="tag">Toate cele 3 zile</span>' : ''}<h3>${esc(k.name)}</h3><p>${esc(k.desc)}${k.extras ? `. ${esc(k.extras.join(', '))}` : ''}.</p><div class="amount">${eur(k.price)}<small>+ TVA</small></div></article>`).join('')}</div>
+<p class="muted" style="margin-top:18px;font-size:15px">Tarife ${p.year}, în euro, fără TVA. ${esc(p.deadline)}</p>
 </div></section>
 
 <section class="section alt"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Calculator</p><h2 class="h-lg">Cât costă pentru echipa ta</h2><p class="lead" style="margin-top:12px">Alege pachetul și numărul de colegi. Reducerea pentru companii se aplică automat.</p></div></div>
-<div class="calc" data-calc>
+<div class="head rv"><div><p class="eyebrow">Calculator</p><h2 class="h-lg">Cât costă pentru <em>echipa</em> ta</h2><p class="lead">Alege pachetul și numărul de colegi. Reducerea de companie se aplică singură.</p></div></div>
+<div class="calc rv" data-calc>
 <script type="application/json">${JSON.stringify(cfg)}</script>
 <div>
 <p class="flabel">Pachet</p>
 <div class="radio">${p.packages.map((k, i) => `<label><input type="radio" name="pkg" value="${k.id}"${i === 0 ? ' checked' : ''}>${esc(k.name)}<span>${eur(k.price)}</span></label>`).join('')}</div>
-<p class="flabel" style="margin-top:22px">Participanți din aceeași companie</p>
+<p class="flabel" style="margin-top:26px">Participanți din aceeași companie</p>
 <div class="stepper"><button type="button" data-step="-1" aria-label="Mai puțini">−</button><input type="number" name="qty" value="1" min="1" max="30" aria-label="Număr de participanți"><button type="button" data-step="1" aria-label="Mai mulți">+</button></div>
-<p class="flabel" style="margin-top:22px">Înscriere timpurie</p>
-<div class="radio"><label><input type="radio" name="early" value="0" checked>Fără reducere de înscriere timpurie<span>0%</span></label>${p.early.map((x) => `<label><input type="radio" name="early" value="${x.pct}">${esc(x.label)}<span>−${x.pct}%</span></label>`).join('')}</div>
+<p class="flabel" style="margin-top:26px">Înscriere timpurie</p>
+<div class="radio"><label><input type="radio" name="early" value="0" checked>Fără reducere<span>0%</span></label>${p.early.map((x) => `<label><input type="radio" name="early" value="${x.pct}">${esc(x.label)}<span>−${x.pct}%</span></label>`).join('')}</div>
 </div>
 <div class="result" aria-live="polite">
-<p class="flabel" style="color:#a89e92">Total estimat</p>
+<p class="flabel" style="color:#9c9ca3">Total estimat</p>
 <p class="total" data-total>—</p>
-<p style="color:#d9d0c5;margin:0">+ TVA</p>
-<ul><li>Preț de listă <b data-list>—</b></li><li>Reducere companie <b data-corp>—</b></li><li>Înscriere timpurie <b data-early>—</b></li><li>Economisești <b data-save>—</b></li></ul>
-<a class="btn btn-primary arrow" href="#lista">Rezervă acest tarif</a>
-<small>Estimare pe baza regulilor din ${p.year}. Oferta finală vine de la organizator.</small>
+<p style="color:#c9c9ce;margin:0">+ TVA</p>
+<ul><li>Preț de listă <b data-list>—</b></li><li>Reducere de companie <b data-corp>—</b></li><li>Înscriere timpurie <b data-early>—</b></li><li>Economisești <b data-save>—</b></li></ul>
+<a class="btn btn-primary arrow" href="#lista" data-reserve>Rezervă acest tarif</a>
+<small>Estimare pe regulile din ${p.year}. Oferta finală vine de la organizator.</small>
 </div>
 </div>
 </div></section>
 
 <section class="section"><div class="wrap split top">
-<div><p class="eyebrow">Ce primești</p><h2 class="h-lg">Inclus în taxa de participare</h2>
-<ul class="ticks" style="margin-top:20px">${p.benefits.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>
-<div class="card"><span class="num">Pentru producători</span><h3>Adu-ți produsele în fața cumpărătorilor</h3><p>${esc(p.expo)}</p><p><a class="link" href="${U(e, 'sponsori/')}">Vezi pachetele de expunere</a></p></div>
+<div class="rv"><p class="eyebrow">Ce primești</p><h2 class="h-lg">Inclus în <em>taxă</em></h2>
+<ul class="ticks" style="margin-top:26px">${p.benefits.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>
+<div class="card rv"><span class="num">Pentru producători</span><h3>Adu-ți produsele în fața cumpărătorilor</h3><p>${esc(p.expo)}</p><p><a class="link" href="${U(e, 'sponsori/')}">Vezi pachetele de expunere</a></p></div>
 </div></section>
 
-<section class="section alt" id="lista"><div class="wrap split top">
-<div><p class="eyebrow">Lista de așteptare ${e.next.year}</p><h2 class="h-lg">Rezervă-ți locul înaintea celorlalți</h2>
-<p class="lead" style="margin-top:14px">Ediția ${e.last.year} ${/sold/i.test(e.last.status) ? 's-a încheiat sold out' : 's-a încheiat'}. Completezi o dată, iar când se deschid înscrierile primești oferta cu tariful de înscriere timpurie.</p>
-<ul class="ticks" style="margin-top:18px"><li>Fără plată acum și fără obligații</li><li>Confirmare pe e-mail, apoi factură la deschiderea înscrierilor</li><li>Locul se rezervă după confirmarea plății</li></ul></div>
-<div class="card">${demoForm({ type: 'register', site: e.key, submit: 'Intră pe lista de așteptare', okTitle: 'Mulțumim, ești pe listă.', okText: `Te contactăm când se deschid înscrierile pentru ${e.name} ${e.next.year}.`,
-    fields: [field('name', 'Nume și prenume', { ac: 'name' }), field('company', 'Companie', { ac: 'organization' }), field('email', 'E-mail', { type: 'email', ac: 'email' }), field('phone', 'Telefon', { type: 'tel', required: false, ac: 'tel' }),
-      select('package', 'Pachet de interes', p.packages.map((k) => k.name)), field('qty', 'Număr de participanți', { type: 'number', required: false, ph: '1' }), consent()].join('\n') })}</div>
+<section class="cta inset" id="lista"><div class="split top">
+<div><p class="eyebrow">Lista de așteptare ${e.next.year}</p><h2 class="h-lg">Rezervă-ți locul <em>înaintea</em> celorlalți</h2>
+<p class="lead">Ediția ${e.last.year} ${/sold/i.test(e.last.status) ? 's-a încheiat sold out' : 's-a încheiat'}. Completezi o dată și primești oferta când se deschid înscrierile.</p>
+<ul class="ticks dark" style="margin-top:22px;color:#e6e6e8"><li>Fără plată acum și fără obligații</li><li>Confirmare și factură pe e-mail</li><li>Locul se rezervă după confirmarea plății</li></ul></div>
+<div class="formcard">
+<form class="form" data-lead="register" data-site="${e.key}" data-steps novalidate>
+<div class="steps full" aria-hidden="true"><i class="on"></i><i></i></div>
+<div class="form full" data-stepbox="1">
+${select('package', 'Pachet de interes', p.packages.map((k) => k.name), { full: true })}
+${field('qty', 'Câți participanți sunteți?', { type: 'number', required: false, ph: '1', full: true })}
+<div class="full"><button class="btn btn-dark arrow" type="button" data-next>Continuă</button></div>
+</div>
+<div class="form full" data-stepbox="2">
+${field('name', 'Nume și prenume', { ac: 'name' })}${field('company', 'Companie', { ac: 'organization' })}${field('email', 'E-mail', { type: 'email', ac: 'email' })}${field('phone', 'Telefon', { type: 'tel', required: false, ac: 'tel' })}
+${consent()}
+<div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary arrow" type="submit">Intră pe lista de așteptare</button><button class="btn btn-ghost" type="button" data-prev>Înapoi</button></div>
+<p class="form-note full">Formular demonstrativ: datele rămân în acest browser și nu sunt trimise nicăieri.</p>
+</div>
+</form>
+<div class="form-ok" role="status" aria-live="polite"><h3>Mulțumim, ești pe listă.</h3><p>Te contactăm când se deschid înscrierile pentru ${esc(e.name)} ${e.next.year}.</p></div>
+</div>
 </div></section>
 
-<section class="section"><div class="wrap"><div class="head"><div><p class="eyebrow">Întrebări despre înscriere</p><h2 class="h-lg">Bine de știut</h2></div></div>${faqHtml(faq)}</div></section>`;
+<section class="section" id="intrebari"><div class="wrap split top">
+<div class="rv"><p class="eyebrow">Întrebări frecvente</p><h2 class="h-lg">Bine de <em>știut</em></h2><p class="lead" style="margin-top:18px">Nu găsești răspunsul? Întreabă asistentul din colțul paginii.</p></div>
+<div class="rv">${faqHtml(faq)}</div>
+</div></section>`;
   return shell(e, {
     current: 'inscriere/', prodPath: '/inscriere/',
     title: `Înscriere ${e.name} ${e.next.year}: tarife și reduceri`,
@@ -429,37 +430,37 @@ function register(e) {
 function sponsor(e) {
   const trail = [{ name: 'Sponsori', prodPath: '/sponsori/' }];
   const media = e.sponsors.find((t) => /media/i.test(t.tier))?.items.length || 0;
-  const body = `${pagehead(e, { eyebrow: `Parteneriate · ediția ${e.next.year}`, h1: `Devino sponsor ${esc(e.name)}`, trail,
+  const body = `${pagehead(e, { eyebrow: `Parteneriate · ediția ${e.next.year}`, h1: `Devino <em>sponsor</em>`, trail,
     lead: `Pune-ți brandul în fața oamenilor care cumpără, finanțează și reglementează în industria alimentară. Trei zile, aceeași sală, discuții față în față.` })}
-<section aria-label="Audiența în cifre"><div class="stats">
+<section class="section tight" aria-label="Audiența în cifre"><div class="wrap"><div class="stats rv">
 <div class="stat"><b>${e.counts.speakers}</b><span>speakeri și decidenți</span><small>pe scenă în ${e.last.year}</small></div>
 <div class="stat"><b>${media}</b><span>parteneri media</span><small>presă economică, radio, agro</small></div>
 <div class="stat"><b>${e.last.editionNum}</b><span>ediții</span><small>${/sold/i.test(e.last.status) ? `${e.last.year}: sold out` : `fără întrerupere`}</small></div>
 <div class="stat"><b>—</b><span>participanți</span><small><span class="todo">de completat de organizator</span></small></div>
-</div></section>
+</div></div></section>
 
 <section class="section"><div class="wrap split top">
-<div><p class="eyebrow">Cine e în sală</p><h2 class="h-lg">Publicul pe care îl cauți, fără intermediari</h2>
+<div><p class="eyebrow">Cine e în sală</p><h2 class="h-lg">Publicul pe care îl cauți, <em>față în față</em></h2>
 <p class="lead" style="margin-top:16px">${esc(e.lead)}</p></div>
 <ul class="ticks"><li>Antreprenori și directori din producție, procesare și agricultură</li><li>Retaileri și cumpărători din HoReCa</li><li>Bănci, finanțatori și consultanți de fonduri europene</li><li>Autorități centrale și locale</li><li>Rectori, cercetători și presă economică</li></ul>
 </div></section>
 
 <section class="section alt"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Niveluri de parteneriat</p><h2 class="h-lg">Alege cum vrei să fii văzut</h2></div>
+<div class="head"><div><p class="eyebrow">Niveluri de parteneriat</p><h2 class="h-lg">Alege cum vrei să fii <em>văzut</em></h2></div>
 <p class="muted" style="max-width:360px"><span class="todo">propunere</span> Nivelurile există deja pe site; beneficiile de mai jos sunt o structură propusă, de validat cu echipa de vânzări.</p></div>
 <div class="cards">${SPONSOR_TIERS.map((t, i) => `<article class="card"><span class="num">0${i + 1}</span><h3>${esc(t.name)}</h3><p class="muted">${esc(t.pitch)}</p><ul class="ticks">${t.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}
-<article class="card" style="background:var(--night);color:#fff;border-color:var(--night)"><span class="num" style="color:#ff8b90">Pe măsură</span><h3>Ai altă idee?</h3><p style="color:#d9d0c5">Lansare de produs, cină privată, studiu prezentat pe scenă: construim pachetul împreună.</p><a class="btn btn-primary arrow" href="#oferta">Cere o ofertă</a></article></div>
+<article class="card" style="background:var(--ink);color:#fff"><span class="num" style="color:#9c9ca3">Pe măsură</span><h3>Ai altă idee?</h3><p style="color:#c9c9ce">Lansare de produs, cină privată, studiu prezentat pe scenă: construim pachetul împreună.</p><a class="btn btn-primary arrow" href="#oferta">Cere o ofertă</a></article></div>
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Sponsori și parteneri ${e.last.year}</p><h2 class="h-lg">Ești în companie bună</h2></div></div>
+<div class="head"><div><p class="eyebrow">Sponsori și parteneri ${e.last.year}</p><h2 class="h-lg">Ești în companie <em>bună</em></h2></div></div>
 ${sponsorWall(e, e.sponsors)}
 </div></section>
 
-<section class="section dark cta-band" id="oferta"><div class="wrap split top">
-<div><p class="eyebrow">Cere oferta ${e.next.year}</p><h2 class="h-lg">Spune-ne ce vrei să obții. Revenim în 24 de ore.</h2>
-<p class="lead" style="margin-top:14px">Sau direct: <a href="mailto:${e.email}">${e.email}</a> · <a href="tel:${e.phone.replace(/\s/g, '')}">${e.phone}</a></p></div>
-<div class="card" style="background:#fff;color:var(--ink)">${demoForm({ type: 'sponsor', site: e.key, submit: 'Trimite cererea de ofertă', okTitle: 'Cererea a fost înregistrată.', okText: 'Un coleg din echipa de parteneriate te contactează în cel mult o zi lucrătoare.',
+<section class="cta inset" id="oferta" style="margin-bottom:12px"><div class="split top">
+<div><p class="eyebrow">Cere oferta ${e.next.year}</p><h2 class="h-lg">Spune-ne ce vrei să <em>obții</em></h2>
+<p class="lead">Revenim într-o zi lucrătoare. Sau direct: <a href="mailto:${e.email}">${e.email}</a> · <a href="tel:${e.phone.replace(/\s/g, '')}">${e.phone}</a></p></div>
+<div class="formcard">${demoForm({ type: 'sponsor', site: e.key, submit: 'Trimite cererea de ofertă', okTitle: 'Cererea a fost înregistrată.', okText: 'Un coleg din echipa de parteneriate te contactează în cel mult o zi lucrătoare.',
     fields: [field('name', 'Nume și prenume', { ac: 'name' }), field('company', 'Companie', { ac: 'organization' }), field('email', 'E-mail', { type: 'email', ac: 'email' }), field('phone', 'Telefon', { type: 'tel', ac: 'tel' }),
       select('tier', 'Nivel de interes', [...SPONSOR_TIERS.map((t) => t.name), 'Încă nu știu']), select('budget', 'Buget orientativ', ['Sub 2.500 €', '2.500 – 5.000 €', '5.000 – 10.000 €', 'Peste 10.000 €', 'Prefer să discutăm']),
       field('goal', 'Ce vrei să obții din parteneriat?', { type: 'textarea', required: false, full: true, ph: 'Ex.: întâlniri cu retaileri, lansarea unui produs, vizibilitate în presă' }), consent()].join('\n') })}</div>
@@ -475,13 +476,16 @@ ${sponsorWall(e, e.sponsors)}
 function about(e) {
   const trail = [{ name: 'Despre', prodPath: '/despre/' }];
   const places = [...new Set(e.main.map((s) => s.place).filter(Boolean))].slice(0, 5);
-  const body = `${pagehead(e, { eyebrow: 'Despre eveniment', h1: `Despre ${esc(e.name)}`, trail, lead: esc(e.tagline) })}
+  const body = `${pagehead(e, { eyebrow: 'Despre eveniment', h1: `Despre <em>eveniment</em>`, trail, lead: esc(e.tagline) })}
 <section class="section"><div class="wrap split top">
 <div>${e.about.map((p, i) => `<p${i === 0 ? ' class="lead"' : ''}>${esc(p)}</p>`).join('')}${e.next.note ? `<p><strong>${esc(e.next.note)}</strong></p>` : ''}</div>
 <div class="photo"><img src="${A(e, e.aboutImg)}" alt="Imagine de la ${esc(e.name)} ${e.last.year}" width="1600" height="1067" loading="lazy" decoding="async"></div>
 </div></section>
+<section class="section" style="padding-top:0"><div class="wrap">
+<ul class="gallery rv">${e.gallery.filter((g) => g.w > g.h).slice(0, 7).map((g) => `<li><img src="${A(e, g.img)}" alt="Imagine de la ${esc(e.name)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async"></li>`).join('')}</ul>
+</div></section>
 <section class="section alt"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Formatul</p><h2 class="h-lg">Cum arată cele trei zile</h2></div></div>
+<div class="head"><div><p class="eyebrow">Formatul</p><h2 class="h-lg">Cum arată cele <em>trei zile</em></h2></div></div>
 <div class="cards">
 <article class="card"><span class="num">Seara 1</span><h3>ClubLeaderSpace</h3><p>Întâlnire exclusivă pentru sponsori, parteneri și invitați VIP, înaintea conferințelor.</p></article>
 <article class="card"><span class="num">Zilele 2 și 3</span><h3>Conferințe cu dezbatere</h3><p>Fiecare conferință are moderator, speakeri și „generatori de dezbatere” din sală, ca discuția să nu rămână pe scenă.</p></article>
@@ -507,7 +511,7 @@ ${waitlistBand(e)}
 
 function contact(e) {
   const trail = [{ name: 'Contact', prodPath: '/contact/' }];
-  const body = `${pagehead(e, { eyebrow: 'Contact', h1: 'Hai să vorbim', trail, lead: `Înscrieri, parteneriate, presă sau o întrebare despre ${esc(e.name)}: îți răspunde un om din echipă.` })}
+  const body = `${pagehead(e, { eyebrow: 'Contact', h1: 'Hai să <em>vorbim</em>', trail, lead: `Înscrieri, parteneriate, presă sau o întrebare despre ${esc(e.name)}: îți răspunde un om din echipă.` })}
 <section class="section"><div class="wrap split top">
 <div>
 <div class="cards two">
@@ -518,7 +522,7 @@ function contact(e) {
 <ul class="ticks">${e.team.map((t) => `<li><b>${esc(t.name)}</b> · ${esc(t.role)}</li>`).join('')}</ul>
 <p style="margin-top:26px">Vrei să fii sponsor? <a class="link" href="${U(e, 'sponsori/#oferta')}">Cere o ofertă</a></p>
 </div>
-<div class="card">${demoForm({ type: 'contact', site: e.key, submit: 'Trimite mesajul', okTitle: 'Mesaj trimis.', okText: 'Îți răspundem pe e-mail cât de repede putem.',
+<div class="formcard">${demoForm({ type: 'contact', site: e.key, submit: 'Trimite mesajul', okTitle: 'Mesaj trimis.', okText: 'Îți răspundem pe e-mail cât de repede putem.',
     fields: [field('name', 'Nume și prenume', { ac: 'name' }), field('company', 'Funcție / companie', { required: false, ac: 'organization' }), field('email', 'E-mail', { type: 'email', ac: 'email', full: true }),
       select('topic', 'Despre ce este vorba?', ['Înscriere', 'Sponsorizare și parteneriate', 'Speaker', 'Presă', 'Altceva'], { full: true }), field('message', 'Mesajul tău', { type: 'textarea', full: true }), consent()].join('\n') })}</div>
 </div></section>`;
@@ -594,11 +598,12 @@ export function knowledge(e) {
     site: e.key, name: e.name, city: e.city, tagline: e.tagline, email: e.email, phone: e.phone, path: e.path,
     last: e.last, next: e.next, counts: e.counts, themes: e.themes,
     pricing: { year: e.pricing.year, packages: e.pricing.packages, early: e.pricing.early, corporate: e.pricing.corporate, benefits: e.pricing.benefits, expo: e.pricing.expo, deadline: e.pricing.deadline },
-    days: e.days.map((d) => ({ label: d.label, date: d.date, sessions: d.sessions.map((s) => ({ start: s.start, end: s.end, kind: s.kind, title: s.title, place: s.place, minor: s.minor, sub: s.sub,
+    days: e.days.map((d) => ({ label: d.label, date: d.date, sessions: d.sessions.map((s) => ({ start: s.start, end: s.end, kind: s.kind, title: s.title, place: s.place, minor: s.minor, sub: s.sub, themes: s.themes,
       moderators: s.mods.map((m) => `${m.name}${m.role ? ` (${m.role})` : ''}`), people: s.groups.flatMap((g) => g.people.map((p) => ({ group: g.label, name: p.name, role: p.role, talk: p.talk }))) })) })),
     speakers: e.speakers.map((s) => ({ name: s.name, role: s.role })),
     sponsors: e.sponsors.map((t) => ({ tier: t.tier, names: t.items.map((i) => i.name) })),
-    team: e.team, faq: buildFaq(e),
+    team: e.team, faq: buildFaq(e), about: e.about,
+    sisters: FAMILY.filter((f) => f.key !== e.key).map((f) => ({ name: f.short, when: f.when, path: f.path })),
   };
 }
 

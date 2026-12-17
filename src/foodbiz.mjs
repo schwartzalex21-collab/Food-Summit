@@ -73,8 +73,8 @@ function home({ events, today, data }) {
 <p class="dek">Marketplace-urile online le dau producătorilor români acces la consumatori din toată Europa, fără investiții într-o rețea proprie de distribuție.</p>
 <p class="dateline">${roDate(lead.date)} · 2 minute de citit</p>
 <figure class="art" style="aspect-ratio:auto;padding:clamp(24px,4vw,44px);color:#fff">
-<p style="margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#ff9da1">Cifra zilei</p>
-<p style="margin:10px 0 6px;font-size:clamp(54px,8vw,104px);font-weight:850;font-stretch:76%;line-height:.9">358,7 mld. €</p>
+<p style="margin:0;font-size:14px;font-weight:500;color:#c9c9ce">Cifra zilei</p>
+<p style="margin:10px 0 6px;font-size:clamp(54px,8vw,104px);font-weight:600;letter-spacing:-.05em;line-height:.95">358,7 mld. €</p>
 <p style="margin:0;font-size:18px;color:#e8e0d6;max-width:44ch">Comerțul online transfrontalier din Europa în 2024–2025. Aproximativ 70% trece prin marketplace-uri.</p>
 </figure>
 </article>
@@ -93,7 +93,7 @@ function home({ events, today, data }) {
 
 ${rails.slice(0, 2).map(railHtml).join('\n')}
 
-<section class="evband" id="evenimente"><div class="wrap">
+<section class="evband dark" id="evenimente"><div class="wrap">
 <div class="head"><div><p class="eyebrow">Evenimentele FoodBiz</p><h2 class="h-lg">Știrile se citesc. Afacerile se fac față în față.</h2>
 <p class="lead" style="margin-top:12px">Trei întâlniri pe an ale industriei, cu oamenii despre care scriem în fiecare zi.</p></div>
 <a class="btn btn-ghost arrow" href="${P}/evenimente/">Calendarul ${Object.values(events)[0].next.year}</a></div>
@@ -173,7 +173,7 @@ function eventsHub({ events, today }) {
   const body = `<section class="pagehead"><div class="wrap">
 ${crumbs([{ name: 'FoodBiz', href: `${P}/` }, { name: 'Evenimente' }])}
 <p class="eyebrow">Calendar ${list[0].next.year}</p>
-<h1 class="h-xl" style="font-size:clamp(38px,6vw,78px);font-family:var(--sans);font-weight:850">Evenimentele FoodBiz</h1>
+<h1 style="font-family:var(--sans);font-weight:600">Evenimentele <em>FoodBiz</em></h1>
 <p class="lead">Trei întâlniri pe an ale industriei agroalimentare: primăvara și toamna la București, în noiembrie la Timișoara.</p>
 </div></section>
 <section class="section"><div class="wrap">

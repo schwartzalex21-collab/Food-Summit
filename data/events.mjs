@@ -24,6 +24,7 @@ export const FAMILY = [
 export const EVENTS = {
   fif: {
     key: 'fif',
+    moments: ['gallery/08.webp', 'gallery/03.webp', 'gallery/14.webp'],
     name: 'Food Intel Forum',
     short: 'FIF',
     path: '/foodintelforum',
@@ -80,6 +81,7 @@ export const EVENTS = {
 
   bfs: {
     key: 'bfs',
+    moments: ['gallery/12.webp', 'gallery/04.webp', 'gallery/08.webp'],
     name: 'Bucharest Food Summit',
     short: 'BFS',
     path: '/bucharestfoodsummit',
@@ -135,6 +137,7 @@ export const EVENTS = {
 
   tifs: {
     key: 'tifs',
+    moments: ['gallery/04.webp', 'gallery/05.webp', 'gallery/13.webp'],
     name: 'Timișoara Food Summit',
     short: 'TiFS',
     path: '/timisoarafoodsummit',

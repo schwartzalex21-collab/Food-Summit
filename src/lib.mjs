@@ -15,19 +15,18 @@ export const DEMO_ORIGIN = process.env.DEMO_URL || (process.env.VERCEL_PROJECT_P
 
 /** Bara de sus care leagă cele patru proprietăți între ele (astăzi nu se leagă aproape deloc). */
 export function familyBar(current) {
-  return `<div class="family"><div class="wrap"><span>Familia FoodBiz</span>${FAMILY.map((f) =>
+  return `<div class="family"><div class="wrap"><a class="note" href="/" title="Înapoi la prezentarea conceptului"><i></i>${DEMO_NOTE} · demo neoficial</a>${FAMILY.map((f) =>
     `<a href="${f.path}"${f.key === current ? ' aria-current="true"' : ''}>${esc(f.short)}</a>`).join('')}</div></div>`;
 }
 
-export function conceptPill() {
-  return `<a class="concept" href="/" title="Înapoi la prezentarea conceptului"><i></i>${DEMO_NOTE}<span> · demo neoficial</span></a>`;
-}
+// Eticheta de concept stă acum în banda de sus (familyBar), pe fiecare pagină.
+export function conceptPill() { return ''; }
 
 /**
  * Scheletul HTML al oricărei pagini.
  * `canonical` arată spre domeniul de producție: pe demo, indexarea e oprită din antetul HTTP (vercel.json).
  */
-export function page({ title, desc, canonical, ogImage, ogType = 'website', siteName, accent, css = [], body, ld = [], bodyClass = '', favicon = '/favicon.svg', preloadImg }) {
+export function page({ title, desc, canonical, ogImage, ogType = 'website', siteName, accent, css = [], scripts = [], body, ld = [], bodyClass = '', favicon = '/favicon.svg', preloadImg }) {
   return `<!doctype html>
 <html lang="ro">
 <head>
@@ -47,7 +46,8 @@ export function page({ title, desc, canonical, ogImage, ogType = 'website', site
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14100d">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.className = 'js';</script>
 <link rel="icon" href="${favicon}" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${preloadImg ? `<link rel="preload" as="image" href="${preloadImg}" fetchpriority="high">` : ''}
@@ -59,6 +59,7 @@ ${ld.map(jsonld).join('\n')}
 <body class="${bodyClass}">
 <a class="skip" href="#continut">Sari la conținut</a>
 ${body}
+${scripts.map((x) => `<script src="${x}" defer></script>`).join('\n')}
 <script src="/js/site.js" defer></script>
 </body>
 </html>

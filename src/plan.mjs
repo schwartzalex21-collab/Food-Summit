@@ -95,7 +95,7 @@ export async function render({ events }) {
 <section class="pagehead"><div class="wrap">
 <nav aria-label="Ești aici"><ol class="crumbs"><li><a href="/">Prezentare</a></li><li>Plan SEO + GEO</li></ol></nav>
 <p class="eyebrow">Marketing · 90 de zile</p>
-<h1 class="h-xl" style="font-size:clamp(38px,6vw,78px)">Planul SEO + GEO</h1>
+<h1>Planul <em>SEO + GEO</em></h1>
 <p class="lead">Cum ajung cele patru site-uri să fie găsite în Google și citate de ChatGPT, Gemini, Perplexity și Claude. Trei luni, trei faze, rezultate măsurabile.</p>
 </div></section>
 
@@ -125,9 +125,9 @@ ${table(['Săpt.', 'Material principal', 'Trimite spre', 'Distribuție'], WEEKS)
 <ol class="geo">${GEO.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>
 </div></section>
 
-<section class="section dark"><div class="wrap split top">
+<section class="cta inset" style="margin-block:12px"><div class="split top">
 <div><p class="eyebrow">Întrebări-test</p><h2 class="h-lg">Cum verificăm că funcționează</h2><p class="lead" style="margin-top:14px">Aceleași opt întrebări, puse lunar la patru asistenți AI. Notăm dacă apare site-ul, ce spune despre el și ce surse citează.</p></div>
-<ol class="geo" style="--line:#3a302a">${PROMPTS.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>
+<ol class="geo" style="--line:rgba(255,255,255,.16);color:#e6e6e8">${PROMPTS.map((g) => `<li>${esc(g)}</li>`).join('')}</ol>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -140,16 +140,16 @@ ${table(['Indicator', 'Cum se măsoară', 'Ritm'], KPIS)}
 ${table(['Adresa veche', 'Adresa nouă (301)'], REDIRECTS)}
 </div></section>
 
-<footer class="footer" style="padding-bottom:64px"><div class="wrap"><div class="legal" style="margin-top:0;border:0;padding:0"><span>Plan propus în cadrul conceptului de redesign. Observațiile despre site-urile actuale sunt din 17 decembrie 2026.</span><span><a href="/">Înapoi la prezentare</a></span></div></div></footer>
+<footer class="footer" style="padding:40px 0 64px"><div class="wrap"><div class="legal" style="margin-top:0"><span>Plan propus în cadrul conceptului de redesign. Observațiile despre site-urile actuale sunt din 17 decembrie 2026.</span><span><a href="/">Înapoi la prezentare</a></span></div></div></footer>
 </main>
 <style>
-.pl{width:100%;border-collapse:collapse;font-size:16px;min-width:640px;background:var(--card);border-radius:var(--radius);overflow:hidden}
-.pl th{text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--ink);padding:13px 18px}
+.pl{width:100%;border-collapse:collapse;font-size:16px;min-width:640px;background:var(--card);border-radius:22px;overflow:hidden}
+.pl th{text-align:left;font-size:14px;font-weight:500;color:#fff;background:var(--ink);padding:14px 18px}
 .pl td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
 .pl td.k{font-weight:800;white-space:nowrap}
 .geo{margin:0;padding:0;list-style:none;counter-reset:g}
 .geo li{counter-increment:g;position:relative;padding:14px 0 14px 54px;border-top:1px solid var(--line)}
-.geo li::before{content:counter(g,decimal-leading-zero);position:absolute;left:0;top:12px;font-weight:850;font-stretch:78%;font-size:24px;color:var(--brand)}
+.geo li::before{content:counter(g,decimal-leading-zero);position:absolute;left:0;top:12px;font-weight:600;letter-spacing:-.04em;font-size:24px;color:var(--brand)}
 </style>`;
   return {
     'plan-seo-geo/index.html': page({ title: 'Plan SEO + GEO pe 90 de zile – familia FoodBiz', desc: 'Plan în trei faze pentru ca Food Intel Forum, Bucharest Food Summit, Timișoara Food Summit și FoodBiz să fie găsite în Google și citate de asistenții AI.', canonical: `${DEMO_ORIGIN || 'http://localhost:3000'}/plan-seo-geo/`, siteName: 'Familia FoodBiz – concept de redesign', ogImage: `${DEMO_ORIGIN}/og.jpg`, body }),

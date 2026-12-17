@@ -24,24 +24,35 @@ npm install
 npm run dev
 ```
 
-Apoi deschide <http://localhost:3000>. Comanda generează site-ul în `public/` și pornește un server local. Merge și fără internet; asistentul trece atunci pe modul local.
+Apoi deschide <http://localhost:3000>. Comanda generează site-ul în `public/` și pornește un server local. Totul merge și fără internet, inclusiv asistentul.
 
 ## Publicare: GitHub + Vercel
 
 1. Codul este pe GitHub, în depozitul public `Food-Summit`. Modificările se urcă din GitHub Desktop: scrii un titlu scurt, apeși **Commit to main**, apoi **Push origin**.
 2. Pe [vercel.com](https://vercel.com): **Add New → Project**, alege depozitul și apasă **Deploy**. Setările sunt deja în `vercel.json` (comanda de build, folderul `public`, antetele).
-3. Pentru asistentul cu model real: în Vercel, la **Settings → Environment Variables**, adaugă `ANTHROPIC_API_KEY` cu o cheie din [Claude Console](https://platform.claude.com), apoi **Redeploy**. Fără cheie, asistentul răspunde din datele site-ului, în mod local.
+3. Asistentul merge din prima, în modul local. Varianta cu Claude e opțională; vezi mai jos.
 
 Ca să le dai acces celor din companie: trimite-le linkul Vercel și linkul depozitului. Dacă vrei să poată și modifica, invită-i din **Settings → Collaborators**.
 
 > **Demo-ul nu este indexat de Google.** `vercel.json` trimite antetul `X-Robots-Tag: noindex`, iar `robots.txt` din rădăcină blochează crawlerele. Site-urile oficiale rămân singura sursă pentru motoarele de căutare. Fișierele `robots.txt`, `sitemap.xml` și `llms.txt` din folderul fiecărui site sunt versiunile pentru producție.
 
-## Asistentul AI
+## Asistentul evenimentului
 
-- `api/chat.js` este o funcție de server care întreabă Claude (`claude-opus-5-5`), cu datele evenimentului ca unic context. Regulile lui sunt în același fișier.
-- Dacă serverul nu răspunde (fără cheie, fără internet), `static/js/site.js` caută răspunsul local, în aceleași date. Sub fiecare răspuns scrie din ce mod provine.
-- Local, cu model real: autentifică-te cu `ant auth login` sau pornește cu `ANTHROPIC_API_KEY` setat în mediu, apoi `npm run dev`.
-- **Netestat aici:** calea cu model real nu a putut fi verificată la construire, pentru că nu exista o cheie. Testeaz-o o dată înainte de prezentare.
+Implicit, asistentul rulează **local, în browser**, fără model de limbaj și fără internet:
+
+- `static/js/assistant-engine.js` recunoaște intenția întrebării (program pe zile, speakeri, tarife, reduceri, înscriere, sponsori, locație și altele) și răspunde numai din `knowledge.json`, generat din aceleași date ca paginile.
+- Înțelege „prima zi”, „ziua 2”, zile ale săptămânii și date, nume cu greșeli de tastare, întrebări fără diacritice, întrebări în engleză și continuări de tipul „și vineri?” sau „dar pentru 5?”.
+- Când nu are răspunsul, spune asta și propune întrebări la care poate răspunde. Nu inventează.
+
+Testele:
+
+```bash
+npm test
+```
+
+Rulează 1.137 de întrebări pe cele trei evenimente și verifică intenția și conținutul (ziua corectă, numele, totalurile calculate separat). Lista e în `scripts/test-assistant.mjs`; o întrebare nouă se adaugă pe un rând.
+
+**Limita lui:** e un motor de reguli, nu un model. Acoperă bine întrebările despre eveniment, dar o formulare neobișnuită poate primi răspunsul general. Pentru conversație liberă există varianta cu Claude: `api/chat.js`. Se activează cu `ASSISTANT_MODE=claude` și `ANTHROPIC_API_KEY` în variabilele de mediu din Vercel; motorul local rămâne rezervă. Varianta cu Claude nu a fost testată aici.
 
 ## Cum e organizat
 
@@ -51,7 +62,8 @@ data/raw/*.json      conținut extras automat de pe site-urile actuale
 data/author.mjs      numele tău, pentru pagina de prezentare
 src/                 șabloanele paginilor (eveniment, FoodBiz, prezentare, plan)
 static/              CSS, JavaScript, fonturi, imagini optimizate
-api/chat.js          asistentul AI (funcție Vercel)
+static/js/assistant-engine.js   motorul local al asistentului
+api/chat.js          varianta opțională cu Claude (funcție Vercel)
 scripts/             extragerea conținutului, optimizarea imaginilor, imaginile de share
 build.mjs            generează tot site-ul în public/
 serve.mjs            serverul local
