@@ -288,7 +288,7 @@
       const list = pkg.price * a.qty, tot = list * (1 - corp / 100), early = list * (1 - Math.min(corp + maxEarly, 60) / 100);
       return out('price_calc', L(
         `Pentru **${a.qty} ${a.qty === 1 ? 'participant' : 'participanți'}**, pachetul „${pkg.name}” (tarife ${p.year}):\n• Preț de listă: ${eur(list)} + TVA\n• Reducere de companie: ${corp ? corp + '%' : 'se aplică de la ' + p.corporate[0].min + ' participanți'}\n• **Total: ${eur(tot)} + TVA**\n• Cu înscriere timpurie (−${maxEarly}%): ${eur(early)} + TVA\n\nEste o estimare pe regulile din ${p.year}; oferta finală vine de la organizator.`,
-        `For **${a.qty} ${a.qty === 1 ? 'participant' : 'participants'}**, “${pkg.name}” package (${p.year} prices):\n• List price: ${eur(list)} + VAT\n• Company discount: ${corp ? corp + '%' : 'applies from ' + p.corporate[0].min + ' participants'}\n• **Total: ${eur(tot)} + VAT**\n• With early registration (−${maxEarly}%): ${eur(early)} + VAT\n\nThis is an estimate based on ${p.year} rules; the final offer comes from the organiser.`),
+        `For **${a.qty} ${a.qty === 1 ? 'participant' : 'participants'}**, “${pkg.nameEn || pkg.name}” package (${p.year} prices):\n• List price: ${eur(list)} + VAT\n• Company discount: ${corp ? corp + '%' : 'applies from ' + p.corporate[0].min + ' participants'}\n• **Total: ${eur(tot)} + VAT**\n• With early registration (−${maxEarly}%): ${eur(early)} + VAT\n\nThis is an estimate based on ${p.year} rules; the final offer comes from the organiser.`),
       L(['Dar pentru 5?', 'Și pentru o singură zi?', 'Cum mă înscriu?'], ['And for 5?', 'And for a single day?', 'How do I register?']), [LINK.prices], { qty: a.qty, pkg: id });
     }
     if (f.include && !a.qty) return out('includes', L('Taxa de participare include:\n', 'The participation fee includes:\n') + p.benefits.map((b) => '• ' + b).join('\n'), S.price, [LINK.prices]);
@@ -297,7 +297,7 @@
       L(`\n\nCele două reduceri se adună. Spune-mi câți sunteți și calculez totalul.`, `\n\nBoth discounts add up. Tell me how many you are and I will work out the total.`), S.price, [LINK.prices]);
     if ((f.price || (f.priceWeak && !f.register && !f.why && !f.wait)) && !f.sponsor && !f.expo) {
       const one = a.pkg ? [pk[a.pkg]] : p.packages;
-      return out('price', L(`Tarifele ediției ${p.year} (fără TVA):\n`, `${p.year} prices (excl. VAT):\n`) + one.map((x) => `• ${x.name}: **${eur(x.price)}** – ${x.desc}`).join('\n') +
+      return out('price', L(`Tarifele ediției ${p.year} (fără TVA):\n`, `${p.year} prices (excl. VAT):\n`) + one.map((x) => `• ${L(x.name, x.nameEn || x.name)}: **${eur(x.price)}** – ${L(x.desc, x.descEn || x.desc)}`).join('\n') +
         L(`\n\nTarifele pentru ${kb.next.year} se anunță la deschiderea înscrierilor. Spune-mi câți participanți sunteți și calculez totalul cu reducerea de companie.`,
           `\n\n${kb.next.year} prices are announced when registration opens. Tell me how many participants you are and I will calculate the total with the company discount.`), S.price, [LINK.prices]);
     }

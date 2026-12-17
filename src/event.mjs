@@ -1,11 +1,17 @@
 // Generatorul celor trei site-uri de eveniment. Același șablon, date diferite.
 import { EVENTS, FAMILY, SPONSOR_TIERS } from '../data/events.mjs';
-import { esc, slug, eur, page, familyBar, conceptPill, crumbs, breadcrumbLd, faqLd, faqHtml, demoForm, field, select, consent, DEMO_ORIGIN } from './lib.mjs';
+import { PROMISE, PERSONAS, EN } from '../data/extra.mjs';
+import { esc, slug, eur, roDate, page, familyBar, conceptPill, crumbs, breadcrumbLd, faqLd, faqHtml, demoForm, field, select, consent, DEMO_ORIGIN } from './lib.mjs';
 
 const NAV = [
   ['', 'Acasă'], ['program/', 'Program'], ['speakeri/', 'Speakeri'], ['inscriere/', 'Înscriere'],
   ['sponsori/', 'Sponsori'], ['despre/', 'Despre'], ['contact/', 'Contact'],
 ];
+const NAV_EN = { 'program/': 'Programme', 'speakeri/': 'Speakers', 'inscriere/': 'Register', 'sponsori/': 'Sponsors', 'despre/': 'About', 'contact/': 'Contact' };
+const eurEn = (n) => '€' + new Intl.NumberFormat('en-GB').format(n);
+const ordEn = (n) => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+const emph = (t) => esc(t).replace(/\*(.+?)\*/g, '<em>$1</em>');
+const fold = (t) => String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const RO_MONTH = { ianuarie: 1, februarie: 2, martie: 3, aprilie: 4, mai: 5, iunie: 6, iulie: 7, august: 8, septembrie: 9, octombrie: 10, noiembrie: 11, decembrie: 12 };
 const BREAK = /^(welcome coffee|coffee break|happy networking|happy break|analiză de produse)/i;
 const unquote = (s) => s.replace(/^[\s„“”"«]+|[\s„“”"».]+$/g, '').trim();
@@ -85,7 +91,14 @@ export function loadEvent(key, raw) {
     s.mods.forEach((m) => note(m.name, { d: d.label, t: `${s.start}–${s.end}`, title: s.title, talk: '', as: m.co ? 'Co-moderator' : 'Moderator' }));
   }));
   const profiles = Object.fromEntries(raw.speakers.map((sp) => [sp.id, { n: sp.name, r: sp.role, i: `/assets/${key}/${sp.img}`, s: where.get(nk(sp.name)) || [] }]));
-  return { ...e, profiles, speakers: raw.speakers, sponsors: raw.sponsors, gallery: raw.gallery || [], logo: raw.logo, days, main, counts: { speakers: raw.speakers.length, sessions: main.length, logos, days: days.filter((d) => d.date >= e.last.start && d.date <= e.last.end).length || days.length } };
+  const personas = PERSONAS.map((pz) => {
+    const score = (text) => { const t = fold(text); return pz.keys.filter((k) => t.includes(k)).length; };
+    const ses = main.map((x) => ({ x, n: score([x.title, ...x.sub, ...x.themes, ...x.groups.flatMap((g) => g.people.map((y) => `${y.role} ${y.talk}`))].join(' ')) }))
+      .filter((y) => y.n > 0).sort((a, b) => b.n - a.n).slice(0, 3).map((y) => y.x);
+    const ppl = raw.speakers.filter((sp) => score(sp.role) > 0).slice(0, 5).map((sp) => sp.id);
+    return { ...pz, sessions: ses, speakers: ppl };
+  });
+  return { ...e, personas, promise: PROMISE[key], en: EN[key], profiles, speakers: raw.speakers, sponsors: raw.sponsors, gallery: raw.gallery || [], logo: raw.logo, days, main, counts: { speakers: raw.speakers.length, sessions: main.length, logos, days: days.filter((d) => d.date >= e.last.start && d.date <= e.last.end).length || days.length } };
 }
 
 /* ---------- Bucăți comune ------------------------------------------------ */
@@ -93,45 +106,53 @@ export function loadEvent(key, raw) {
 const A = (e, rel) => `/assets/${e.key}/${rel}`;
 const U = (e, rel = '') => `${e.path}/${rel}`;
 
-function header(e, current) {
+function header(e, current, lang = 'ro') {
+  const en = lang === 'en';
   const brand = e.key === 'tifs'
     ? `<span class="wordmark">Timișoara<small>Food Summit</small></span>`
     : `<img src="${A(e, 'logo.webp')}" alt="${esc(e.name)}" width="${e.logo.w}" height="${e.logo.h}">`;
+  const href = (p) => (en && p === 'inscriere/' ? U(e, 'en/register/') : U(e, p));
+  const list = U(e, en ? 'en/register/#lista' : 'inscriere/#lista');
+  const other = en ? U(e, current === 'inscriere/' ? 'inscriere/' : '') : U(e, current === 'inscriere/' ? 'en/register/' : 'en/');
   return `${familyBar(e.key)}
 <header class="header"><div class="wrap">
-<a class="brand" href="${U(e)}" aria-label="${esc(e.name)} – pagina principală">${brand}</a>
-<button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
-<nav class="nav" id="nav" aria-label="Meniu principal">${NAV.slice(1).map(([p, n]) => `<a href="${U(e, p)}"${p === current ? ' aria-current="page"' : ''}>${n}</a>`).join('')}
-<a class="btn btn-primary" href="${U(e, 'inscriere/#lista')}">Intră pe lista ${e.next.year}</a></nav>
-<a class="btn btn-primary btn-sm" href="${U(e, 'inscriere/#lista')}">Lista ${e.next.year}</a>
+<a class="brand" href="${U(e, en ? 'en/' : '')}" aria-label="${esc(e.name)}">${brand}</a>
+<button class="burger" aria-expanded="false" aria-controls="nav" aria-label="${en ? 'Open menu' : 'Deschide meniul'}"><span></span><span></span><span></span></button>
+<nav class="nav" id="nav" aria-label="${en ? 'Main menu' : 'Meniu principal'}">${NAV.slice(1).map(([p, n]) => `<a href="${href(p)}"${p === current ? ' aria-current="page"' : ''}>${en ? NAV_EN[p] : n}</a>`).join('')}
+<a class="langsw" href="${other}" lang="${en ? 'ro' : 'en'}" hreflang="${en ? 'ro' : 'en'}" aria-label="${en ? 'Versiunea în română' : 'English version'}">${en ? 'RO' : 'EN'}</a>
+<a class="btn btn-primary" href="${list}">${en ? `Join the ${e.next.year} waitlist` : `Intră pe lista ${e.next.year}`}</a></nav>
+<a class="btn btn-primary btn-sm" href="${list}">${en ? `${e.next.year} waitlist` : `Lista ${e.next.year}`}</a>
 </div></header>`;
 }
 
 const SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
 
-function footer(e, page) {
+function footer(e, page, lang = 'ro') {
+  const en = lang === 'en';
   const dom = e.prod.replace('https://', '');
+  const list = U(e, en ? 'en/register/#lista' : 'inscriere/#lista');
   return `<footer class="footer"><div class="wrap">
 <div class="cols">
-<div><p class="big">${esc(e.name)}</p><p>${esc(e.tagline)}</p></div>
-<div><h2>Eveniment</h2><ul>${NAV.slice(1).map(([p, n]) => `<li><a href="${U(e, p)}">${n}</a></li>`).join('')}</ul></div>
-<div><h2>Contact</h2><ul><li><a href="mailto:${e.email}">${e.email}</a></li><li><a href="tel:${e.phone.replace(/\s/g, '')}">${e.phone}</a></li><li>${esc(e.city)}, România</li></ul></div>
-<div><h2>Aceeași familie</h2><ul>${FAMILY.filter((f) => f.key !== e.key).map((f) => `<li><a href="${f.path}">${esc(f.short)}</a></li>`).join('')}</ul></div>
+<div><p class="big">${esc(e.name)}</p><p>${esc(en ? e.en.tagline : e.tagline)}</p></div>
+<div><h2>${en ? 'Event' : 'Eveniment'}</h2><ul>${NAV.slice(1).map(([p, n]) => `<li><a href="${en && p === 'inscriere/' ? U(e, 'en/register/') : U(e, p)}">${en ? NAV_EN[p] : n}</a></li>`).join('')}</ul></div>
+<div><h2>Contact</h2><ul><li><a href="mailto:${e.email}">${e.email}</a></li><li><a href="tel:${e.phone.replace(/\s/g, '')}">${e.phone}</a></li><li>${esc(en ? e.en.city : e.city)}, ${en ? 'Romania' : 'România'}</li></ul></div>
+<div><h2>${en ? 'Same family' : 'Aceeași familie'}</h2><ul>${FAMILY.filter((f) => f.key !== e.key).map((f) => `<li><a href="${f.path}">${esc(f.short)}</a></li>`).join('')}</ul></div>
 </div>
-<div class="legal"><span>© ${e.next.year - 1} ${esc(e.name)}. Toate drepturile aparțin organizatorului.</span><span>Concept de redesign, neoficial. Conținut preluat de pe ${dom}.</span></div>
+<div class="legal"><span>© ${e.next.year - 1} ${esc(e.name)}. ${en ? 'All rights belong to the organiser.' : 'Toate drepturile aparțin organizatorului.'}</span><span>${en ? `Unofficial redesign concept. Content taken from ${dom}.` : `Concept de redesign, neoficial. Conținut preluat de pe ${dom}.`}</span></div>
 </div></footer>
-<div class="dock"><a class="btn btn-primary" href="${U(e, 'inscriere/#lista')}">Lista ${e.next.year}</a><button class="ai-fab" type="button" data-ai-open aria-label="Întreabă asistentul">${SPARK}<span>Asistent</span></button></div>
-<button class="ai-fab" type="button" data-ai-open aria-haspopup="dialog">${SPARK}<span>Întreabă asistentul</span></button>
-<div class="ai-panel" role="dialog" aria-label="Asistentul ${esc(e.name)}" data-ai data-site="${e.key}" data-name="${esc(e.name)}" data-base="${e.path}" data-page="${page || 'home'}" data-mode="${process.env.ASSISTANT_MODE === 'claude' ? 'claude' : 'local'}"></div>
-<dialog class="sheet" id="spk" aria-label="Detalii speaker"></dialog>`;
+<div class="dock"><a class="btn btn-primary" href="${list}">${en ? `${e.next.year} waitlist` : `Lista ${e.next.year}`}</a><button class="ai-fab" type="button" data-ai-open aria-label="${en ? 'Ask the assistant' : 'Întreabă asistentul'}">${SPARK}<span>Asistent</span></button></div>
+<button class="ai-fab" type="button" data-ai-open aria-haspopup="dialog">${SPARK}<span>${en ? 'Ask the assistant' : 'Întreabă asistentul'}</span></button>
+<div class="ai-panel" role="dialog" aria-label="${en ? 'Event assistant' : 'Asistentul ' + esc(e.name)}" data-ai data-site="${e.key}" data-name="${esc(e.name)}" data-base="${e.path}" data-lang="${lang}" data-page="${page || 'home'}" data-mode="${process.env.ASSISTANT_MODE === 'claude' ? 'claude' : 'local'}"></div>
+<dialog class="sheet" id="spk" aria-label="${en ? 'Speaker details' : 'Detalii speaker'}"></dialog>`;
 }
 
-function shell(e, { current, title, desc, prodPath, body, ld = [], preloadImg, people = false }) {
+function shell(e, { current, title, desc, prodPath, body, ld = [], preloadImg, people = false, lang = 'ro', alt = null }) {
   const data = people ? `\n<script type="application/json" id="spk-data">${JSON.stringify(e.profiles).replace(/</g, '\\u003c')}</script>` : '';
   return page({
     title, desc, canonical: e.prod + prodPath, ogImage: `${DEMO_ORIGIN ? DEMO_ORIGIN + e.path : e.prod}/og.jpg`, siteName: e.name, accent: e.accent,
-    favicon: `/assets/${e.key}/favicon.svg`, preloadImg, ld, scripts: ['/js/assistant-engine.js'],
-    body: `${header(e, current)}\n<main id="continut">\n${body}\n</main>\n${footer(e, current.replace('/', ''))}${data}`,
+    favicon: `/assets/${e.key}/favicon.svg`, preloadImg, ld, scripts: ['/js/assistant-engine.js'], lang,
+    alternates: alt ? [{ lang: 'ro', href: e.prod + alt.ro }, { lang: 'en', href: e.prod + alt.en }, { lang: 'x-default', href: e.prod + alt.ro }] : [],
+    body: `${header(e, current, lang)}\n<main id="continut">\n${body}\n</main>\n${footer(e, current.replace('/', ''), lang)}${data}`,
   });
 }
 
@@ -162,24 +183,41 @@ function sisters(e) {
   return `<div class="sisters">${FAMILY.filter((f) => f.key !== e.key).map((f) => `<a class="sister" href="${f.path}"><small>${esc(f.when)}</small><b>${esc(f.short)}</b><span>${f.key === 'foodbiz' ? 'Știri, interviuri și analize din industrie' : 'Același format, alt moment al anului'}</span></a>`).join('')}</div>`;
 }
 
-function waitlistBand(e) {
+function waitlistBand(e, lang = 'ro') {
+  const en = lang === 'en';
   return `<section class="cta inset rv" id="lista-scurta" style="margin-bottom:12px">
-<p class="eyebrow">Ediția a ${e.next.edition}-a · ${esc(e.next.when)}</p>
-<h2 class="h-lg">Fii primul care află <em>data</em></h2>
-<p class="lead">Un singur e-mail, când se deschid înscrierile pentru ${e.next.year}, cu tariful de înscriere timpurie.</p>
+<p class="eyebrow">${en ? `${ordEn(e.next.editionNum)} edition · ${esc(e.en.when)}` : `Ediția a ${e.next.edition}-a · ${esc(e.next.when)}`}</p>
+<h2 class="h-lg">${en ? 'Be the first to know the <em>date</em>' : 'Fii primul care află <em>data</em>'}</h2>
+<p class="lead">${en ? `One e-mail, when registration for ${e.next.year} opens, with the early-registration price.` : `Un singur e-mail, când se deschid înscrierile pentru ${e.next.year}, cu tariful de înscriere timpurie.`}</p>
 <form class="waitlist" data-lead="waitlist" data-site="${e.key}" novalidate>
-<label class="sr" for="wl-${e.key}">Adresa de e-mail</label>
-<input id="wl-${e.key}" name="email" type="email" required autocomplete="email" placeholder="adresa@companie.ro">
-<button class="btn btn-primary arrow" type="submit">Anunță-mă</button>
+<label class="sr" for="wl-${e.key}">${en ? 'E-mail address' : 'Adresa de e-mail'}</label>
+<input id="wl-${e.key}" name="email" type="email" required autocomplete="email" placeholder="${en ? 'you@company.com' : 'adresa@companie.ro'}">
+<button class="btn btn-primary arrow" type="submit">${en ? 'Notify me' : 'Anunță-mă'}</button>
 </form>
-<div class="form-ok" role="status" aria-live="polite" style="max-width:560px;margin-top:20px"><h3>Ești pe listă.</h3><p>Te anunțăm când se deschid înscrierile pentru ${e.next.year}.</p></div>
+<div class="form-ok" role="status" aria-live="polite" style="max-width:560px;margin-top:20px"><h3>${en ? 'You are on the list.' : 'Ești pe listă.'}</h3><p>${en ? `We will let you know when registration for ${e.next.year} opens.` : `Te anunțăm când se deschid înscrierile pentru ${e.next.year}.`}</p></div>
+<p style="margin:26px 0 0"><a class="link" href="${U(e, 'sponsori/#oferta')}" style="color:#fff">${en ? 'Want to be a partner? Request an offer' : 'Vrei să fii partener? Cere o ofertă'}</a></p>
 </section>`;
 }
 
 /* ---------- FAQ + date structurate --------------------------------------- */
 
-export function buildFaq(e) {
+export function buildFaq(e, lang = 'ro') {
   const p = e.pricing, pk = Object.fromEntries(p.packages.map((x) => [x.id, x]));
+  if (lang === 'en') {
+    const x = e.en, corpEn = p.corporate.map((c) => `${c.pct}% from ${c.min} participants`).join(', ');
+    return [
+      { q: `When does ${e.name} ${e.next.year} take place?`, a: `The date of the ${ordEn(e.next.editionNum)} edition has not been announced yet. The ${e.last.year} edition took place on ${x.dates} in ${x.city}, so the next one is expected in ${x.when}. Join the waitlist and you get the date as soon as it is confirmed.` },
+      { q: `Where is ${e.name} held?`, a: `In ${x.city}, Romania. In ${e.last.year} the conferences were hosted by ${x.venue}. The ${e.next.year} venue is confirmed together with the programme.` },
+      { q: `How much does it cost to attend ${e.name}?`, a: `In ${p.year}, full access to the three days cost ${eurEn(pk.full.price)} + VAT, the ${x.packages.opening.name.toLowerCase()} ${eurEn(pk.opening.price)} + VAT and a single conference day ${eurEn(pk.day.price)} + VAT. Prices for ${e.next.year} are announced when registration opens.` },
+      { q: 'Are there early-registration or company discounts?', a: `Yes. In ${p.year}, early registration brought up to ${Math.max(...p.early.map((y) => y.pct))}% off, and the company package adds a further discount: ${corpEn} from the same company.` },
+      { q: 'What does the participation fee include?', a: `${x.benefits.join('; ')}.` },
+      { q: `Who attends ${e.name}?`, a: `Entrepreneurs and executives from agriculture, food and beverage production, retail and HoReCa, alongside banks and investors, central and local authorities, universities and research institutes. ${e.counts.speakers} speakers took the stage in ${e.last.year}.` },
+      { q: 'Can I exhibit my products at the event?', a: x.expo },
+      { q: 'How do I become a sponsor or partner?', a: `Write to ${e.email} or call ${e.phone}. The Sponsors page lists the partnership levels and has a form to request an offer.` },
+      { q: 'How do I register and pay?', a: 'Fill in the form on the Register page and you receive the confirmation and the invoice by e-mail. Prices are in euro and exclude VAT; your seat is reserved once payment is confirmed.' },
+      { q: 'In what language are the conferences held?', a: 'In Romanian. Some international guests spoke in English. For translation, ask the team before you register.' },
+    ];
+  }
   const corp = p.corporate.map((c) => `${c.pct}% de la ${c.min} participanți`).join(', ');
   return [
     { q: `Când are loc ${e.name} ${e.next.year}?`, a: `Data ediției a ${e.next.edition}-a nu a fost încă anunțată. Ediția ${e.last.year} a avut loc în ${e.last.dates}, la ${e.city}, așa că următoarea este așteptată în ${e.next.when}. Înscrie-te pe lista de așteptare și primești data imediat ce este confirmată.` },
@@ -228,67 +266,99 @@ const siteLd = (e) => ({ '@context': 'https://schema.org', '@type': 'WebSite', '
 
 /* ---------- Pagini -------------------------------------------------------- */
 
-function home(e) {
-  const faq = buildFaq(e);
+function home(e, lang = 'ro', news = []) {
+  const en = lang === 'en', L = (ro, e2) => (en ? e2 : ro), x = e.en, p = e.pricing;
+  const faq = buildFaq(e, lang);
   const top = [faq[0], faq[2], faq[8]];
   const logos = e.sponsors.flatMap((t) => t.items);
   const logoLi = (it, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}><img src="${A(e, it.img)}" alt="${hidden ? '' : esc(it.name)}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async"></li>`;
   const evDays = e.days.filter((d) => d.date >= e.last.start && d.date <= e.last.end);
+  const reg = U(e, en ? 'en/register/#lista' : 'inscriere/#lista');
+  const maxEarly = Math.max(...p.early.map((y) => y.pct)), corp = p.corporate[0];
+  const band = [
+    L(`Lista de așteptare ${e.next.year} e deschisă`, `The ${e.next.year} waitlist is open`),
+    L(`Înscriere timpurie: până la −${maxEarly}% în ${p.year}`, `Early registration: up to −${maxEarly}% in ${p.year}`),
+    L(`Companii: încă −${corp.pct}% de la ${corp.min} participanți`, `Companies: a further −${corp.pct}% from ${corp.min} participants`),
+    L(`Ediția ${e.last.year}: ${e.last.status.toLowerCase()}`, `${e.last.year} edition: ${x.status.toLowerCase()}`),
+  ];
+  const bandLi = (hidden) => band.map((t) => `<li${hidden ? ' aria-hidden="true"' : ''}>${esc(t)}</li>`).join('');
+  // știri: întâi cele care pomenesc evenimentul, apoi cele mai noi
+  const key = fold(e.name).split(' ').slice(0, 2).join('-');
+  const picked = [...news.filter((n) => n.url.includes(key)), ...news.filter((n) => !n.url.includes(key))].slice(0, 3);
+  const dayPanel = evDays.map((d, i) => `<ul class="agenda" role="tabpanel" id="zi-${i}" aria-labelledby="tab-${i}"${i === Math.min(1, evDays.length - 1) ? '' : ' data-off'}>
+${d.sessions.filter((s) => !s.minor).map((s) => `<li><time datetime="${s.date}T${s.start}">${s.start}–${s.end}</time><div><b>${esc(shortTitle(s.title))}</b><br><span>${esc([d.label, s.place].filter(Boolean).join(' · '))}</span></div></li>`).join('')}</ul>`).join('\n');
   const body = `
-<section class="hero inset" style="margin-top:8px${e.heroPos ? `;--hero-pos:${e.heroPos}` : ''}">
-<div class="hero-bg"><img src="${A(e, e.heroImg)}" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"></div>
+<section class="hero inset slides" style="margin-top:8px${e.heroPos ? `;--hero-pos:${e.heroPos}` : ''}">
+<div class="hero-bg">${e.promise.slides.map((img, i) => `<img src="${A(e, img)}" alt="" width="1600" height="1067" style="--i:${i}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`).join('')}</div>
 <div class="hero-in">
-<div class="pills"><span class="pill"><i></i>Ediția a ${e.next.edition}-a</span><span class="pill">${esc(e.city)}</span><span class="pill">${esc(e.next.when)} · dată de confirmat</span></div>
-<h1 class="h-xl">${esc(e.name)} <em>${e.next.year}</em></h1>
-<p class="lead">${esc(e.tagline)}</p>
-<div class="hero-cta"><a class="btn btn-primary arrow" href="${U(e, 'inscriere/#lista')}">Anunță-mă când se deschid înscrierile</a><a class="link" href="${U(e, 'program/')}">Vezi ediția ${e.last.year}</a></div>
+<div class="pills"><span class="pill"><i></i>${L(`Ediția a ${e.next.edition}-a`, `${ordEn(e.next.editionNum)} edition`)}</span><span class="pill">${esc(L(e.city, x.city))}</span><span class="pill">${esc(L(e.next.when, x.when))} · ${L('dată de confirmat', 'date to be confirmed')}</span></div>
+<h1 class="h-promise"><span class="kick">${esc(e.name)} ${e.next.year}</span>${emph(L(e.promise.alt[0], e.promise.en))}</h1>
+<p class="lead">${esc(L(e.tagline, x.tagline))}</p>
+<div class="hero-cta"><a class="btn btn-primary arrow" href="${reg}">${L('Vreau să particip', 'I want to attend')}</a><a class="btn btn-ghost" href="${U(e, 'sponsori/#oferta')}">${L('Vreau să fiu partener', 'I want to be a partner')}</a><a class="link" href="${U(e, 'program/')}">${L(`Vezi ediția ${e.last.year}`, `See the ${e.last.year} edition`)}</a></div>
 </div>
 </section>
+<div class="band inset" aria-label="${L('Pe scurt', 'In short')}"><ul>${bandLi(false)}${bandLi(true)}</ul></div>
 
-<section class="section tight" aria-label="${esc(e.name)} în cifre">
+<section class="section tight" aria-label="${esc(e.name)}">
 <div class="wrap"><div class="stats rv">
-<div class="stat"><b data-count="${e.last.editionNum}">${e.last.editionNum}</b><span>ediții</span><small>a ${e.next.edition}-a vine în ${e.next.year}</small></div>
-<div class="stat"><b data-count="${e.counts.speakers}">${e.counts.speakers}</b><span>speakeri</span><small>pe scenă în ${e.last.year}</small></div>
-<div class="stat"><b data-count="${e.counts.sessions}">${e.counts.sessions}</b><span>conferințe</span><small>în ${e.counts.days} zile</small></div>
-<div class="stat"><b data-count="${e.counts.logos}">${e.counts.logos}</b><span>sponsori și parteneri</span><small>companii, universități, media</small></div>
+<div class="stat"><b data-count="${e.last.editionNum}">${e.last.editionNum}</b><span>${L('ediții', 'editions')}</span><small>${L(`a ${e.next.edition}-a vine în ${e.next.year}`, `the ${ordEn(e.next.editionNum)} comes in ${e.next.year}`)}</small></div>
+<div class="stat"><b data-count="${e.counts.speakers}">${e.counts.speakers}</b><span>${L('speakeri', 'speakers')}</span><small>${L(`pe scenă în ${e.last.year}`, `on stage in ${e.last.year}`)}</small></div>
+<div class="stat"><b data-count="${e.counts.sessions}">${e.counts.sessions}</b><span>${L('conferințe', 'conferences')}</span><small>${L(`în ${e.counts.days} zile`, `over ${e.counts.days} days`)}</small></div>
+<div class="stat"><b data-count="${e.counts.logos}">${e.counts.logos}</b><span>${L('sponsori și parteneri', 'sponsors and partners')}</span><small>${L('companii, universități, media', 'companies, universities, media')}</small></div>
 </div></div>
 <div class="marquee" style="margin-top:clamp(40px,6vw,72px)"><ul>${logos.map((it) => logoLi(it, false)).join('')}${logos.map((it) => logoLi(it, true)).join('')}</ul></div>
 </section>
 
-<section class="section" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap">
-<div class="head rv"><div><p class="eyebrow">Formatul</p><h2 class="h-lg">Trei zile, trei feluri de a face <em>business</em></h2></div><a class="link" href="${U(e, 'despre/')}">Despre eveniment</a></div>
+<section class="section" id="pentru-tine" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap">
+<div class="head rv"><div><p class="eyebrow">${L('Pentru tine', 'For you')}</p><h2 class="h-lg">${L('Spune-ne cine ești. Îți arătăm ce e <em>pentru tine</em>.', 'Tell us who you are. We show you what is <em>for you</em>.')}</h2></div></div>
+<div class="tabs" role="tablist" aria-label="${L('Cine ești', 'Who you are')}">${e.personas.map((z, i) => `<button type="button" role="tab" id="pt-${z.id}" aria-controls="pp-${z.id}" aria-selected="${i === 0}">${esc(L(z.ro, z.en))}</button>`).join('')}</div>
+${e.personas.map((z, i) => `<div class="persona" role="tabpanel" id="pp-${z.id}" aria-labelledby="pt-${z.id}"${i === 0 ? '' : ' data-off'}>
+<div><p class="lead">${esc(L(z.gain, z.gainEn))}</p>
+${z.sessions.length ? `<p class="plabel">${L(`Din programul ${e.last.year}`, `From the ${e.last.year} programme`)}</p><ul class="agenda small">${z.sessions.map((s) => `<li><time datetime="${s.date}T${s.start}">${esc(s.day)} · ${s.start}</time><div><b>${esc(shortTitle(s.title))}</b></div></li>`).join('')}</ul>` : ''}
+<p style="margin-top:26px"><a class="btn btn-dark arrow" href="${reg}">${L('Vreau să particip', 'I want to attend')}</a></p></div>
+${z.speakers.length >= 2 ? `<div><p class="plabel">${L('Oameni din zona ta, pe scenă', 'People from your field, on stage')}</p><ul class="minis">${z.speakers.map((id) => { const pr = e.profiles[id]; return `<li><button type="button" data-spk="${id}" aria-haspopup="dialog"><img src="${pr.i}" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>${esc(pr.n)}</b>${pr.r ? `<small>${esc(pr.r)}</small>` : ''}</span></button></li>`; }).join('')}</ul></div>` : ''}
+</div>`).join('\n')}
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap">
+<div class="head rv"><div><p class="eyebrow">${L('Formatul', 'The format')}</p><h2 class="h-lg">${L('Trei zile, trei feluri de a face <em>business</em>', 'Three days, three ways to do <em>business</em>')}</h2></div><a class="link" href="${U(e, 'despre/')}">${L('Despre eveniment', 'About the event')}</a></div>
 <div class="moments">
-<article class="moment rv"><img src="${A(e, e.moments[0])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>Zilele 2 și 3</small><h3>Conferințe cu dezbatere</h3><p>Moderator, speakeri și întrebări din sală la fiecare sesiune.</p></article>
-<article class="moment rv" style="--d:.08s"><img src="${A(e, e.moments[1])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>Seara 1</small><h3>ClubLeaderSpace</h3><p>Seara sponsorilor, partenerilor și invitaților VIP.</p></article>
-<article class="moment rv" style="--d:.16s"><img src="${A(e, e.moments[2])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>În fiecare pauză</small><h3>Expoziție și degustare</h3><p>Produsele ajung direct în fața cumpărătorilor.</p></article>
+<article class="moment rv"><img src="${A(e, e.moments[0])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>${L('Zilele 2 și 3', 'Days 2 and 3')}</small><h3>${L('Conferințe cu dezbatere', 'Conferences with debate')}</h3><p>${L('Moderator, speakeri și întrebări din sală la fiecare sesiune.', 'A moderator, speakers and questions from the floor in every session.')}</p></article>
+<article class="moment rv" style="--d:.08s"><img src="${A(e, e.moments[1])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>${L('Seara 1', 'Evening 1')}</small><h3>ClubLeaderSpace</h3><p>${L('Seara sponsorilor, partenerilor și invitaților VIP.', 'The evening for sponsors, partners and VIP guests.')}</p></article>
+<article class="moment rv" style="--d:.16s"><img src="${A(e, e.moments[2])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>${L('În fiecare pauză', 'At every break')}</small><h3>${L('Expoziție și degustare', 'Exhibition and tasting')}</h3><p>${L('Produsele ajung direct în fața cumpărătorilor.', 'Products go straight in front of buyers.')}</p></article>
 </div>
 </div></section>
 
 <section class="section" style="padding-top:0">
-<div class="wrap"><div class="head rv"><div><p class="eyebrow">Speakeri ${e.last.year}</p><h2 class="h-lg">${e.counts.speakers} de oameni care <em>decid</em> în industrie</h2></div>
-<div style="display:flex;gap:18px;align-items:center"><a class="link" href="${U(e, 'speakeri/')}">Toți speakerii</a><div class="railnav"><button type="button" data-rail-prev aria-label="Înapoi">←</button><button type="button" data-rail-next aria-label="Înainte">→</button></div></div></div></div>
+<div class="wrap"><div class="head rv"><div><p class="eyebrow">${L(`Speakeri ${e.last.year}`, `${e.last.year} speakers`)}</p><h2 class="h-lg">${L(`${e.counts.speakers} de oameni care <em>decid</em> în industrie`, `${e.counts.speakers} people who <em>decide</em> in the industry`)}</h2></div>
+<div style="display:flex;gap:18px;align-items:center"><a class="link" href="${U(e, 'speakeri/')}">${L('Toți speakerii', 'All speakers')}</a><div class="railnav"><button type="button" data-rail-prev aria-label="${L('Înapoi', 'Back')}">←</button><button type="button" data-rail-next aria-label="${L('Înainte', 'Forward')}">→</button></div></div></div></div>
 <ul class="strip" data-rail>${e.speakers.slice(0, 14).map((s) => speakerCard(e, s)).join('')}</ul>
 </section>
 
 <section class="section alt"><div class="wrap">
-<div class="head rv"><div><p class="eyebrow">Program ${e.last.year}</p><h2 class="h-lg">Ce s-a discutat, <em>pe zile</em></h2></div>
-<div class="tabs" role="tablist" aria-label="Zilele evenimentului">${evDays.map((d, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="zi-${i}" aria-selected="${i === Math.min(1, evDays.length - 1)}">${esc(d.label.split(',')[0])}</button>`).join('')}</div></div>
-${evDays.map((d, i) => `<ul class="agenda" role="tabpanel" id="zi-${i}" aria-labelledby="tab-${i}"${i === Math.min(1, evDays.length - 1) ? '' : ' data-off'}>
-${d.sessions.filter((s) => !s.minor).map((s) => `<li><time datetime="${s.date}T${s.start}">${s.start}–${s.end}</time><div><b>${esc(shortTitle(s.title))}</b><br><span>${esc([d.label, s.place].filter(Boolean).join(' · '))}</span></div></li>`).join('')}</ul>`).join('\n')}
-<p style="margin-top:32px"><a class="btn btn-dark arrow" href="${U(e, 'program/')}">Programul complet</a></p>
+<div class="head rv"><div><p class="eyebrow">${L(`Program ${e.last.year}`, `${e.last.year} programme`)}</p><h2 class="h-lg">${L('Ce s-a discutat, <em>pe zile</em>', 'What was discussed, <em>day by day</em>')}</h2>${en ? '<p class="lead">Session titles are shown in Romanian, the language of the conferences.</p>' : ''}</div>
+<div class="tabs" role="tablist" aria-label="${L('Zilele evenimentului', 'Event days')}">${evDays.map((d, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="zi-${i}" aria-selected="${i === Math.min(1, evDays.length - 1)}">${esc(d.label.split(',')[0])}</button>`).join('')}</div></div>
+${dayPanel}
+<p style="margin-top:32px"><a class="btn btn-dark arrow" href="${U(e, 'program/')}">${L('Programul complet', 'Full programme')}</a></p>
 </div></section>
 
-<section class="section"><div class="wrap split top">
-<div class="rv"><p class="eyebrow">Întrebări frecvente</p><h2 class="h-lg">Pe scurt, înainte să ne <em>scrii</em></h2>
-<p style="margin-top:26px"><a class="link" href="${U(e, 'inscriere/#intrebari')}">Toate întrebările</a></p></div>
+${picked.length ? `<section class="section"><div class="wrap">
+<div class="head rv"><div><p class="eyebrow">${L('Din revista FoodBiz', 'From FoodBiz magazine')}</p><h2 class="h-lg">${L('Ce se întâmplă în <em>industrie</em>', 'What is happening in the <em>industry</em>')}</h2></div><a class="link" href="/foodbiz/">${L('Toate știrile', 'All news')}</a></div>
+<div class="cards">${picked.map((n, i) => `<article class="card news rv" style="--d:${i * 0.07}s"><span class="num">${esc(n.categories.filter((c) => c !== 'ȘTIRI')[0] || 'Știri')} · ${roDate(n.date)}</span><h3><a href="${esc(n.url)}" rel="noopener">${esc(n.title)}</a></h3></article>`).join('')}</div>
+</div></section>` : ''}
+
+<section class="section"${picked.length ? ' style="padding-top:0"' : ''}><div class="wrap split top">
+<div class="rv"><p class="eyebrow">${L('Întrebări frecvente', 'Frequently asked')}</p><h2 class="h-lg">${L('Pe scurt, înainte să ne <em>scrii</em>', 'In short, before you <em>write</em> to us')}</h2>
+<p style="margin-top:26px"><a class="link" href="${U(e, en ? 'en/register/#intrebari' : 'inscriere/#intrebari')}">${L('Toate întrebările', 'All questions')}</a></p></div>
 <div class="rv">${faqHtml(top)}</div>
 </div></section>
 
-${waitlistBand(e)}`;
+${waitlistBand(e, lang)}`;
   return shell(e, {
-    current: '', prodPath: '/', preloadImg: A(e, e.heroImg), people: true,
-    title: `${e.name} ${e.next.year} – ediția a ${e.next.edition}-a, ${e.city}`,
-    desc: `${e.name} ${e.next.year}, ediția a ${e.next.edition}-a, ${e.city}: agribusiness, industrie alimentară, retail și HoReCa. Program, speakeri și listă de așteptare.`,
+    current: '', prodPath: en ? '/en/' : '/', preloadImg: A(e, e.promise.slides[0]), people: true, lang, alt: { ro: '/', en: '/en/' },
+    title: L(`${e.name} ${e.next.year} – ediția a ${e.next.edition}-a, ${e.city}`, `${e.name} ${e.next.year} – ${ordEn(e.next.editionNum)} edition, ${x.city}`),
+    desc: L(`${e.name} ${e.next.year}, ediția a ${e.next.edition}-a, ${e.city}: agribusiness, industrie alimentară, retail și HoReCa. Program, speakeri și listă de așteptare.`,
+      `${e.name} ${e.next.year}, ${x.city}, Romania: agribusiness, food industry, retail and HoReCa. Programme, speakers and the ${e.next.year} waitlist.`),
     ld: [siteLd(e), eventLd(e), faqLd(faq)], body,
   });
 }
@@ -352,77 +422,86 @@ ${waitlistBand(e)}`;
   });
 }
 
-function register(e) {
-  const p = e.pricing, trail = [{ name: 'Înscriere', prodPath: '/inscriere/' }];
-  const faq = buildFaq(e);
-  const cfg = { packages: p.packages.map(({ id, name, price }) => ({ id, name, price })), early: p.early, corporate: p.corporate };
-  const body = `${pagehead(e, { eyebrow: `Ediția ${e.next.year}`, h1: `Vino la <em>${esc(e.name)}</em>`, trail,
-    lead: `Înscrierile pentru ${e.next.year} nu sunt încă deschise. Mai jos sunt tarifele ediției ${p.year}, ca reper, și lista de așteptare: cei de pe listă primesc primii tariful de înscriere timpurie.` })}
+function register(e, lang = 'ro') {
+  const en = lang === 'en', L = (ro, e2) => (en ? e2 : ro), x = e.en, money = en ? eurEn : eur, vat = L('TVA', 'VAT');
+  const p = e.pricing, trail = [{ name: L('Înscriere', 'Register'), prodPath: en ? '/en/register/' : '/inscriere/' }];
+  const faq = buildFaq(e, lang);
+  const pkgName = (k) => (en ? x.packages[k.id].name : k.name), pkgDesc = (k) => (en ? x.packages[k.id].desc : k.desc);
+  const cfg = { packages: p.packages.map((k) => ({ id: k.id, name: pkgName(k), price: k.price })), early: p.early, corporate: p.corporate, lang };
+  const soldOut = /sold/i.test(e.last.status);
+  const body = `<section class="pagehead"><div class="wrap">
+${crumbs([{ name: e.name, href: U(e, en ? 'en/' : '') }, { name: trail[0].name }])}
+<p class="eyebrow">${L(`Ediția ${e.next.year}`, `${e.next.year} edition`)}</p>
+<h1>${L(`Vino la <em>${esc(e.name)}</em>`, `Come to <em>${esc(e.name)}</em>`)}</h1>
+<p class="lead">${L(`Înscrierile pentru ${e.next.year} nu sunt încă deschise. Mai jos sunt tarifele ediției ${p.year}, ca reper, și lista de așteptare: cei de pe listă primesc primii tariful de înscriere timpurie.`,
+    `Registration for ${e.next.year} is not open yet. Below are the ${p.year} prices, for reference, and the waitlist: people on the list are the first to get the early-registration price.`)}</p>
+</div></section>
 <section class="section" style="padding-top:8px"><div class="wrap">
-<div class="prices">${p.packages.map((k, i) => `<article class="price rv${i === 0 ? ' featured' : ''}" style="--d:${i * 0.07}s">${i === 0 ? '<span class="tag">Toate cele 3 zile</span>' : ''}<h3>${esc(k.name)}</h3><p>${esc(k.desc)}${k.extras ? `. ${esc(k.extras.join(', '))}` : ''}.</p><div class="amount">${eur(k.price)}<small>+ TVA</small></div></article>`).join('')}</div>
-<p class="muted" style="margin-top:18px;font-size:15px">Tarife ${p.year}, în euro, fără TVA. ${esc(p.deadline)}</p>
+<div class="prices">${p.packages.map((k, i) => `<article class="price rv${i === 0 ? ' featured' : ''}" style="--d:${i * 0.07}s">${i === 0 ? `<span class="tag">${L('Toate cele 3 zile', 'All 3 days')}</span>` : ''}<h3>${esc(pkgName(k))}</h3><p>${esc(pkgDesc(k))}${!en && k.extras ? `. ${esc(k.extras.join(', '))}` : ''}.</p><div class="amount">${money(k.price)}<small>+ ${vat}</small></div></article>`).join('')}</div>
+<p class="muted" style="margin-top:18px;font-size:15px">${L(`Tarife ${p.year}, în euro, fără TVA. ${esc(p.deadline)}`, `${p.year} prices, in euro, excluding VAT. ${esc(x.deadline)}`)}</p>
 </div></section>
 
 <section class="section alt"><div class="wrap">
-<div class="head rv"><div><p class="eyebrow">Calculator</p><h2 class="h-lg">Cât costă pentru <em>echipa</em> ta</h2><p class="lead">Alege pachetul și numărul de colegi. Reducerea de companie se aplică singură.</p></div></div>
+<div class="head rv"><div><p class="eyebrow">${L('Calculator', 'Calculator')}</p><h2 class="h-lg">${L('Cât costă pentru <em>echipa</em> ta', 'What it costs for your <em>team</em>')}</h2><p class="lead">${L('Alege pachetul și numărul de colegi. Reducerea de companie se aplică singură.', 'Pick the package and the number of colleagues. The company discount applies automatically.')}</p></div></div>
 <div class="calc rv" data-calc>
 <script type="application/json">${JSON.stringify(cfg)}</script>
 <div>
-<p class="flabel">Pachet</p>
-<div class="radio">${p.packages.map((k, i) => `<label><input type="radio" name="pkg" value="${k.id}"${i === 0 ? ' checked' : ''}>${esc(k.name)}<span>${eur(k.price)}</span></label>`).join('')}</div>
-<p class="flabel" style="margin-top:26px">Participanți din aceeași companie</p>
-<div class="stepper"><button type="button" data-step="-1" aria-label="Mai puțini">−</button><input type="number" name="qty" value="1" min="1" max="30" aria-label="Număr de participanți"><button type="button" data-step="1" aria-label="Mai mulți">+</button></div>
-<p class="flabel" style="margin-top:26px">Înscriere timpurie</p>
-<div class="radio"><label><input type="radio" name="early" value="0" checked>Fără reducere<span>0%</span></label>${p.early.map((x) => `<label><input type="radio" name="early" value="${x.pct}">${esc(x.label)}<span>−${x.pct}%</span></label>`).join('')}</div>
+<p class="flabel">${L('Pachet', 'Package')}</p>
+<div class="radio">${p.packages.map((k, i) => `<label><input type="radio" name="pkg" value="${k.id}"${i === 0 ? ' checked' : ''}>${esc(pkgName(k))}<span>${money(k.price)}</span></label>`).join('')}</div>
+<p class="flabel" style="margin-top:26px">${L('Participanți din aceeași companie', 'Participants from the same company')}</p>
+<div class="stepper"><button type="button" data-step="-1" aria-label="${L('Mai puțini', 'Fewer')}">−</button><input type="number" name="qty" value="1" min="1" max="30" aria-label="${L('Număr de participanți', 'Number of participants')}"><button type="button" data-step="1" aria-label="${L('Mai mulți', 'More')}">+</button></div>
+<p class="flabel" style="margin-top:26px">${L('Înscriere timpurie', 'Early registration')}</p>
+<div class="radio"><label><input type="radio" name="early" value="0" checked>${L('Fără reducere', 'No discount')}<span>0%</span></label>${p.early.map((y, i) => `<label><input type="radio" name="early" value="${y.pct}">${esc(en ? x.early[i] : y.label)}<span>−${y.pct}%</span></label>`).join('')}</div>
 </div>
 <div class="result" aria-live="polite">
-<p class="flabel" style="color:#9c9ca3">Total estimat</p>
+<p class="flabel" style="color:#9c9ca3">${L('Total estimat', 'Estimated total')}</p>
 <p class="total" data-total>—</p>
-<p style="color:#c9c9ce;margin:0">+ TVA</p>
-<ul><li>Preț de listă <b data-list>—</b></li><li>Reducere de companie <b data-corp>—</b></li><li>Înscriere timpurie <b data-early>—</b></li><li>Economisești <b data-save>—</b></li></ul>
-<a class="btn btn-primary arrow" href="#lista" data-reserve>Rezervă acest tarif</a>
-<small>Estimare pe regulile din ${p.year}. Oferta finală vine de la organizator.</small>
+<p style="color:#c9c9ce;margin:0">+ ${vat}</p>
+<ul><li>${L('Preț de listă', 'List price')} <b data-list>—</b></li><li>${L('Reducere de companie', 'Company discount')} <b data-corp>—</b></li><li>${L('Înscriere timpurie', 'Early registration')} <b data-early>—</b></li><li>${L('Economisești', 'You save')} <b data-save>—</b></li></ul>
+<a class="btn btn-primary arrow" href="#lista" data-reserve>${L('Rezervă acest tarif', 'Reserve this price')}</a>
+<small>${L(`Estimare pe regulile din ${p.year}. Oferta finală vine de la organizator.`, `An estimate based on ${p.year} rules. The final offer comes from the organiser.`)}</small>
 </div>
 </div>
 </div></section>
 
 <section class="section"><div class="wrap split top">
-<div class="rv"><p class="eyebrow">Ce primești</p><h2 class="h-lg">Inclus în <em>taxă</em></h2>
-<ul class="ticks" style="margin-top:26px">${p.benefits.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>
-<div class="card rv"><span class="num">Pentru producători</span><h3>Adu-ți produsele în fața cumpărătorilor</h3><p>${esc(p.expo)}</p><p><a class="link" href="${U(e, 'sponsori/')}">Vezi pachetele de expunere</a></p></div>
+<div class="rv"><p class="eyebrow">${L('Ce primești', 'What you get')}</p><h2 class="h-lg">${L('Inclus în <em>taxă</em>', 'Included in the <em>fee</em>')}</h2>
+<ul class="ticks" style="margin-top:26px">${(en ? x.benefits : p.benefits).map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>
+<div class="card rv"><span class="num">${L('Pentru producători', 'For producers')}</span><h3>${L('Adu-ți produsele în fața cumpărătorilor', 'Put your products in front of buyers')}</h3><p>${esc(en ? x.expo : p.expo)}</p><p><a class="link" href="${U(e, 'sponsori/')}">${L('Vezi pachetele de expunere', 'See the exposure packages')}</a></p></div>
 </div></section>
 
 <section class="cta inset" id="lista"><div class="split top">
-<div><p class="eyebrow">Lista de așteptare ${e.next.year}</p><h2 class="h-lg">Rezervă-ți locul <em>înaintea</em> celorlalți</h2>
-<p class="lead">Ediția ${e.last.year} ${/sold/i.test(e.last.status) ? 's-a încheiat sold out' : 's-a încheiat'}. Completezi o dată și primești oferta când se deschid înscrierile.</p>
-<ul class="ticks dark" style="margin-top:22px;color:#e6e6e8"><li>Fără plată acum și fără obligații</li><li>Confirmare și factură pe e-mail</li><li>Locul se rezervă după confirmarea plății</li></ul></div>
+<div><p class="eyebrow">${L(`Lista de așteptare ${e.next.year}`, `${e.next.year} waitlist`)}</p><h2 class="h-lg">${L('Rezervă-ți locul <em>înaintea</em> celorlalți', 'Hold your seat <em>ahead</em> of the rest')}</h2>
+<p class="lead">${L(`Ediția ${e.last.year} ${soldOut ? 's-a încheiat sold out' : 's-a încheiat'}. Completezi o dată și primești oferta când se deschid înscrierile.`, `The ${e.last.year} edition ${soldOut ? 'sold out' : 'has ended'}. Fill this in once and you get the offer when registration opens.`)}</p>
+<ul class="ticks" style="margin-top:22px;color:#e6e6e8"><li>${L('Fără plată acum și fără obligații', 'No payment now and no obligation')}</li><li>${L('Confirmare și factură pe e-mail', 'Confirmation and invoice by e-mail')}</li><li>${L('Locul se rezervă după confirmarea plății', 'Your seat is reserved once payment is confirmed')}</li></ul></div>
 <div class="formcard">
 <form class="form" data-lead="register" data-site="${e.key}" data-steps novalidate>
 <div class="steps full" aria-hidden="true"><i class="on"></i><i></i></div>
 <div class="form full" data-stepbox="1">
-${select('package', 'Pachet de interes', p.packages.map((k) => k.name), { full: true })}
-${field('qty', 'Câți participanți sunteți?', { type: 'number', required: false, ph: '1', full: true })}
-<div class="full"><button class="btn btn-dark arrow" type="button" data-next>Continuă</button></div>
+${select('package', L('Pachet de interes', 'Package of interest'), p.packages.map(pkgName), { full: true })}
+${field('qty', L('Câți participanți sunteți?', 'How many participants?'), { type: 'number', required: false, ph: '1', full: true })}
+<div class="full"><button class="btn btn-dark arrow" type="button" data-next>${L('Continuă', 'Continue')}</button></div>
 </div>
 <div class="form full" data-stepbox="2">
-${field('name', 'Nume și prenume', { ac: 'name' })}${field('company', 'Companie', { ac: 'organization' })}${field('email', 'E-mail', { type: 'email', ac: 'email' })}${field('phone', 'Telefon', { type: 'tel', required: false, ac: 'tel' })}
-${consent()}
-<div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary arrow" type="submit">Intră pe lista de așteptare</button><button class="btn btn-ghost" type="button" data-prev>Înapoi</button></div>
-<p class="form-note full">Formular demonstrativ: datele rămân în acest browser și nu sunt trimise nicăieri.</p>
+${field('name', L('Nume și prenume', 'Full name'), { ac: 'name' })}${field('company', L('Companie', 'Company'), { ac: 'organization' })}${field('email', 'E-mail', { type: 'email', ac: 'email' })}${field('phone', L('Telefon', 'Phone'), { type: 'tel', required: false, ac: 'tel' })}
+<label class="consent full"><input type="checkbox" name="gdpr" required><span>${L('Sunt de acord să fiu contactat(ă) în legătură cu această solicitare. Datele sunt folosite doar în acest scop.', 'I agree to be contacted about this request. The data is used only for this purpose.')}</span></label>
+<div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary arrow" type="submit">${L('Intră pe lista de așteptare', 'Join the waitlist')}</button><button class="btn btn-ghost" type="button" data-prev>${L('Înapoi', 'Back')}</button></div>
+<p class="form-note full">${L('Formular demonstrativ: datele rămân în acest browser și nu sunt trimise nicăieri.', 'Demo form: the data stays in this browser and is not sent anywhere.')}</p>
 </div>
 </form>
-<div class="form-ok" role="status" aria-live="polite"><h3>Mulțumim, ești pe listă.</h3><p>Te contactăm când se deschid înscrierile pentru ${esc(e.name)} ${e.next.year}.</p></div>
+<div class="form-ok" role="status" aria-live="polite"><h3>${L('Mulțumim, ești pe listă.', 'Thank you, you are on the list.')}</h3><p>${L(`Te contactăm când se deschid înscrierile pentru ${esc(e.name)} ${e.next.year}.`, `We will contact you when registration for ${esc(e.name)} ${e.next.year} opens.`)}</p></div>
 </div>
 </div></section>
 
 <section class="section" id="intrebari"><div class="wrap split top">
-<div class="rv"><p class="eyebrow">Întrebări frecvente</p><h2 class="h-lg">Bine de <em>știut</em></h2><p class="lead" style="margin-top:18px">Nu găsești răspunsul? Întreabă asistentul din colțul paginii.</p></div>
+<div class="rv"><p class="eyebrow">${L('Întrebări frecvente', 'Frequently asked')}</p><h2 class="h-lg">${L('Bine de <em>știut</em>', 'Good to <em>know</em>')}</h2><p class="lead" style="margin-top:18px">${L('Nu găsești răspunsul? Întreabă asistentul din colțul paginii.', 'Cannot find the answer? Ask the assistant in the corner of the page.')}</p></div>
 <div class="rv">${faqHtml(faq)}</div>
 </div></section>`;
   return shell(e, {
-    current: 'inscriere/', prodPath: '/inscriere/',
-    title: `Înscriere ${e.name} ${e.next.year}: tarife și reduceri`,
-    desc: `Tarife ${e.name} de la ${eur(Math.min(...p.packages.map((k) => k.price)))} + TVA (${p.year}), reduceri pentru companii, calculator de preț și lista de așteptare ${e.next.year}.`,
+    current: 'inscriere/', prodPath: en ? '/en/register/' : '/inscriere/', lang, alt: { ro: '/inscriere/', en: '/en/register/' },
+    title: L(`Înscriere ${e.name} ${e.next.year}: tarife și reduceri`, `Register for ${e.name} ${e.next.year}: prices and discounts`),
+    desc: L(`Tarife ${e.name} de la ${eur(Math.min(...p.packages.map((k) => k.price)))} + TVA (${p.year}), reduceri pentru companii, calculator de preț și lista de așteptare ${e.next.year}.`,
+      `${e.name} prices from ${eurEn(Math.min(...p.packages.map((k) => k.price)))} + VAT (${p.year}), company discounts, a price calculator and the ${e.next.year} waitlist.`),
     ld: [faqLd(faq), breadcrumbLd([{ name: e.name }, ...trail], e.prod)], body,
   });
 }
@@ -536,7 +615,7 @@ function contact(e) {
 
 /* ---------- Fișiere pentru motoare de căutare și asistenți AI ------------- */
 
-const PAGES = [['', 1.0], ['program/', 0.9], ['speakeri/', 0.8], ['inscriere/', 0.9], ['sponsori/', 0.7], ['despre/', 0.7], ['contact/', 0.5]];
+const PAGES = [['', 1.0], ['program/', 0.9], ['speakeri/', 0.8], ['inscriere/', 0.9], ['sponsori/', 0.7], ['despre/', 0.7], ['contact/', 0.5], ['en/', 0.8], ['en/register/', 0.7]];
 
 function sitemap(e, today) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map(([p, pr]) => `  <url><loc>${e.prod}/${p}</loc><lastmod>${today}</lastmod><priority>${pr.toFixed(1)}</priority></url>`).join('\n')}\n</urlset>\n`;
@@ -582,6 +661,7 @@ Informații de bază:
 - [Program](${e.prod}/program/): programul ${e.last.year} pe zile, cu teme, moderatori, speakeri și locații
 - [Speakeri](${e.prod}/speakeri/): lista completă a speakerilor ${e.last.year}
 - [Înscriere](${e.prod}/inscriere/): tarife, reduceri, calculator, listă de așteptare ${e.next.year}
+- [English version](${e.prod}/en/): overview, prices and the ${e.next.year} waitlist in English
 - [Sponsori](${e.prod}/sponsori/): niveluri de parteneriat și cerere de ofertă
 - [Despre](${e.prod}/despre/): format, teme, echipă
 - [Contact](${e.prod}/contact/)
@@ -597,7 +677,7 @@ export function knowledge(e) {
   return {
     site: e.key, name: e.name, city: e.city, tagline: e.tagline, email: e.email, phone: e.phone, path: e.path,
     last: e.last, next: e.next, counts: e.counts, themes: e.themes,
-    pricing: { year: e.pricing.year, packages: e.pricing.packages, early: e.pricing.early, corporate: e.pricing.corporate, benefits: e.pricing.benefits, expo: e.pricing.expo, deadline: e.pricing.deadline },
+    pricing: { year: e.pricing.year, packages: e.pricing.packages.map((k) => ({ ...k, nameEn: e.en.packages[k.id].name, descEn: e.en.packages[k.id].desc })), early: e.pricing.early, corporate: e.pricing.corporate, benefits: e.pricing.benefits, expo: e.pricing.expo, deadline: e.pricing.deadline },
     days: e.days.map((d) => ({ label: d.label, date: d.date, sessions: d.sessions.map((s) => ({ start: s.start, end: s.end, kind: s.kind, title: s.title, place: s.place, minor: s.minor, sub: s.sub, themes: s.themes,
       moderators: s.mods.map((m) => `${m.name}${m.role ? ` (${m.role})` : ''}`), people: s.groups.flatMap((g) => g.people.map((p) => ({ group: g.label, name: p.name, role: p.role, talk: p.talk }))) })) })),
     speakers: e.speakers.map((s) => ({ name: s.name, role: s.role })),
@@ -611,9 +691,9 @@ function favicon(e) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#ed1c26"/><text x="32" y="42" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="${e.short.length > 3 ? 22 : 26}" fill="#fff">${e.short}</text></svg>`;
 }
 
-export function renderEvent(e, today) {
+export function renderEvent(e, today, news = []) {
   return {
-    'index.html': home(e), 'program/index.html': program(e), 'speakeri/index.html': speakers(e), 'inscriere/index.html': register(e),
+    'index.html': home(e, 'ro', news), 'en/index.html': home(e, 'en', news), 'en/register/index.html': register(e, 'en'), 'program/index.html': program(e), 'speakeri/index.html': speakers(e), 'inscriere/index.html': register(e),
     'sponsori/index.html': sponsor(e), 'despre/index.html': about(e), 'contact/index.html': contact(e),
     'sitemap.xml': sitemap(e, today), 'robots.txt': robots(e), 'llms.txt': llms(e), 'knowledge.json': JSON.stringify(knowledge(e)),
     [`../assets/${e.key}/favicon.svg`]: favicon(e),

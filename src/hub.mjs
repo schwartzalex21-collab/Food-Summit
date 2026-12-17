@@ -24,7 +24,7 @@ function hub({ events }) {
   const list = Object.values(events);
   const speakers = list.reduce((n, e) => n + e.counts.speakers, 0);
   const sites = [
-    ...list.map((e) => ({ href: `${e.path}/`, img: `/assets/${e.key}/${e.heroImg}`, small: `${e.next.when} · ${e.city}`, name: e.name, text: '7 pagini: acasă, program, speakeri, înscriere, sponsori, despre, contact' })),
+    ...list.map((e) => ({ href: `${e.path}/`, img: `/assets/${e.key}/${e.heroImg}`, small: `${e.next.when} · ${e.city}`, name: e.name, text: '9 pagini: acasă, program, speakeri, înscriere, sponsori, despre, contact, plus acasă și înscriere în engleză' })),
     { href: '/foodbiz/', img: `/assets/fif/gallery/02.webp`, small: 'zilnic · online', name: 'Revista FoodBiz', text: '3 pagini: homepage, șablon de articol, hub de evenimente' },
   ];
   const body = `
@@ -39,7 +39,7 @@ function hub({ events }) {
 </section>
 
 <section class="section tight" aria-label="Conceptul în cifre"><div class="wrap"><div class="stats rv">
-<div class="stat"><b>${list.length * 7 + 3}</b><span>pagini construite</span><small>pe 4 site-uri</small></div>
+<div class="stat"><b>${list.length * 9 + 3}</b><span>pagini construite</span><small>pe 4 site-uri</small></div>
 <div class="stat"><b>${speakers}</b><span>profiluri de speaker</span><small>preluate automat, cu nume și funcție</small></div>
 <div class="stat"><b>1</b><span>sursă de date</span><small>pentru pagini, schema și asistentul AI</small></div>
 <div class="stat"><b>0</b><span>biblioteci externe</span><small>un CSS, două fișiere JavaScript</small></div>

@@ -481,3 +481,46 @@ dialog.sheet::backdrop { background: rgba(13, 13, 15, .55); backdrop-filter: blu
 
 .ai-open body > .ai-fab, .ai-open .dock { display: none; }
 [hidden] { display: none !important; }
+
+/* ---------- Pachetul 1 ---------------------------------------------------- */
+/* Hero în mișcare: fotografiile se succed lent, cu un zoom abia vizibil */
+.hero.slides .hero-bg img { position: absolute; inset: 0; opacity: 0; animation: heroFade 28s linear infinite; animation-delay: calc(var(--i) * 7s); will-change: opacity, transform; }
+.hero.slides .hero-bg img:first-child { opacity: 1; animation-name: heroFirst; animation-delay: 0s; }
+@keyframes heroFade { 0% { opacity: 0; transform: scale(1); } 4% { opacity: 1; } 25% { opacity: 1; } 30% { opacity: 0; transform: scale(1.07); } 100% { opacity: 0; transform: scale(1.07); } }
+@keyframes heroFirst { 0% { opacity: 1; transform: scale(1); } 25% { opacity: 1; } 30% { opacity: 0; transform: scale(1.07); } 95% { opacity: 0; transform: scale(1); } 100% { opacity: 1; transform: scale(1); } }
+.h-promise { font-size: clamp(38px, 6.2vw, 92px); line-height: .98; letter-spacing: -.042em; max-width: 15ch; }
+.h-promise .kick { display: block; font-size: clamp(15px, 1.3vw, 18px); font-weight: 500; letter-spacing: 0; line-height: 1.3; color: #e6e6e8; margin-bottom: 18px; }
+.hero h1.h-promise { max-width: 15ch; }
+
+/* Banda de mesaje */
+.band { margin-top: 12px; background: var(--ink); color: #fff; overflow: hidden; border-radius: 999px; }
+.band ul { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.band:hover ul { animation-play-state: paused; }
+.band li { flex: none; padding: 15px 0; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.band li::after { content: "•"; color: var(--brand); margin: 0 26px; }
+
+/* Selectorul „Sunt…” */
+.persona { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 72px); margin-top: 34px; padding: clamp(24px, 3.4vw, 48px); border-radius: var(--radius-lg); background: var(--paper-2); }
+.persona .lead { max-width: 44ch; color: var(--ink); font-size: clamp(20px, 2vw, 27px); letter-spacing: -.025em; line-height: 1.28; }
+.plabel { font-size: 14px; font-weight: 500; color: var(--muted); margin: 26px 0 0; }
+.persona > div:last-child .plabel { margin-top: 0; }
+.agenda.small { margin-top: 6px; }
+.agenda.small li { grid-template-columns: 170px 1fr; padding: 15px 0; }
+.agenda.small li:first-child { border-top: 0; }
+.agenda.small b { font-size: 18px; }
+.minis { margin-top: 10px; display: grid; gap: 6px; }
+.minis button { all: unset; display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 12px; border-radius: 18px; cursor: pointer; box-sizing: border-box; transition: background .15s ease; }
+.minis button:hover, .minis button:focus-visible { background: #fff; }
+.minis img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.minis b { display: block; font-weight: 600; letter-spacing: -.01em; }
+.minis small { display: block; color: var(--muted); font-size: 14px; line-height: 1.3; }
+@media (max-width: 860px) { .persona { grid-template-columns: 1fr; } .agenda.small li { grid-template-columns: 1fr; } }
+
+/* Știri + comutatorul de limbă */
+.card.news { display: flex; flex-direction: column; min-height: 200px; }
+.card.news h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.18; letter-spacing: -.015em; margin: auto 0 0; }
+.card.news h3 a { text-decoration: none; }
+.card.news h3 a:hover { text-decoration: underline; color: var(--ink); }
+.langsw { font-weight: 600 !important; border: 1.5px solid var(--line); padding: 8px 12px !important; margin-left: 6px; }
+@media (max-width: 1040px) { .langsw { align-self: flex-start; margin: 8px 0 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .hero.slides .hero-bg img { opacity: 0; } .hero.slides .hero-bg img:first-child { opacity: 1; } .band ul { flex-wrap: wrap; width: auto; } .band li[aria-hidden] { display: none; } }

@@ -5,9 +5,10 @@ Concept neoficial de redesign pentru **Food Intel Forum**, **Bucharest Food Summ
 | Ce | Unde |
 |---|---|
 | Pagina de prezentare | `/` |
-| Food Intel Forum (7 pagini) | `/foodintelforum/` |
-| Bucharest Food Summit (7 pagini) | `/bucharestfoodsummit/` |
-| Timișoara Food Summit (7 pagini) | `/timisoarafoodsummit/` |
+| Food Intel Forum (9 pagini) | `/foodintelforum/` |
+| Bucharest Food Summit (9 pagini) | `/bucharestfoodsummit/` |
+| Timișoara Food Summit (9 pagini) | `/timisoarafoodsummit/` |
+| Versiunea în engleză (acasă și înscriere) | `/<eveniment>/en/` |
 | FoodBiz (homepage, articol, evenimente) | `/foodbiz/` |
 | Plan SEO + GEO pe 90 de zile | `/plan-seo-geo/` |
 | Pipeline demonstrativ de lead-uri | `/pipeline/` |
@@ -70,6 +71,8 @@ serve.mjs            serverul local
 ```
 
 ### Schimbări frecvente
+
+- **Promisiunea din hero, fotografiile care se succed, profilurile „Sunt…” și textele în engleză:** `data/extra.mjs`. Pentru fiecare eveniment sunt trei variante de promisiune; prima din listă e cea afișată.
 
 - **Se anunță data unei ediții 2027:** în `data/events.mjs`, completează `next.when`, `next.start` și `next.end` (format `2027-05-12`). Se actualizează paginile, datele structurate, `llms.txt` și asistentul.
 - **Numele tău pe prezentare:** `data/author.mjs`.

@@ -29,7 +29,8 @@ Spune-o ca pe o oportunitate, nu ca pe o critică: site-urile au conținut foart
 
 ## 3. Un site, de la cap la coadă (2 minute) · `/bucharestfoodsummit/`
 
-- **Acasă:** ediția 2027 în prim-plan, cifrele ediției 2026, lista de așteptare.
+- **Acasă:** promisiunea din hero și fotografiile care se succed, apoi selectorul „Spune-ne cine ești”: apasă pe „Finanțator” și pe „Retailer” ca să se vadă cum se schimbă sesiunile și oamenii.
+- **EN:** butonul din meniu deschide versiunea în engleză, pentru invitații din străinătate.
 - **Program:** apasă pe o zi, deschide lista de speakeri a unei conferințe. „Tot textul acesta e citit de Google și de ChatGPT. Înainte era într-un singur bloc.”
 - **Speakeri:** scrie „Auchan” sau „rector” în căutare.
 - **Pe telefon:** micșorează fereastra sau deschide linkul pe telefon și dă-l din mână în mână.

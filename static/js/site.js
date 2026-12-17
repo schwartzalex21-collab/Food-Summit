@@ -9,6 +9,8 @@
   const eur = (n) => new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 0 }).format(Math.round(n)) + ' €';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EN = document.documentElement.lang === 'en';
+  const money = (n) => (EN ? '€' + new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(Math.round(n)) : eur(n));
 
   /* Meniul de pe mobil */
   const burger = $('.burger'), nav = $('#nav');
@@ -100,10 +102,10 @@
       if (!btn) return;
       const p = people[btn.dataset.spk];
       if (!p) return;
-      sheet.innerHTML = `<div class="sheet-in"><button class="sheet-x" type="button" aria-label="Închide">×</button>
+      sheet.innerHTML = `<div class="sheet-in"><button class="sheet-x" type="button" aria-label="${EN ? 'Close' : 'Închide'}">×</button>
 <div class="sheet-top"><img src="${esc(p.i)}" alt="" width="96" height="96"><div><h2>${esc(p.n)}</h2>${p.r ? `<p>${esc(p.r)}</p>` : ''}</div></div>
-${p.s.length ? `<h3>La ediția trecută</h3><ul>${p.s.map((x) => `<li><b>${esc(x.title)}</b><span>${esc(x.d)} · ${esc(x.t)}${x.as ? ' · ' + esc(x.as) : ''}</span>${x.talk ? `<q>${esc(x.talk)}</q>` : ''}</li>`).join('')}</ul>`
-    : '<h3>La ediția trecută</h3><p class="muted" style="margin:8px 0 0">A fost speaker; sesiunea exactă nu apare în programul publicat.</p>'}</div>`;
+${p.s.length ? `<h3>${EN ? 'At the last edition' : 'La ediția trecută'}</h3><ul>${p.s.map((x) => `<li><b>${esc(x.title)}</b><span>${esc(x.d)} · ${esc(x.t)}${x.as ? ' · ' + esc(x.as) : ''}</span>${x.talk ? `<q>${esc(x.talk)}</q>` : ''}</li>`).join('')}</ul>`
+    : `<h3>${EN ? 'At the last edition' : 'La ediția trecută'}</h3><p class="muted" style="margin:8px 0 0">${EN ? 'Spoke at the event; the exact session is not in the published programme.' : 'A fost speaker; sesiunea exactă nu apare în programul publicat.'}</p>`}</div>`;
       sheet.showModal();
     });
     sheet.addEventListener('click', (ev) => { if (ev.target === sheet || ev.target.closest('.sheet-x')) sheet.close(); });
@@ -122,11 +124,11 @@ ${p.s.length ? `<h3>La ediția trecută</h3><ul>${p.s.map((x) => `<li><b>${esc(x
     const read = () => priceFor(cfg, $('input[name="pkg"]:checked', box).value, Math.max(1, Math.min(30, parseInt(qty.value, 10) || 1)), parseInt($('input[name="early"]:checked', box).value, 10) || 0);
     const render = () => {
       const r = read();
-      $('[data-total]', box).textContent = eur(r.total);
-      $('[data-list]', box).textContent = eur(r.list);
-      $('[data-corp]', box).textContent = r.corp ? '−' + r.corp + '%' : 'de la ' + cfg.corporate[0].min + ' participanți';
+      $('[data-total]', box).textContent = money(r.total);
+      $('[data-list]', box).textContent = money(r.list);
+      $('[data-corp]', box).textContent = r.corp ? '−' + r.corp + '%' : (EN ? 'from ' + cfg.corporate[0].min + ' participants' : 'de la ' + cfg.corporate[0].min + ' participanți');
       $('[data-early]', box).textContent = r.early ? '−' + r.early + '%' : '—';
-      $('[data-save]', box).textContent = r.save ? eur(r.save) : '—';
+      $('[data-save]', box).textContent = r.save ? money(r.save) : '—';
     };
     box.addEventListener('input', render);
     $$('[data-step]', box).forEach((b) => b.addEventListener('click', () => { qty.value = Math.max(1, Math.min(30, (parseInt(qty.value, 10) || 1) + parseInt(b.dataset.step, 10))); render(); }));
@@ -180,6 +182,7 @@ ${p.s.length ? `<h3>La ediția trecută</h3><ul>${p.s.map((x) => `<li><b>${esc(x
   if (!panel) return;
   const base = panel.dataset.base, evName = panel.dataset.name, mode = panel.dataset.mode, pageId = panel.dataset.page;
   let kb = null, ctx = null, history = [], built = false, log, input;
+  const START_EN = ['What happened on day one?', 'How much for 3 tickets?', 'When is the next edition?', 'How do I become a sponsor?'];
   const START = {
     home: ['Ce a fost în prima zi?', 'Cât costă 3 bilete?', 'Când e ediția următoare?', 'Cum devin sponsor?'],
     program: ['Ce a fost în prima zi?', 'Cine a vorbit joi?', 'Cine a moderat vineri?', 'S-a vorbit despre finanțare?'],
@@ -236,19 +239,19 @@ ${p.s.length ? `<h3>La ediția trecută</h3><ul>${p.s.map((x) => `<li><b>${esc(x
     const wait = bubble('assistant', '<span class="ai-typing"><i></i><i></i><i></i></span>');
     const started = Date.now();
     (mode === 'claude' ? remote(q) : local(q))
-      .catch(() => ({ text: 'Nu pot răspunde acum. Scrie-ne și îți răspunde un coleg.', links: [], suggest: [] }))
+      .catch(() => ({ text: EN ? 'I cannot answer right now. Write to us and a colleague will reply.' : 'Nu pot răspunde acum. Scrie-ne și îți răspunde un coleg.', links: [], suggest: [] }))
       .then((res) => setTimeout(() => { wait.remove(); show(res); history.push({ role: 'assistant', content: res.text }); }, Math.max(0, 380 - (Date.now() - started))));
   }
 
   function build() {
     if (built) return;
     built = true;
-    panel.innerHTML = `<div class="ai-head"><span class="dot" aria-hidden="true">✦</span><div><b>Asistentul ${esc(evName)}</b><small>Răspunde din datele evenimentului</small></div><button type="button" aria-label="Închide asistentul" data-ai-close>×</button></div>
+    panel.innerHTML = `<div class="ai-head"><span class="dot" aria-hidden="true">✦</span><div><b>${EN ? esc(evName) + ' assistant' : 'Asistentul ' + esc(evName)}</b><small>${EN ? 'Answers from the event data' : 'Răspunde din datele evenimentului'}</small></div><button type="button" aria-label="${EN ? 'Close' : 'Închide asistentul'}" data-ai-close>×</button></div>
 <div class="ai-log" aria-live="polite"></div>
-<form class="ai-form"><label class="sr" for="ai-q">Întrebarea ta</label><input id="ai-q" autocomplete="off" placeholder="Întreabă orice despre eveniment" maxlength="400"><button type="submit" aria-label="Trimite">↑</button></form>`;
+<form class="ai-form"><label class="sr" for="ai-q">${EN ? 'Your question' : 'Întrebarea ta'}</label><input id="ai-q" autocomplete="off" placeholder="${EN ? 'Ask anything about the event' : 'Întreabă orice despre eveniment'}" maxlength="400"><button type="submit" aria-label="${EN ? 'Send' : 'Trimite'}">↑</button></form>`;
     log = $('.ai-log', panel); input = $('#ai-q', panel);
-    bubble('assistant', `Bună! Știu programul, speakerii, tarifele și tot ce ține de înscriere la ${esc(evName)}. Cu ce te ajut?`);
-    chips(START[pageId] || START.home);
+    bubble('assistant', EN ? `Hello! I know the programme, speakers, prices and everything about registering for ${esc(evName)}. How can I help?` : `Bună! Știu programul, speakerii, tarifele și tot ce ține de înscriere la ${esc(evName)}. Cu ce te ajut?`);
+    chips(EN ? START_EN : (START[pageId] || START.home));
     $('.ai-form', panel).addEventListener('submit', (ev) => { ev.preventDefault(); const v = input.value; input.value = ''; ask(v); });
     $('[data-ai-close]', panel).addEventListener('click', close);
     loadKb().catch(() => {});

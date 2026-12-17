@@ -23,10 +23,11 @@ await cp(join(ROOT, 'static'), OUT, { recursive: true });
 
 let pages = 0;
 const events = {};
+const news = (await readJson('data/raw/foodbiz.json')).posts;
 for (const key of Object.keys(EVENTS)) {
   const e = loadEvent(key, await readJson(`data/raw/${key}.json`));
   events[key] = e;
-  for (const [rel, content] of Object.entries(renderEvent(e, today))) {
+  for (const [rel, content] of Object.entries(renderEvent(e, today, news))) {
     await write(join(e.path.slice(1), rel), content);
     if (rel.endsWith('.html')) pages++;
   }

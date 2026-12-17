@@ -26,17 +26,18 @@ export function conceptPill() { return ''; }
  * Scheletul HTML al oricărei pagini.
  * `canonical` arată spre domeniul de producție: pe demo, indexarea e oprită din antetul HTTP (vercel.json).
  */
-export function page({ title, desc, canonical, ogImage, ogType = 'website', siteName, accent, css = [], scripts = [], body, ld = [], bodyClass = '', favicon = '/favicon.svg', preloadImg }) {
+export function page({ title, desc, canonical, ogImage, ogType = 'website', siteName, accent, css = [], scripts = [], body, ld = [], bodyClass = '', favicon = '/favicon.svg', preloadImg, lang = 'ro', alternates = [] }) {
   return `<!doctype html>
-<html lang="ro">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
+${alternates.map((a) => `<link rel="alternate" hreflang="${a.lang}" href="${esc(a.href)}">`).join('\n')}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta property="og:locale" content="ro_RO">
+<meta property="og:locale" content="${lang === 'en' ? 'en_GB' : 'ro_RO'}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(siteName)}">
 <meta property="og:title" content="${esc(title)}">
@@ -57,7 +58,7 @@ ${accent ? `<style>:root{--accent:${accent}}</style>` : ''}
 ${ld.map(jsonld).join('\n')}
 </head>
 <body class="${bodyClass}">
-<a class="skip" href="#continut">Sari la conținut</a>
+<a class="skip" href="#continut">${lang === 'en' ? 'Skip to content' : 'Sari la conținut'}</a>
 ${body}
 ${scripts.map((x) => `<script src="${x}" defer></script>`).join('\n')}
 <script src="/js/site.js" defer></script>

@@ -5,3 +5,7 @@ public/
 .env.*
 .DS_Store
 .claude/
+
+# Copii de conflict create de sincronizarea iCloud a folderului Desktop
+* 2
+* 2.*
