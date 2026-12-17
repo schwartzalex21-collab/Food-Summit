@@ -28,20 +28,11 @@ Apoi deschide <http://localhost:3000>. Comanda generează site-ul în `public/` 
 
 ## Publicare: GitHub + Vercel
 
-1. Creează un depozit **privat** pe GitHub și urcă folderul:
-
-   ```bash
-   git add -A && git commit -m "Concept de redesign: familia FoodBiz"
-   ```
-
-   ```bash
-   git remote add origin https://github.com/UTILIZATOR/NUME-DEPOZIT.git && git push -u origin main
-   ```
-
+1. Codul este pe GitHub, în depozitul public `Food-Summit`. Modificările se urcă din GitHub Desktop: scrii un titlu scurt, apeși **Commit to main**, apoi **Push origin**.
 2. Pe [vercel.com](https://vercel.com): **Add New → Project**, alege depozitul și apasă **Deploy**. Setările sunt deja în `vercel.json` (comanda de build, folderul `public`, antetele).
 3. Pentru asistentul cu model real: în Vercel, la **Settings → Environment Variables**, adaugă `ANTHROPIC_API_KEY` cu o cheie din [Claude Console](https://platform.claude.com), apoi **Redeploy**. Fără cheie, asistentul răspunde din datele site-ului, în mod local.
 
-Ca să le dai acces celor din companie: trimite-le linkul Vercel și invită-i în depozitul GitHub (**Settings → Collaborators**).
+Ca să le dai acces celor din companie: trimite-le linkul Vercel și linkul depozitului. Dacă vrei să poată și modifica, invită-i din **Settings → Collaborators**.
 
 > **Demo-ul nu este indexat de Google.** `vercel.json` trimite antetul `X-Robots-Tag: noindex`, iar `robots.txt` din rădăcină blochează crawlerele. Site-urile oficiale rămân singura sursă pentru motoarele de căutare. Fișierele `robots.txt`, `sitemap.xml` și `llms.txt` din folderul fiecărui site sunt versiunile pentru producție.
 
@@ -88,6 +79,6 @@ După orice modificare: `npm run build`.
 
 ## Drepturi
 
-Mărcile, logourile, fotografiile, numele și programele aparțin organizatorilor și partenerilor lor. Sunt folosite aici doar pentru a prezenta organizatorilor o propunere de redesign. Depozitul ar trebui să rămână privat, iar publicarea în afara acestei discuții cere acordul lor.
+Mărcile, logourile, fotografiile, numele și programele aparțin organizatorilor și partenerilor lor. Sunt folosite aici doar pentru a prezenta organizatorilor o propunere de redesign. Depozitul este public, deci aceste materiale sunt vizibile oricui are linkul. Dacă organizatorii o cer, se face privat din **Settings → Danger Zone → Change visibility**, fără să afecteze Vercel.
 
 Fonturi: Archivo și Newsreader (licență SIL Open Font).

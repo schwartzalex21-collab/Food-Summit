@@ -72,7 +72,7 @@ Dacă nu merge internetul: asistentul trece singur pe modul local și scrie asta
 
 **„De ce nu WordPress?”** Conceptul arată rezultatul, nu impune unealta. Același design și aceleași date structurate se pot pune și într-o temă WordPress, dacă echipa vrea să editeze din panou.
 
-**„E public site-ul acesta?”** Nu e indexat de Google și e marcat pe fiecare pagină drept concept neoficial. Depozitul e privat.
+**„E public site-ul acesta?”** Site-ul nu e indexat de Google și e marcat pe fiecare pagină drept concept neoficial. Codul e într-un depozit public pe GitHub, ca să îl puteți vedea; îl pot face privat sau vi-l pot transfera oricând.
 
 **„De unde ai datele?”** Doar din paginile lor publice. Unde nu existau (participanți, pachete, datele 2027), scrie explicit „de completat” sau „propunere”.
 
