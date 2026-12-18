@@ -1,0 +1,133 @@
+/* Șabloanele postărilor sociale (1080×1350) și ale cadrelor de reel (1080×1920).
+   Se randează cu Chrome headless prin scripts/render-social.mjs. */
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; src: url("/fonts/archivo-normal-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; src: url("/fonts/archivo-normal-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; src: url("/fonts/newsreader-italic-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; src: url("/fonts/newsreader-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { --brand: #ed1c26; --ink: #0d0d0f; --ink-2: #3a3a40; --muted: #74747c; --paper: #f5f5f2; --accent: #ed1c26; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; overflow: hidden; background: #fff; }
+body { font-family: "Archivo", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+em { font-family: "Newsreader", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+img { display: block; }
+
+.post { position: relative; width: 1080px; height: 1350px; overflow: hidden; display: flex; flex-direction: column; padding: 72px; isolation: isolate; }
+.post.tall { height: 1920px; padding: 96px 80px 150px; }
+.post h1 { font-weight: 650; letter-spacing: -.045em; line-height: .98; text-wrap: balance; }
+
+/* bara de sus: logo + eticheta */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo { background: #fff; border-radius: 999px; padding: 18px 30px; display: flex; align-items: center; }
+.logo img { height: 46px; width: auto; }
+.tag { font-size: 26px; font-weight: 600; padding: 14px 26px; border-radius: 999px; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.3); color: #fff; letter-spacing: -.01em; }
+.tag.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tag.line { background: transparent; border-color: rgba(13,13,15,.18); color: var(--ink); }
+.tag.red { background: var(--brand); border-color: var(--brand); color: #fff; }
+.bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 28px; font-weight: 550; letter-spacing: -.01em; }
+.handle { opacity: .72; }
+.cta { display: inline-flex; align-items: center; gap: 14px; background: var(--brand); color: #fff; padding: 20px 32px; border-radius: 999px; font-weight: 650; }
+.cta::after { content: "→"; }
+.kick { font-size: 30px; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: 14px; }
+.kick::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--brand); }
+
+/* foto pe tot cadrul */
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(13,13,15,.45) 0%, rgba(13,13,15,.05) 32%, rgba(13,13,15,.55) 62%, rgba(13,13,15,.92) 100%); }
+.photo { color: #fff; }
+.photo h1 { font-size: 104px; margin-top: 22px; }
+.photo h1 em { color: #fff; }
+.photo .body { margin-top: auto; padding-bottom: 44px; }
+
+/* cifre */
+.stat { background: var(--paper); }
+.stat .pic { height: 470px; border-radius: 40px; overflow: hidden; margin: 46px 0 0; }
+.stat .pic img { width: 100%; height: 100%; object-fit: cover; }
+.stat .big { display: flex; align-items: baseline; gap: 26px; margin-top: 54px; }
+.stat .big b { font-size: 250px; font-weight: 650; letter-spacing: -.07em; line-height: .8; color: var(--ink); }
+.stat .big span { font-size: 58px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.stat .big span em { display: block; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 46px; }
+.row3 div { border-top: 3px solid var(--ink); padding-top: 18px; }
+.row3 b { display: block; font-size: 72px; font-weight: 650; letter-spacing: -.05em; line-height: 1; }
+.row3 span { font-size: 26px; color: var(--ink-2); }
+
+/* speaker */
+.speaker { background: var(--accent); color: #fff; }
+.speaker .face { width: 470px; height: 470px; border-radius: 50%; overflow: hidden; margin: 64px 0 0; border: 10px solid rgba(255,255,255,.22); }
+.speaker .face img { width: 100%; height: 100%; object-fit: cover; }
+.speaker h1 { font-size: 96px; margin-top: 50px; }
+.speaker .role { font-size: 36px; line-height: 1.25; margin-top: 20px; max-width: 26ch; opacity: .92; letter-spacing: -.015em; }
+.speaker q { display: block; font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 34px; line-height: 1.25; margin-top: 26px; max-width: 34ch; quotes: "„" "”"; opacity: .9; }
+
+/* profil vizitator */
+.persona { background: var(--ink); color: #fff; }
+.persona h1 { font-size: 150px; margin-top: 120px; }
+.persona h1 em { color: var(--accent); }
+.persona p.gain { font-size: 50px; line-height: 1.18; letter-spacing: -.03em; margin-top: 48px; max-width: 20ch; font-weight: 500; }
+.persona .also { font-size: 27px; color: rgba(255,255,255,.62); margin-top: 40px; line-height: 1.4; }
+
+/* teme */
+.themes { background: #fff; }
+.themes h1 { font-size: 104px; margin-top: 70px; }
+.themes ol { list-style: none; margin-top: 56px; counter-reset: t; }
+.themes li { counter-increment: t; display: flex; gap: 30px; align-items: baseline; padding: 26px 0; border-top: 2px solid #e7e7e3; font-size: 44px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.themes li::before { content: "0" counter(t); font-size: 28px; color: var(--accent); font-weight: 700; flex: none; width: 48px; }
+
+/* parteneri */
+.logos { background: #fff; }
+.logos h1 { font-size: 112px; margin-top: 60px; }
+.logos .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 52px; }
+.logos .grid div { height: 170px; border-radius: 28px; background: var(--paper); display: grid; place-items: center; padding: 26px; }
+.logos .grid img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* listă de așteptare */
+.wait { background: var(--paper); }
+.wait .pic { height: 560px; border-radius: 40px; overflow: hidden; margin-top: 46px; }
+.wait .pic img { width: 100%; height: 100%; object-fit: cover; }
+.wait h1 { font-size: 116px; margin-top: 54px; }
+.wait p.sub { font-size: 38px; margin-top: 20px; color: var(--ink-2); letter-spacing: -.02em; }
+
+/* FoodBiz */
+.news { background: #fff; }
+.news.ink { background: var(--ink); color: #fff; }
+.news.red { background: var(--brand); color: #fff; }
+.news.red .tag.red { background: #fff; color: var(--brand); border-color: #fff; }
+.news h1 { font-size: 108px; margin-top: auto; }
+.news h1.m { font-size: 92px; }
+.news h1.s { font-size: 78px; }
+.news .meta { font-size: 28px; margin-top: 40px; opacity: .7; }
+.news .bottom { margin-top: 60px; }
+.round h1 { font-size: 100px; margin-top: 70px; }
+.round ol { list-style: none; margin-top: 40px; }
+.round li { padding: 24px 0; border-top: 2px solid #e7e7e3; font-size: 34px; font-weight: 600; line-height: 1.18; letter-spacing: -.02em; }
+.round li small { display: block; font-size: 22px; font-weight: 600; color: var(--brand); letter-spacing: .02em; margin-bottom: 6px; }
+.cal h1 { font-size: 120px; margin-top: 70px; }
+.cal ul { list-style: none; margin-top: 56px; }
+.cal li { display: grid; grid-template-columns: 30px 1fr auto; gap: 24px; align-items: center; padding: 30px 0; border-top: 2px solid rgba(255,255,255,.18); font-size: 44px; font-weight: 600; letter-spacing: -.03em; }
+.cal li i { width: 26px; height: 26px; border-radius: 50%; }
+.cal li span { font-size: 30px; font-weight: 500; opacity: .75; letter-spacing: -.01em; }
+
+/* cadre de reel */
+.tall.photo h1 { font-size: 128px; }
+.tall .big b { font-size: 330px; }
+.tall.stat h1 { font-size: 110px; margin-top: auto; }
+.tall .faces { display: grid; gap: 34px; margin-top: 90px; }
+.tall .faces div { display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: center; }
+.tall .faces img { width: 260px; height: 260px; border-radius: 50%; object-fit: cover; border: 8px solid rgba(255,255,255,.22); }
+.tall .faces b { display: block; font-size: 54px; letter-spacing: -.035em; line-height: 1.02; }
+.tall .faces span { display: block; font-size: 30px; opacity: .85; margin-top: 10px; line-height: 1.25; }
+.tall.speaker h1 { font-size: 112px; margin-top: 70px; }
+.tall.wait h1 { font-size: 140px; }
+.tall.wait .pic { height: 760px; }
+.tall .end-logo { background: #fff; border-radius: 40px; padding: 40px 54px; display: inline-flex; margin-top: 70px; }
+.tall .end-logo img { height: 92px; width: auto; }
+
+/* poze mici: încadrate pe fundal închis, nu pe tot cadrul */
+.photo.framed { background: var(--ink); }
+.photo.framed .pic { height: 640px; border-radius: 40px; overflow: hidden; margin-top: 48px; }
+.photo.framed .pic img { width: 100%; height: 100%; object-fit: cover; }
+.photo.framed .body { padding-bottom: 36px; }
+.photo.framed h1 { font-size: 92px; }
+.tall.photo.framed .pic { height: 900px; margin-top: 70px; }
+.tall.photo.framed h1 { font-size: 112px; }

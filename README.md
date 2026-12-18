@@ -61,8 +61,9 @@ Rulează 1.137 de întrebări pe cele trei evenimente și verifică intenția ș
 data/events.mjs      datele editoriale: ediții, tarife, reduceri, echipă, texte
 data/raw/*.json      conținut extras automat de pe site-urile actuale
 data/author.mjs      numele tău, pentru pagina de prezentare
-src/                 șabloanele paginilor (eveniment, FoodBiz, prezentare, plan)
+src/                 șabloanele paginilor (eveniment, FoodBiz, prezentare, plan, marketing social)
 static/              CSS, JavaScript, fonturi, imagini optimizate
+static/marketing/    postările (JPG) și reel-urile (MP4) generate pentru /marketing/
 static/js/assistant-engine.js   motorul local al asistentului
 api/chat.js          varianta opțională cu Claude (funcție Vercel)
 scripts/             extragerea conținutului, optimizarea imaginilor, imaginile de share
@@ -80,6 +81,16 @@ serve.mjs            serverul local
 - **Niveluri de sponsorizare:** `SPONSOR_TIERS` din `data/events.mjs`. Beneficiile de acolo sunt o propunere.
 
 După orice modificare: `npm run build`.
+
+### Postările sociale (`/marketing/`)
+
+Șabloanele sunt în `src/social.mjs` și `static/css/social.css` și folosesc aceleași date ca site-urile. Imaginile și reel-urile se regenerează cu Google Chrome și ffmpeg, cu serverul local pornit:
+
+```bash
+npm run build && node scripts/render-social.mjs && npm run build
+```
+
+Doar câteva: `node scripts/render-social.mjs bfs-03 fif-reel`. Pozele din galerii au cel mult 1.200 px, așa că pentru publicare reală merită folosite originalele de la fotograf.
 
 ### Reîmprospătarea conținutului din site-urile actuale
 

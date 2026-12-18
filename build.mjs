@@ -34,11 +34,11 @@ for (const key of Object.keys(EVENTS)) {
 }
 
 // Paginile care nu țin de un eveniment anume (se adaugă pe măsură ce există modulele).
-for (const mod of ['foodbiz', 'hub', 'plan']) {
+for (const mod of ['foodbiz', 'hub', 'plan', 'social']) {
   let m;
   try { m = await import(`./src/${mod}.mjs`); } catch (err) { if (err.code === 'ERR_MODULE_NOT_FOUND') continue; throw err; }
   const files = await m.render({ events, today, readJson });
-  for (const [rel, content] of Object.entries(files)) { await write(rel, content); if (rel.endsWith('.html')) pages++; }
+  for (const [rel, content] of Object.entries(files)) { await write(rel, content); if (rel.endsWith('.html') && !rel.includes('/_render/')) pages++; }
 }
 
 // Baza de cunoștințe a asistentului, pentru funcția de server (api/chat.js).

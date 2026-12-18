@@ -1,4 +1,4 @@
-# Scenariu de prezentare (6–7 minute)
+# Scenariu de prezentare (8 minute)
 
 Pornește cu `npm run dev` și deschide <http://localhost:3000>, sau folosește linkul Vercel. Ține deschis un al doilea tab cu site-ul lor actual, pentru comparație.
 
@@ -58,10 +58,16 @@ Spune deschis: beneficiile pachetelor sunt o propunere, iar numărul de particip
 
 Spune deschis și limita: e un motor de reguli, nu un model de limbaj. Pentru conversație liberă se poate lega la Claude; structura e pregătită.
 
-## 6. Marketing (1 minut) · `/foodbiz/` și `/plan-seo-geo/`
+## 6. Marketing (2 minute) · `/marketing/`, apoi `/foodbiz/` și `/plan-seo-geo/`
 
-- FoodBiz: banda de evenimente din homepage și caseta de eveniment din articol. „Revista aduce audiența, evenimentele o transformă în bilete. Azi, cele două aproape că nu se leagă.”
-- Planul: arată doar cele trei faze și setul de opt întrebări-test. „Așa măsurăm dacă ChatGPT vă recomandă.”
+- **Auditul:** tabelul de canale. Alege două fapte: niciun site nu trimite spre Instagram sau LinkedIn; FIF, TiFS și FoodBiz nu au cont de Instagram. „Conținutul îl aveți deja: speakeri, poze, articole zilnice. Lipsește sistemul care îl scoate în feed.”
+- **Macheta:** contul @bucharestfoodsummit (există deja). Apasă pe o postare de speaker: text, hashtaguri, dată, scop. Apoi treci pe FoodBiz.
+- **Reel-urile:** lasă-le să ruleze câteva secunde.
+- **Calendarul:** „Primele patru săptămâni sunt gata. Le pot programa din prima zi.”
+- **Sistemul:** „Postările se generează din aceleași date ca site-urile. Când anunțați un speaker 2027, postarea lui iese singură.”
+- FoodBiz și planul SEO/GEO, pe scurt: „Revista aduce audiența, evenimentele o transformă în bilete.”
+
+Spune deschis: cifrele de urmăritori nu le-am putut vedea fără cont, iar nimic nu a fost publicat.
 
 ## 7. Închiderea (30 de secunde)
 

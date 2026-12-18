@@ -54,7 +54,7 @@ function hub({ events }) {
 <div class="head"><div><p class="eyebrow">Trei roluri, același proiect</p><h2 class="h-lg">Ce arată <em>fiecare</em> parte</h2></div></div>
 <div class="cards">
 <article class="card"><span class="num">Sales</span><h3>De la „scrieți-ne un e-mail” la pipeline</h3><ul class="ticks"><li><a href="${list[1].path}/sponsori/">Pagina „Devino sponsor”</a> cu niveluri și cerere de ofertă</li><li><a href="${list[0].path}/inscriere/">Calculator de preț</a> cu reduceri de companie</li><li><a href="/pipeline/">Pipeline de lead-uri</a>: fiecare formular devine o oportunitate</li></ul></article>
-<article class="card"><span class="num">Marketing</span><h3>Revista aduce audiența, evenimentele o transformă în bilete</h3><ul class="ticks"><li><a href="/plan-seo-geo/">Planul SEO + GEO pe 90 de zile</a></li><li><a href="/foodbiz/">FoodBiz</a> cu hub de evenimente și newsletter</li><li>Titluri, descrieri și imagini de share pentru fiecare pagină</li></ul></article>
+<article class="card"><span class="num">Marketing</span><h3>Revista aduce audiența, evenimentele o transformă în bilete</h3><ul class="ticks"><li><a href="/marketing/">Pachetul social media</a>: audit, postări, reel-uri și calendar</li><li><a href="/plan-seo-geo/">Planul SEO + GEO pe 90 de zile</a></li><li><a href="/foodbiz/">FoodBiz</a> cu hub de evenimente și newsletter</li></ul></article>
 <article class="card"><span class="num">AI specialist</span><h3>Conținutul devine date, datele devin asistent</h3><ul class="ticks"><li><a href="${list[1].path}/#asistent">Asistentul evenimentului</a>, testat automat pe peste 1.100 de întrebări</li><li>Extragere automată din site-urile actuale (scripts/extract.py)</li><li>llms.txt și date structurate, ca asistenții AI să citeze corect</li></ul></article>
 </div></div></section>
 
@@ -69,7 +69,7 @@ function hub({ events }) {
 <ul class="ticks" style="color:#e6e6e8"><li>Conținut extras automat din site-urile actuale, nu rescris de mână</li><li>Când se anunță data 2027, se schimbă într-un singur loc</li><li>Paginile sunt HTML simplu: se încarcă repede și sunt citite ușor de Google și de asistenții AI</li><li>Formularele sunt pregătite pentru legarea la un CRM sau la e-mail</li><li>Demo-ul nu este indexat: site-urile oficiale rămân singura sursă pentru Google</li></ul>
 </div></section>
 
-<footer class="footer" style="padding:40px 0 64px"><div class="wrap"><div class="legal" style="margin-top:0"><span>Concept de redesign${AUTHOR.name ? ` realizat de ${esc(AUTHOR.name)}` : ''}. Neoficial; mărcile, textele și imaginile aparțin organizatorilor.</span><span><a href="/plan-seo-geo/">Plan SEO + GEO</a> · <a href="/pipeline/">Pipeline</a></span></div></div></footer>
+<footer class="footer" style="padding:40px 0 64px"><div class="wrap"><div class="legal" style="margin-top:0"><span>Concept de redesign${AUTHOR.name ? ` realizat de ${esc(AUTHOR.name)}` : ''}. Neoficial; mărcile, textele și imaginile aparțin organizatorilor.</span><span><a href="/marketing/">Marketing social</a> · <a href="/plan-seo-geo/">Plan SEO + GEO</a> · <a href="/pipeline/">Pipeline</a></span></div></div></footer>
 <style>
 .ba{border-top:1px solid var(--ink)}
 .ba-row{display:grid;grid-template-columns:200px 1fr 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
