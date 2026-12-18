@@ -1,0 +1,80 @@
+/* /studio/: speaker nou și ofertă pentru sponsor. În prezentare se încarcă cu ?embed (fără bara de sus). */
+.studio-body { background: var(--paper-2); }
+.studio-body .family { display: none; }
+.st-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; font-size: 14px; background: #fff; border-bottom: 1px solid var(--line); }
+.st-top a { text-decoration: none; color: var(--muted); font-weight: 500; }
+.embed .st-top { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); padding: 0; border: 0; }
+.embed body { background: #fff; }
+.st { padding: 24px; }
+.embed .st { padding: 18px; }
+.note { font-size: 13px; color: var(--muted); margin: 4px 0 0; line-height: 1.45; }
+
+form.sp-form, form.of-form { display: flex; flex-direction: column; gap: 12px; }
+.sp-form label, .of-form label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.sp-form input, .sp-form select, .of-form input, .of-form select { font: inherit; font-size: 15px; font-weight: 400; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.sp-form input:focus, .sp-form select:focus, .of-form input:focus, .of-form select:focus { outline: 2px solid var(--ink); outline-offset: 0; border-color: transparent; }
+.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.file span { padding: 11px 13px; border-radius: 12px; border: 1.5px dashed var(--line); background: #fff; font-weight: 500; text-align: center; cursor: pointer; color: var(--ink); }
+.file:hover span { border-color: var(--ink); }
+
+/* speaker nou */
+.sp { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 24px; align-items: start; }
+.sp-out { display: grid; grid-template-columns: 1.15fr .72fr 1fr; gap: 18px; align-items: start; }
+.pv, .site-card, .li { margin: 0; }
+.frame { position: relative; overflow: hidden; border-radius: 16px; box-shadow: 0 16px 40px rgba(13, 13, 15, .14); background: #fff; }
+.frame iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+figcaption { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+figcaption button { border: 0; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.sp-side { display: flex; flex-direction: column; gap: 16px; }
+.site-card .speakers { display: block; background: #fff; border-radius: 16px; padding: 14px; }
+.site-card .speaker { max-width: 150px; }
+.site-card .speaker img { filter: none; }
+.li-box { background: #fff; border-radius: 16px; padding: 14px 16px; max-height: 260px; overflow: auto; }
+.li-box p { margin: 0; white-space: pre-line; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+
+/* oferta */
+.of { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 24px; align-items: start; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.of-out { display: flex; justify-content: center; }
+.doc { --accent: var(--brand); width: min(100%, 640px); aspect-ratio: 210 / 297; background: #fff; border-radius: 6px; box-shadow: 0 20px 60px rgba(13, 13, 15, .16); padding: 40px 44px; display: flex; flex-direction: column; font-size: 13px; line-height: 1.5; color: var(--ink-2); overflow: hidden; }
+.embed .doc { width: min(100%, 470px); padding: 30px 32px; font-size: 11px; }
+.d-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--accent); padding-bottom: 14px; }
+.d-top img { height: 30px; width: auto; }
+.d-top span { font-size: .92em; color: var(--muted); }
+.d-kick { margin: 22px 0 6px; font-size: .92em; font-weight: 600; color: var(--accent); }
+.doc h1 { font-size: 2.15em; line-height: 1.06; letter-spacing: -.035em; color: var(--ink); }
+.d-lead { margin: 12px 0 0; font-size: 1.08em; }
+.d-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 0; }
+.d-stats li { border-top: 2px solid var(--ink); padding-top: 8px; font-size: .9em; }
+.d-stats b { display: block; font-size: 2em; color: var(--ink); letter-spacing: -.04em; line-height: 1.05; }
+.d-label { margin: 0 0 6px; font-size: .85em; font-weight: 600; color: var(--muted); }
+.d-tier { background: var(--paper-2); border-radius: 12px; padding: 16px 18px; }
+.d-tier h2 { font-size: 1.5em; color: var(--ink); letter-spacing: -.03em; }
+.d-tier > p { margin: 2px 0 8px; }
+.d-tier li { padding-left: 16px; position: relative; margin: 3px 0; }
+.d-tier li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.d-partners { margin-top: 18px; }
+.d-partners div { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: center; }
+.d-partners img { width: 100%; height: 34px; object-fit: contain; }
+.d-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+.d-foot b { color: var(--ink); }
+.d-foot p { margin: 2px 0 0; max-width: 34ch; }
+.d-contact { display: flex; flex-direction: column; text-align: right; font-size: .92em; }
+
+@media (max-width: 900px) {
+  .sp, .of { grid-template-columns: 1fr; }
+  .sp-out { grid-template-columns: 1fr 1fr; }
+  .sp-side { grid-column: 1 / -1; }
+}
+@media print {
+  @page { size: A4; margin: 0; }
+  .st-top, .of-form, .family, .skip { display: none !important; }
+  html, body, .studio-body { background: #fff !important; }
+  .st, .embed .st { padding: 0; }
+  .of { display: block; }
+  .doc, .embed .doc { width: 210mm; height: 297mm; aspect-ratio: auto; box-shadow: none; border-radius: 0; padding: 18mm 18mm; font-size: 12.5px; }
+}
+.st-title { font-size: 15px; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+.embed .st-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.d-photo { flex: 1; min-height: 0; margin: 16px 0 0; border-radius: 12px; overflow: hidden; }
+.d-photo img { width: 100%; height: 100%; object-fit: cover; }

@@ -166,7 +166,6 @@ ${lead ? `<p class="lead">${lead}</p>` : ''}
 }
 
 /** Titlu scurt pentru liste: prima propoziție, cel mult ~95 de caractere. Titlul întreg rămâne pe pagina de program. */
-const shortTitle = (t) => { const i = t.search(/[.:?!] /); const c = i >= 24 ? t.slice(0, i) : t; return c.length > 96 ? c.slice(0, 93).replace(/\s+\S*$/, '') + '…' : c; };
 
 const speakerCard = (e, s, lazy = true) => `<li class="speaker" data-q="${esc((s.name + ' ' + s.role).toLowerCase())}"><button type="button" data-spk="${s.id}" aria-haspopup="dialog">
 <span class="ph"><img src="${A(e, s.img)}" alt="" width="360" height="360"${lazy ? ' loading="lazy"' : ''} decoding="async"></span>
@@ -268,53 +267,45 @@ const siteLd = (e) => ({ '@context': 'https://schema.org', '@type': 'WebSite', '
 
 function home(e, lang = 'ro', news = []) {
   const en = lang === 'en', L = (ro, e2) => (en ? e2 : ro), x = e.en, p = e.pricing;
-  const faq = buildFaq(e, lang);
-  const top = [faq[0], faq[2], faq[8]];
   const logos = e.sponsors.flatMap((t) => t.items);
   const logoLi = (it, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}><img src="${A(e, it.img)}" alt="${hidden ? '' : esc(it.name)}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async"></li>`;
-  const evDays = e.days.filter((d) => d.date >= e.last.start && d.date <= e.last.end);
   const reg = U(e, en ? 'en/register/#lista' : 'inscriere/#lista');
-  const maxEarly = Math.max(...p.early.map((y) => y.pct)), corp = p.corporate[0];
+  const maxEarly = Math.max(...p.early.map((y) => y.pct));
   const band = [
     L(`Lista de așteptare ${e.next.year} e deschisă`, `The ${e.next.year} waitlist is open`),
     L(`Înscriere timpurie: până la −${maxEarly}% în ${p.year}`, `Early registration: up to −${maxEarly}% in ${p.year}`),
-    L(`Companii: încă −${corp.pct}% de la ${corp.min} participanți`, `Companies: a further −${corp.pct}% from ${corp.min} participants`),
     L(`Ediția ${e.last.year}: ${e.last.status.toLowerCase()}`, `${e.last.year} edition: ${x.status.toLowerCase()}`),
   ];
   const bandLi = (hidden) => band.map((t) => `<li${hidden ? ' aria-hidden="true"' : ''}>${esc(t)}</li>`).join('');
   // știri: întâi cele care pomenesc evenimentul, apoi cele mai noi
   const key = fold(e.name).split(' ').slice(0, 2).join('-');
   const picked = [...news.filter((n) => n.url.includes(key)), ...news.filter((n) => !n.url.includes(key))].slice(0, 3);
-  const dayPanel = evDays.map((d, i) => `<ul class="agenda" role="tabpanel" id="zi-${i}" aria-labelledby="tab-${i}"${i === Math.min(1, evDays.length - 1) ? '' : ' data-off'}>
-${d.sessions.filter((s) => !s.minor).map((s) => `<li><time datetime="${s.date}T${s.start}">${s.start}–${s.end}</time><div><b>${esc(shortTitle(s.title))}</b><br><span>${esc([d.label, s.place].filter(Boolean).join(' · '))}</span></div></li>`).join('')}</ul>`).join('\n');
   const body = `
 <section class="hero inset slides" style="margin-top:8px${e.heroPos ? `;--hero-pos:${e.heroPos}` : ''}">
 <div class="hero-bg">${e.promise.slides.map((img, i) => `<img src="${A(e, img)}" alt="" width="1600" height="1067" style="--i:${i}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`).join('')}</div>
 <div class="hero-in">
-<div class="pills"><span class="pill"><i></i>${L(`Ediția a ${e.next.edition}-a`, `${ordEn(e.next.editionNum)} edition`)}</span><span class="pill">${esc(L(e.city, x.city))}</span><span class="pill">${esc(L(e.next.when, x.when))} · ${L('dată de confirmat', 'date to be confirmed')}</span></div>
-<h1 class="h-promise"><span class="kick">${esc(e.name)} ${e.next.year}</span>${emph(L(e.promise.alt[0], e.promise.en))}</h1>
+<h1 class="h-promise"><span class="kick">${esc(e.name)} · ${esc(L(e.next.when, x.when))} · ${esc(L(e.city, x.city))}</span>${emph(L(e.promise.alt[0], e.promise.en))}</h1>
 <p class="lead">${esc(L(e.tagline, x.tagline))}</p>
-<div class="hero-cta"><a class="btn btn-primary arrow" href="${reg}">${L('Vreau să particip', 'I want to attend')}</a><a class="btn btn-ghost" href="${U(e, 'sponsori/#oferta')}">${L('Vreau să fiu partener', 'I want to be a partner')}</a><a class="link" href="${U(e, 'program/')}">${L(`Vezi ediția ${e.last.year}`, `See the ${e.last.year} edition`)}</a></div>
+<div class="hero-cta"><a class="btn btn-primary arrow" href="${reg}">${L('Vreau să particip', 'I want to attend')}</a><a class="btn btn-ghost" href="${U(e, 'sponsori/#oferta')}">${L('Vreau să fiu partener', 'I want to be a partner')}</a></div>
 </div>
 </section>
 <div class="band inset" aria-label="${L('Pe scurt', 'In short')}"><ul>${bandLi(false)}${bandLi(true)}</ul></div>
 
 <section class="section tight" aria-label="${esc(e.name)}">
 <div class="wrap"><div class="stats rv">
-<div class="stat"><b data-count="${e.last.editionNum}">${e.last.editionNum}</b><span>${L('ediții', 'editions')}</span><small>${L(`a ${e.next.edition}-a vine în ${e.next.year}`, `the ${ordEn(e.next.editionNum)} comes in ${e.next.year}`)}</small></div>
-<div class="stat"><b data-count="${e.counts.speakers}">${e.counts.speakers}</b><span>${L('speakeri', 'speakers')}</span><small>${L(`pe scenă în ${e.last.year}`, `on stage in ${e.last.year}`)}</small></div>
-<div class="stat"><b data-count="${e.counts.sessions}">${e.counts.sessions}</b><span>${L('conferințe', 'conferences')}</span><small>${L(`în ${e.counts.days} zile`, `over ${e.counts.days} days`)}</small></div>
-<div class="stat"><b data-count="${e.counts.logos}">${e.counts.logos}</b><span>${L('sponsori și parteneri', 'sponsors and partners')}</span><small>${L('companii, universități, media', 'companies, universities, media')}</small></div>
+<div class="stat"><b data-count="${e.last.editionNum}">${e.last.editionNum}</b><span>${L('ediții', 'editions')}</span></div>
+<div class="stat"><b data-count="${e.counts.speakers}">${e.counts.speakers}</b><span>${L('speakeri', 'speakers')}</span></div>
+<div class="stat"><b data-count="${e.counts.sessions}">${e.counts.sessions}</b><span>${L('conferințe', 'conferences')}</span></div>
+<div class="stat"><b data-count="${e.counts.logos}">${e.counts.logos}</b><span>${L('sponsori și parteneri', 'sponsors and partners')}</span></div>
 </div></div>
 <div class="marquee" style="margin-top:clamp(40px,6vw,72px)"><ul>${logos.map((it) => logoLi(it, false)).join('')}${logos.map((it) => logoLi(it, true)).join('')}</ul></div>
 </section>
 
 <section class="section" id="pentru-tine" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap">
-<div class="head rv"><div><p class="eyebrow">${L('Pentru tine', 'For you')}</p><h2 class="h-lg">${L('Spune-ne cine ești. Îți arătăm ce e <em>pentru tine</em>.', 'Tell us who you are. We show you what is <em>for you</em>.')}</h2></div></div>
+<div class="head rv"><div><p class="eyebrow">${L('Pentru tine', 'For you')}</p><h2 class="h-lg">${L('Ce câștigi, <em>după profilul tău</em>', 'What you gain, <em>by profile</em>')}</h2></div></div>
 <div class="tabs" role="tablist" aria-label="${L('Cine ești', 'Who you are')}">${e.personas.map((z, i) => `<button type="button" role="tab" id="pt-${z.id}" aria-controls="pp-${z.id}" aria-selected="${i === 0}">${esc(L(z.ro, z.en))}</button>`).join('')}</div>
 ${e.personas.map((z, i) => `<div class="persona" role="tabpanel" id="pp-${z.id}" aria-labelledby="pt-${z.id}"${i === 0 ? '' : ' data-off'}>
 <div><p class="lead">${esc(L(z.gain, z.gainEn))}</p>
-${z.sessions.length ? `<p class="plabel">${L(`Din programul ${e.last.year}`, `From the ${e.last.year} programme`)}</p><ul class="agenda small">${z.sessions.map((s) => `<li><time datetime="${s.date}T${s.start}">${esc(s.day)} · ${s.start}</time><div><b>${esc(shortTitle(s.title))}</b></div></li>`).join('')}</ul>` : ''}
 <p style="margin-top:26px"><a class="btn btn-dark arrow" href="${reg}">${L('Vreau să particip', 'I want to attend')}</a></p></div>
 ${z.speakers.length >= 2 ? `<div><p class="plabel">${L('Oameni din zona ta, pe scenă', 'People from your field, on stage')}</p><ul class="minis">${z.speakers.map((id) => { const pr = e.profiles[id]; return `<li><button type="button" data-spk="${id}" aria-haspopup="dialog"><img src="${pr.i}" alt="" width="64" height="64" loading="lazy" decoding="async"><span><b>${esc(pr.n)}</b>${pr.r ? `<small>${esc(pr.r)}</small>` : ''}</span></button></li>`; }).join('')}</ul></div>` : ''}
 </div>`).join('\n')}
@@ -323,9 +314,9 @@ ${z.speakers.length >= 2 ? `<div><p class="plabel">${L('Oameni din zona ta, pe s
 <section class="section" style="padding-top:0"><div class="wrap">
 <div class="head rv"><div><p class="eyebrow">${L('Formatul', 'The format')}</p><h2 class="h-lg">${L('Trei zile, trei feluri de a face <em>business</em>', 'Three days, three ways to do <em>business</em>')}</h2></div><a class="link" href="${U(e, 'despre/')}">${L('Despre eveniment', 'About the event')}</a></div>
 <div class="moments">
-<article class="moment rv"><img src="${A(e, e.moments[0])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>${L('Zilele 2 și 3', 'Days 2 and 3')}</small><h3>${L('Conferințe cu dezbatere', 'Conferences with debate')}</h3><p>${L('Moderator, speakeri și întrebări din sală la fiecare sesiune.', 'A moderator, speakers and questions from the floor in every session.')}</p></article>
-<article class="moment rv" style="--d:.08s"><img src="${A(e, e.moments[1])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>${L('Seara 1', 'Evening 1')}</small><h3>ClubLeaderSpace</h3><p>${L('Seara sponsorilor, partenerilor și invitaților VIP.', 'The evening for sponsors, partners and VIP guests.')}</p></article>
-<article class="moment rv" style="--d:.16s"><img src="${A(e, e.moments[2])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>${L('În fiecare pauză', 'At every break')}</small><h3>${L('Expoziție și degustare', 'Exhibition and tasting')}</h3><p>${L('Produsele ajung direct în fața cumpărătorilor.', 'Products go straight in front of buyers.')}</p></article>
+<article class="moment rv"><img src="${A(e, e.moments[0])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>${L('Zilele 2 și 3', 'Days 2 and 3')}</small><h3>${L('Conferințe cu dezbatere', 'Conferences with debate')}</h3></article>
+<article class="moment rv" style="--d:.08s"><img src="${A(e, e.moments[1])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>${L('Seara 1', 'Evening 1')}</small><h3>ClubLeaderSpace</h3></article>
+<article class="moment rv" style="--d:.16s"><img src="${A(e, e.moments[2])}" alt="" width="1600" height="1067" loading="lazy" decoding="async"><small>${L('În fiecare pauză', 'At every break')}</small><h3>${L('Expoziție și degustare', 'Exhibition and tasting')}</h3></article>
 </div>
 </div></section>
 
@@ -335,23 +326,12 @@ ${z.speakers.length >= 2 ? `<div><p class="plabel">${L('Oameni din zona ta, pe s
 <ul class="strip" data-rail>${e.speakers.slice(0, 14).map((s) => speakerCard(e, s)).join('')}</ul>
 </section>
 
-<section class="section alt"><div class="wrap">
-<div class="head rv"><div><p class="eyebrow">${L(`Program ${e.last.year}`, `${e.last.year} programme`)}</p><h2 class="h-lg">${L('Ce s-a discutat, <em>pe zile</em>', 'What was discussed, <em>day by day</em>')}</h2>${en ? '<p class="lead">Session titles are shown in Romanian, the language of the conferences.</p>' : ''}</div>
-<div class="tabs" role="tablist" aria-label="${L('Zilele evenimentului', 'Event days')}">${evDays.map((d, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="zi-${i}" aria-selected="${i === Math.min(1, evDays.length - 1)}">${esc(d.label.split(',')[0])}</button>`).join('')}</div></div>
-${dayPanel}
-<p style="margin-top:32px"><a class="btn btn-dark arrow" href="${U(e, 'program/')}">${L('Programul complet', 'Full programme')}</a></p>
-</div></section>
 
 ${picked.length ? `<section class="section"><div class="wrap">
 <div class="head rv"><div><p class="eyebrow">${L('Din revista FoodBiz', 'From FoodBiz magazine')}</p><h2 class="h-lg">${L('Ce se întâmplă în <em>industrie</em>', 'What is happening in the <em>industry</em>')}</h2></div><a class="link" href="/foodbiz/">${L('Toate știrile', 'All news')}</a></div>
 <div class="cards">${picked.map((n, i) => `<article class="card news rv" style="--d:${i * 0.07}s"><span class="num">${esc(n.categories.filter((c) => c !== 'ȘTIRI')[0] || 'Știri')} · ${roDate(n.date)}</span><h3><a href="${esc(n.url)}" rel="noopener">${esc(n.title)}</a></h3></article>`).join('')}</div>
 </div></section>` : ''}
 
-<section class="section"${picked.length ? ' style="padding-top:0"' : ''}><div class="wrap split top">
-<div class="rv"><p class="eyebrow">${L('Întrebări frecvente', 'Frequently asked')}</p><h2 class="h-lg">${L('Pe scurt, înainte să ne <em>scrii</em>', 'In short, before you <em>write</em> to us')}</h2>
-<p style="margin-top:26px"><a class="link" href="${U(e, en ? 'en/register/#intrebari' : 'inscriere/#intrebari')}">${L('Toate întrebările', 'All questions')}</a></p></div>
-<div class="rv">${faqHtml(top)}</div>
-</div></section>
 
 ${waitlistBand(e, lang)}`;
   return shell(e, {
@@ -359,7 +339,7 @@ ${waitlistBand(e, lang)}`;
     title: L(`${e.name} ${e.next.year} – ediția a ${e.next.edition}-a, ${e.city}`, `${e.name} ${e.next.year} – ${ordEn(e.next.editionNum)} edition, ${x.city}`),
     desc: L(`${e.name} ${e.next.year}, ediția a ${e.next.edition}-a, ${e.city}: agribusiness, industrie alimentară, retail și HoReCa. Program, speakeri și listă de așteptare.`,
       `${e.name} ${e.next.year}, ${x.city}, Romania: agribusiness, food industry, retail and HoReCa. Programme, speakers and the ${e.next.year} waitlist.`),
-    ld: [siteLd(e), eventLd(e), faqLd(faq)], body,
+    ld: [siteLd(e), eventLd(e)], body,
   });
 }
 

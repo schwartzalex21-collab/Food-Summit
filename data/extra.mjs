@@ -7,12 +7,12 @@ export const PROMISE = {
   fif: {
     alt: ['Unde fermierii, procesatorii și retailerii *bat palma*.', 'Trei zile în care lanțul alimentar stă la aceeași masă.', 'Primăvara în care industria alimentară își face planurile.'],
     en: 'Where farmers, processors and retailers *shake hands*.',
-    slides: ['gallery/12.webp', 'gallery/07.webp', 'gallery/03.webp', 'gallery/08.webp'],
+    slides: ['gallery/12.webp', 'gallery/03.webp', 'gallery/11.webp', 'gallery/14.webp'],
   },
   bfs: {
     alt: ['Aici se *decide* ce ajunge de la furcă la furculiță.', 'Locul unde industria alimentară își ia deciziile.', 'Trei zile cu oamenii care conduc lanțul alimentar.'],
     en: 'Where the road from farm to fork gets *decided*.',
-    slides: ['gallery/03.webp', 'gallery/06.webp', 'gallery/12.webp', 'gallery/04.webp'],
+    slides: ['gallery/03.webp', 'gallery/11.webp', 'gallery/12.webp', 'gallery/13.webp'],
   },
   tifs: {
     alt: ['Vestul României își face afacerile la *aceeași masă*.', 'Unde Banatul întâlnește industria alimentară.', 'Agribusinessul din vest, trei zile în același loc.'],

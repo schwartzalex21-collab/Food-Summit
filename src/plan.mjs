@@ -19,7 +19,7 @@ const PHASES = [
     ['Newsletter săptămânal', 'Abonare din fiecare articol; calendarul evenimentelor apare în fiecare ediție.'],
   ] },
   { days: 'Zilele 61–90', name: 'Autoritate și citări', goal: 'Când cineva întreabă un asistent AI despre evenimente de agribusiness în România, răspunsul vă numește.', items: [
-    ['Partenerii media', 'Cel puțin zece publicații și posturi de radio sunt deja parteneri la fiecare eveniment. Fiecare primește un text scurt și un link corect spre pagina ediției, nu doar un logo.'],
+    ['Partenerii media', 'Cel puțin zece publicații și posturi de radio sunt deja parteneri la fiecare eveniment. Fiecare primește un text scurt și un link corect spre pagina ediției.'],
     ['Universitățile-gazdă', 'USAMV, ASAS, ASE, UVT, UPT, USVT: o știre pe site-ul fiecăreia, cu link spre eveniment. Site-urile universităților sunt surse de încredere.'],
     ['Date proprii, citabile', 'Un sondaj scurt printre participanți, publicat ca „Barometrul industriei alimentare”. Cifrele originale sunt printre cele mai citate tipuri de conținut, de presă și de AI.'],
     ['Video cu transcriere', 'Înregistrările conferințelor pe YouTube, cu transcriere și capitole, legate din pagina sesiunii.'],
@@ -54,8 +54,8 @@ const WEEKS = [
 
 const GEO = [
   'Răspunsul vine primul: fiecare pagină începe cu o propoziție care spune ce, când, unde și pentru cine.',
-  'Întrebări reale ca subtitluri: „Cât costă participarea?”, nu „Tarife”.',
-  'Fapte, nu superlative: date, locații, prețuri și nume complete, scrise ca text, nu în imagini.',
+  'Subtitluri formulate ca întrebările oamenilor, de exemplu „Cât costă participarea?”.',
+  'Date, locații, prețuri și nume complete, scrise ca text în pagină.',
   'Aceleași nume și date pe site, în llms.txt, pe LinkedIn și în comunicate.',
   'Date structurate pe fiecare pagină, validate la fiecare lansare.',
   'Autor și dată vizibile pe fiecare articol, plus data ultimei actualizări.',
@@ -131,7 +131,7 @@ ${table(['Săpt.', 'Material principal', 'Trimite spre', 'Distribuție'], WEEKS)
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Măsurare</p><h2 class="h-lg">Ce urmărim</h2><p class="lead" style="margin-top:12px">Valorile de pornire se iau din Search Console și GA4 după instalare. Țintele se stabilesc pe baza lor, nu din estimări.</p></div></div>
+<div class="head"><div><p class="eyebrow">Măsurare</p><h2 class="h-lg">Ce urmărim</h2><p class="lead" style="margin-top:12px">Valorile de pornire se iau din Search Console și GA4 după instalare. Țintele le stabilim pe baza acestor cifre reale.</p></div></div>
 ${table(['Indicator', 'Cum se măsoară', 'Ritm'], KPIS)}
 </div></section>
 

@@ -61,9 +61,10 @@ Rulează 1.137 de întrebări pe cele trei evenimente și verifică intenția ș
 data/events.mjs      datele editoriale: ediții, tarife, reduceri, echipă, texte
 data/raw/*.json      conținut extras automat de pe site-urile actuale
 data/author.mjs      numele tău, pentru pagina de prezentare
-src/                 șabloanele paginilor (eveniment, FoodBiz, prezentare, plan, marketing social)
+src/                 șabloanele paginilor (prezentare, eveniment, FoodBiz, studio, plan, marketing social)
 static/              CSS, JavaScript, fonturi, imagini optimizate
 static/marketing/    postările (JPG) și reel-urile (MP4) generate pentru /marketing/
+static/pitch/        filmul din deschidere, capturile înainte/după și filmul de rezervă
 static/js/assistant-engine.js   motorul local al asistentului
 api/chat.js          varianta opțională cu Claude (funcție Vercel)
 scripts/             extragerea conținutului, optimizarea imaginilor, imaginile de share
@@ -81,6 +82,14 @@ serve.mjs            serverul local
 - **Niveluri de sponsorizare:** `SPONSOR_TIERS` din `data/events.mjs`. Beneficiile de acolo sunt o propunere.
 
 După orice modificare: `npm run build`.
+
+### Prezentarea (`/`) și instrumentele (`/studio/`)
+
+Prima pagină e prezentarea pentru interviu (`src/pitch.mjs`); vechea pagină de prezentare e la `/detalii/`. Instrumentele `/studio/speaker/` și `/studio/oferta/` rulează în browser și apar și în prezentare. Filmul din deschidere, capturile înainte/după și filmul de rezervă se refac cu serverul local pornit:
+
+```bash
+node scripts/render-pitch.mjs && node scripts/render-pitch.mjs video && npm run build
+```
 
 ### Postările sociale (`/marketing/`)
 

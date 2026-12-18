@@ -237,7 +237,7 @@ export async function render({ events, readJson }) {
 <div class="hero-in">
 <div class="pills"><span class="pill"><i></i>Pachet de marketing · propunere</span><a class="pill" href="/">← Înapoi la prezentare</a></div>
 <h1 class="h-xl" style="max-width:15ch">De la conturi <em>tăcute</em> la un calendar plin.</h1>
-<p class="lead">Ce am găsit pe Instagram, Facebook, LinkedIn și YouTube, plus primele patru săptămâni de conținut, gata de publicat: ${total} de postări, ${reels} reel-uri și textele lor, generate din aceleași date ca site-urile.</p>
+<p class="lead">Primele patru săptămâni de conținut pentru fiecare eveniment, gata de publicat.</p>
 <div class="hero-cta"><a class="btn btn-primary arrow" href="#instagram">Vezi conturile</a><a class="link" href="#audit">Auditul</a></div>
 </div>
 </section>
@@ -261,20 +261,6 @@ ${AUDIT.map((r) => `<tr><th scope="row">${esc(nameOf(r.key))}</th><td><span>${es
 </div>
 </div></section>
 
-<section class="section" id="strategie"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Strategia</p><h2 class="h-lg">Fiecare canal are <em>un rol</em></h2><p class="lead">Fiecare postare are un singur scop și un singur link. Scopul e scris pe fiecare postare din machetă.</p></div></div>
-<div class="roles">
-<div><b>Instagram</b><p>Imaginea evenimentelor: oameni, săli pline, culise. Aduce urmăritori pe lista de așteptare, prin linkul din bio.</p></div>
-<div><b>LinkedIn</b><p>Canalul de vânzare: aici stau directorii care cumpără bilete de companie și aprobă sponsorizări.</p></div>
-<div><b>Facebook</b><p>Aceleași postări ca pe Instagram, plus evenimentul creat pe Facebook pentru fiecare ediție.</p></div>
-<div><b>YouTube</b><p>Înregistrările sesiunilor, tăiate în clipuri scurte (Shorts) cu câte o idee din fiecare panel.</p></div>
-</div>
-<div class="pillars">
-<div><span>01</span><h3>Oameni</h3><p>Speakeri, organizatori, participanți. Fețe și nume, nu logouri.</p></div>
-<div><span>02</span><h3>Idei</h3><p>Temele din program și articolele FoodBiz, reduse la o idee pe postare.</p></div>
-<div><span>03</span><h3>Dovezi</h3><p>Cifre din edițiile trecute, parteneri, săli pline: motivul pentru care merită să vii.</p></div>
-</div>
-</div></section>
 
 <section class="section alt" id="instagram"><div class="wrap">
 <div class="head"><div><p class="eyebrow">Macheta</p><h2 class="h-lg">Cum ar arăta <em>contul</em></h2><p class="lead">Primele 4 săptămâni, cu cea mai nouă postare sus. Apasă pe o postare ca să vezi textul, hashtagurile, data și scopul ei, sau ca s-o descarci.</p></div></div>
@@ -311,16 +297,11 @@ ${cal.flat().map((c) => `<div class="cal-d"><span class="cal-n">${Number(c.day.s
 </div></section>
 
 <section class="section alt" id="sistem"><div class="wrap">
-<div class="head"><div><p class="eyebrow">Cum funcționează</p><h2 class="h-lg">Un <em>sistem</em>, nu 36 de imagini</h2></div></div>
+<div class="head"><div><p class="eyebrow">Cum funcționează</p><h2 class="h-lg">Cum se fac <em>postările</em></h2></div></div>
 <div class="cards">
-<article class="card"><span class="num">Date</span><h3>Aceeași sursă ca site-ul</h3><p>Speakerii, pozele, cifrele și temele vin din fișierele de date ale site-urilor. Când se adaugă un speaker 2027, postarea lui se generează singură.</p></article>
-<article class="card"><span class="num">AI</span><h3>Textele, scrise cu AI și verificate de om</h3><p>Textele pornesc din date și sunt revizuite înainte de publicare. Nicio cifră nu e inventată: tot ce apare în postări există pe site-urile oficiale.</p></article>
-<article class="card"><span class="num">Timp</span><h3>Câteva minute pe săptămână</h3><p>Un script transformă șabloanele în imagini și reel-uri (scripts/render-social.mjs). Omul alege, ajustează textul și programează postările.</p></article>
-</div>
-<div class="kpi">
-<h3>Ce măsurăm din prima lună</h3>
-<ul class="ticks"><li>Câte persoane intră pe lista de așteptare din fiecare canal (linkuri cu parametri UTM, deja pregătite în bio)</li><li>Rata de interacțiune pe tip de postare: speaker, cifre, teme, parteneri</li><li>Câte cereri „Devino sponsor” vin din LinkedIn</li><li>Câte clicuri de pe FoodBiz ajung pe paginile evenimentelor</li></ul>
-<p class="small">Țintele de creștere le stabilim după primele 4 săptămâni, pe cifrele reale ale conturilor.</p>
+<article class="card"><span class="num">Date</span><h3>Aceeași sursă ca site-ul</h3><p>Speakerii, pozele și cifrele vin din aceleași date ca site-urile. Un speaker nou are imediat și postarea lui.</p></article>
+<article class="card"><span class="num">AI</span><h3>Texte verificate de echipă</h3><p>Textele pornesc din date și le citește un om înainte de publicare. Toate cifrele vin de pe site-urile oficiale.</p></article>
+<article class="card"><span class="num">Timp</span><h3>Câteva minute pe săptămână</h3><p>Imaginile și reel-urile se generează automat. Echipa alege, ajustează și programează.</p></article>
 </div>
 <div class="quick">
 <h3>Ce se poate face chiar din prima zi</h3>

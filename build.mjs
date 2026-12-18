@@ -34,7 +34,7 @@ for (const key of Object.keys(EVENTS)) {
 }
 
 // Paginile care nu țin de un eveniment anume (se adaugă pe măsură ce există modulele).
-for (const mod of ['foodbiz', 'hub', 'plan', 'social']) {
+for (const mod of ['foodbiz', 'hub', 'plan', 'social', 'studio']) {
   let m;
   try { m = await import(`./src/${mod}.mjs`); } catch (err) { if (err.code === 'ERR_MODULE_NOT_FOUND') continue; throw err; }
   const files = await m.render({ events, today, readJson });

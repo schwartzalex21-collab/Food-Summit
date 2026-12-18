@@ -111,3 +111,4 @@ dialog.post-sheet { width: min(960px, calc(100vw - 24px)); }
   .post-sheet .sheet-in { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) { .roles { grid-template-columns: 1fr; } .ig { height: 680px; } }
+.li-post p { display: -webkit-box; -webkit-line-clamp: 9; -webkit-box-orient: vertical; overflow: hidden; }

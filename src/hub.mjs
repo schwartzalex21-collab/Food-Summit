@@ -1,6 +1,7 @@
 // Pagina de prezentare a conceptului (/) și pipeline-ul demonstrativ de lead-uri (/pipeline/).
 import { AUTHOR } from '../data/author.mjs';
 import { esc, page, DEMO_ORIGIN } from './lib.mjs';
+import { pitch } from './pitch.mjs';
 
 const BEFORE_AFTER = [
   ['Ediția curentă', 'Edițiile 2026 au trecut, dar site-urile afișează încă „SOLD OUT” și nu spun nimic despre 2027.', 'Ediția 2027 e în prim-plan, cu listă de așteptare pe fiecare pagină. 2026 devine dovada.'],
@@ -66,7 +67,7 @@ function hub({ events }) {
 <section class="cta inset rv" style="margin-bottom:12px"><div class="split top">
 <div><p class="eyebrow">Cum e construit</p><h2 class="h-lg">Ușor de <em>preluat</em> de oricine din echipă</h2>
 <p class="lead" style="margin-top:14px">Un singur depozit de cod. Conținutul stă în fișiere de date; paginile se generează din ele în câteva secunde și se publică pe Vercel la fiecare modificare.</p></div>
-<ul class="ticks" style="color:#e6e6e8"><li>Conținut extras automat din site-urile actuale, nu rescris de mână</li><li>Când se anunță data 2027, se schimbă într-un singur loc</li><li>Paginile sunt HTML simplu: se încarcă repede și sunt citite ușor de Google și de asistenții AI</li><li>Formularele sunt pregătite pentru legarea la un CRM sau la e-mail</li><li>Demo-ul nu este indexat: site-urile oficiale rămân singura sursă pentru Google</li></ul>
+<ul class="ticks" style="color:#e6e6e8"><li>Conținutul vine automat din site-urile actuale</li><li>Când se anunță data 2027, se schimbă într-un singur loc</li><li>Paginile sunt HTML simplu: se încarcă repede și sunt citite ușor de Google și de asistenții AI</li><li>Formularele sunt pregătite pentru legarea la un CRM sau la e-mail</li><li>Demo-ul nu este indexat: site-urile oficiale rămân singura sursă pentru Google</li></ul>
 </div></section>
 
 <footer class="footer" style="padding:40px 0 64px"><div class="wrap"><div class="legal" style="margin-top:0"><span>Concept de redesign${AUTHOR.name ? ` realizat de ${esc(AUTHOR.name)}` : ''}. Neoficial; mărcile, textele și imaginile aparțin organizatorilor.</span><span><a href="/marketing/">Marketing social</a> · <a href="/plan-seo-geo/">Plan SEO + GEO</a> · <a href="/pipeline/">Pipeline</a></span></div></div></footer>
@@ -80,7 +81,7 @@ function hub({ events }) {
 .ba-row p.new span{color:var(--accent)}
 @media(max-width:820px){.ba-row{grid-template-columns:1fr;gap:10px}.evgrid{grid-template-columns:1fr!important}}
 </style>`;
-  return shell({ path: '/', title: 'Patru site-uri, un singur sistem – concept de redesign', desc: 'Concept de redesign pentru Food Intel Forum, Bucharest Food Summit, Timișoara Food Summit și FoodBiz: design, SEO și GEO, vânzări și asistent AI.', body });
+  return shell({ path: '/detalii/', title: 'Toate paginile proiectului – concept de redesign', desc: 'Concept de redesign pentru Food Intel Forum, Bucharest Food Summit, Timișoara Food Summit și FoodBiz: design, SEO și GEO, vânzări și asistent AI.', body });
 }
 
 function pipeline() {
@@ -118,7 +119,8 @@ function pipeline() {
 
 export async function render(ctx) {
   return {
-    'index.html': hub(ctx),
+    'index.html': pitch(ctx),
+    'detalii/index.html': hub(ctx),
     'pipeline/index.html': pipeline(),
     'favicon.svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#14100d"/><circle cx="32" cy="32" r="12" fill="#ed1c26"/></svg>',
   };
